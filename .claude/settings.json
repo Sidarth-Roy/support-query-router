@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.*.local)",
+      "Read(./.env.production)",
+      "Read(./.env.staging)",
+      "Edit(./.env)",
+      "Write(./.env)",
+      "Read(./secrets/**)",
+      "Read(./.dvc/config.local)",
+      "Read(~/.kaggle/**)",
+      "Read(~/.terraform.d/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/AppData/Roaming/GitHub CLI/**)",
+      "Bash(gh pr merge)",
+      "Bash(gh pr merge *)",
+      "Bash(terraform destroy)",
+      "Bash(terraform destroy *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(terraform apply *)",
+      "Bash(dvc push *)",
+      "Bash(kaggle kernels push *)"
+    ]
+  }
+}

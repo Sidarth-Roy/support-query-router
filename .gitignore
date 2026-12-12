@@ -1,0 +1,45 @@
+# Secrets
+.env
+.env.*
+!.env.example
+secrets/
+
+# Data and models (DVC-managed; see SPEC R5.1)
+/data/
+/models/
+*.onnx
+*.safetensors
+*.joblib
+*.skops
+mlruns/
+.dvc/cache/
+.dvc/tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+
+# Tools and editors
+.claude/settings.local.json
+CLAUDE.local.md
+.vscode/
+.idea/
+.DS_Store
+site/
