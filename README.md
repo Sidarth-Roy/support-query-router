@@ -32,12 +32,16 @@ flowchart LR
 Prerequisites: [uv](https://docs.astral.sh/uv/), [Task](https://taskfile.dev) and Docker. Python 3.12 is installed by uv.
 
 ```bash
-task install                          # uv sync --frozen --all-groups
+task install                          # uv sync --frozen --all-groups (first run takes a few minutes)
 task all                              # lint, typecheck, tests
-docker compose -f docker/compose.yaml up   # local stack (arrives with T-104)
 cp .env.example .env                  # then fill in your own keys
-task check-env                        # reports which keys are set, prints no values
+task check-env                        # lists which keys are set, prints no values;
+                                      # exits 1 until every key is filled (expected before T-002)
+uv run uvicorn travel_rag_router.serving.app:app --port 8000   # API without Docker
+docker compose -f docker/compose.yaml up -d                    # or the full local stack
 ```
+
+Then open http://localhost:8000/healthz or http://localhost:8000/docs. Ports are bound to 127.0.0.1 only.
 
 Keys are only needed for the later phases; see [docs/setup.md](docs/setup.md). Preview the docs site with `uv run --group docs mkdocs serve`.
 
@@ -45,8 +49,8 @@ Keys are only needed for the later phases; see [docs/setup.md](docs/setup.md). P
 
 | Phase | What | Status |
 |---|---|---|
-| P0 | Spec, CLAUDE.md, ADRs, tickets | Done |
-| P1 | Repo skeleton, tooling, CI, docs site | In progress |
+| P0 | Spec, CLAUDE.md, ADRs, tickets | Done, except owner setup (T-002) |
+| P1 | Repo skeleton, tooling, CI, docs site | Built locally; first GitHub run pending T-002 |
 | P2 | Data pipeline, test sets, knowledge base | Not started |
 | P3 | Logistic-regression baseline and eval harness | Not started |
 | P4 | LLM classifier and labelling quality | Not started |

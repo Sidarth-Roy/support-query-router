@@ -61,3 +61,24 @@ def test_allowed_paths_pass(path: str) -> None:
 
 def test_windows_separators_are_normalised() -> None:
     assert check_no_data.violations(["data\\x.csv"]) == ["data\\x.csv"]
+
+
+@pytest.mark.parametrize(
+    "path", ["Data/raw/x.txt", "DATA\\raw\\x.json", "models/m.safetensors", "m.pkl", "w.pt"]
+)
+def test_case_and_model_formats_are_caught(path: str) -> None:
+    assert check_no_data.violations([path]) == [path]
+
+
+def test_main_reports_tracked_files(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(check_no_data, "tracked_files", lambda: ["README.md", "data/x.csv"])
+    assert check_no_data.main() == 1
+    assert "data/x.csv" in capsys.readouterr().out
+    monkeypatch.setattr(check_no_data, "tracked_files", lambda: ["README.md"])
+    assert check_no_data.main() == 0
+
+
+def test_tracked_files_reads_this_repo() -> None:
+    assert "pyproject.toml" in check_no_data.tracked_files()

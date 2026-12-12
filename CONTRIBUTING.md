@@ -7,7 +7,7 @@ The project is built in small tickets. The rules for agents are in [CLAUDE.md](C
 1. Read [SPEC.md](SPEC.md) and the ticket in [tickets/](tickets/README.md). If they conflict, stop and ask.
 2. One ticket per branch, named `ticket/T-<id>-<slug>` (for example `ticket/T-105-docs-site-and-repo-files`). Never mix tickets.
 3. Make small commits. Every commit passes tests.
-4. Open a pull request. `main` is protected: PR required, green CI, linear history, squash merge. The owner merges; agents never do.
+4. Open a pull request. Once T-002 sets up the ruleset, `main` is protected: PR required, green CI, linear history, squash merge. The owner merges; agents never do.
 5. PR description sections: **What changed**, **What was tested** (commands and output), **Risks**, and a short **Concept** paragraph linking the docs page used.
 6. Log each significant decision as an ADR in `docs/adr/` (copy `0000-template.md`). Update README, docs and model cards in the same branch as the change.
 
