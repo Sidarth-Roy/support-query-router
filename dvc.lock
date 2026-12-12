@@ -22,35 +22,35 @@ stages:
             repo: bitext/Bitext-travel-llm-chatbot-training-dataset
             revision: acd6b7f0c81081ab6f2d2e284eba5c73f0342b08
             file: bitext-travel-llm-chatbot-training-dataset.csv
-            sha256:
+            sha256: 
               426a6c7041ef7f71a2e05f21aa09148bb2b83fca35cc8dd6e511029efc96c8ca
             licence: CDLA-Sharing-1.0
           clinc_readme:
             repo: clinc/clinc_oos
             revision: 155b9c710419136e17307b80d0a13e68cd46b4ec
             file: README.md
-            sha256:
+            sha256: 
               e28704a3c04f6b05c286ca2a8891bbf32c69c000dedfc5825d6e1713369b7a89
             licence: CC-BY-3.0
           clinc_validation:
             repo: clinc/clinc_oos
             revision: 155b9c710419136e17307b80d0a13e68cd46b4ec
             file: plus/validation-00000-of-00001.parquet
-            sha256:
+            sha256: 
               fbd545b46c611c4a7ba4b48cae6c7f09bb5b59f33ff56206ad1cd366c85cdfaa
             licence: CC-BY-3.0
           clinc_test:
             repo: clinc/clinc_oos
             revision: 155b9c710419136e17307b80d0a13e68cd46b4ec
             file: plus/test-00000-of-00001.parquet
-            sha256:
+            sha256: 
               3e60e45b25bf86543aa5df8ba4fcc674114164e6184f0197690648c2908d0102
             licence: CC-BY-3.0
           tweets:
             repo: osanseviero/twitter-airline-sentiment
             revision: dec17e9391b767791e3808a655654467605a9d49
             file: Tweets.csv
-            sha256:
+            sha256: 
               ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e
             licence: CC-BY-NC-SA-4.0
     outs:
