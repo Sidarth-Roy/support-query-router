@@ -5,7 +5,7 @@
 - Owner: agent
 - Depends on: T-101, T-002 (Pages enabled)
 - Model: sonnet
-- Status: todo
+- Status: merged locally; GitHub checks pending T-002
 
 ## Goal
 A MkDocs Material site on GitHub Pages, plus the files every serious public repo has.
