@@ -1,0 +1,90 @@
+name: image
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: travel-rag-router-api:ci
+  MAX_MEM_MB: "450"   # SPEC N2
+  MAX_SIZE_MB: "400"  # SPEC N3 (compressed)
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint Dockerfile (hadolint)
+        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        with:
+          dockerfile: docker/api.Dockerfile
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: docker/api.Dockerfile
+          load: true
+          push: false
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Scan image (Trivy)
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Image size check
+        run: |
+          set -euo pipefail
+          raw=$(docker image inspect "$IMAGE" --format '{{.Size}}')
+          gz=$(docker save "$IMAGE" | gzip | wc -c)
+          echo "uncompressed: $((raw / 1000000)) MB"
+          echo "compressed (docker save | gzip): $((gz / 1000000)) MB (limit ${MAX_SIZE_MB} MB)"
+          if [ "$((gz / 1000000))" -gt "$MAX_SIZE_MB" ]; then
+            echo "::error::compressed image exceeds ${MAX_SIZE_MB} MB"
+            exit 1
+          fi
+
+      - name: Memory check
+        run: |
+          set -euo pipefail
+          docker run -d --name api -p 8000:8000 "$IMAGE"
+          trap 'docker logs api || true; docker rm -f api >/dev/null' EXIT
+          for _ in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/healthz; then ok=1; break; fi
+            sleep 1
+          done
+          echo
+          [ "${ok:-0}" = "1" ] || { echo "::error::/healthz never became ready"; exit 1; }
+          sleep 2
+          usage=$(docker stats --no-stream --format '{{.MemUsage}}' api | awk -F' / ' '{print $1}')
+          echo "memory usage: $usage (limit ${MAX_MEM_MB} MB)"
+          mb=$(echo "$usage" | awk '
+            /GiB/ {printf "%d", $0 * 1024.0 * 1.048576; exit}
+            /MiB/ {printf "%d", $0 * 1.048576; exit}
+            /kB|KiB/ {printf "%d", $0 / 1000; exit}
+            {print 0}')
+          echo "memory usage: ${mb} MB"
+          if [ "$mb" -gt "$MAX_MEM_MB" ]; then
+            echo "::error::memory ${mb} MB exceeds ${MAX_MEM_MB} MB"
+            exit 1
+          fi
