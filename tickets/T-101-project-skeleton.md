@@ -5,7 +5,7 @@
 - Owner: agent (lead session; everything after depends on it)
 - Depends on: T-001
 - Model: sonnet
-- Status: todo
+- Status: done
 
 ## Goal
 An installable, empty `travel_rag_router` package with all quality tooling configured, and the commands in CLAUDE.md working.
