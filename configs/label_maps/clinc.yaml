@@ -1,0 +1,25 @@
+# CLINC150 (plus config) intent -> topic map (SPEC section 5.3, ticket T-202).
+# Intent names are resolved from the dataset card at the pinned revision, not typed by hand;
+# every name below is checked against that list and the build fails if one is missing.
+# `map`: rows go to realworld_* with label_source = dataset_map.
+# `oos`: travel-domain intents with no topic, plus CLINC's own `oos`, go to oos_*.
+# Every other CLINC intent is excluded (not travel).
+source: clinc150
+map:
+  book_flight: FLIGHT
+  flight_status: FLIGHT
+  lost_luggage: BAGGAGE
+  carry_on: BAGGAGE
+oos:
+  - oos
+  - international_visa
+  - plug_type
+  - exchange_rate
+  - timezone
+  - vaccines
+  - book_hotel
+  - car_rental
+  - translate
+  - travel_suggestion
+  - travel_alert
+  - travel_notification

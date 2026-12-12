@@ -1,4 +1,4 @@
-# Data pipeline (SPEC 5.2): ingest -> map_taxonomy -> dedupe -> validate -> split.
+# Data pipeline (SPEC 5.2): ingest -> map_taxonomy -> dedupe -> validate -> split -> build_eval_sets.
 # Run from the repo root: uv run dvc repro
 vars:
   - mod: src/travel_rag_router/data
@@ -66,4 +66,36 @@ stages:
       - data/processed/bitext_val.parquet
       - data/processed/bitext_test.parquet
       - reports/data/bitext_split_report.md:
+          cache: false
+
+  build_eval_sets:
+    cmd: python -m travel_rag_router.data.cli build_eval_sets
+    deps:
+      - data/raw/clinc_readme.md
+      - data/raw/clinc_validation.parquet
+      - data/raw/clinc_test.parquet
+      - data/raw/tweets.csv
+      - data/processed/bitext_train.parquet
+      - configs/label_maps
+      - configs/taxonomy.yaml
+      - ${mod}/realworld.py
+      - ${mod}/text_clean.py
+      - ${mod}/normalise.py
+      - ${mod}/dedupe.py
+      - ${mod}/split.py
+      - ${mod}/schemas.py
+      - ${mod}/reports.py
+    params:
+      - seed
+      - text
+      - dedupe
+      - split.tweets
+      - eval_sets
+    outs:
+      - data/processed/realworld_dev.parquet
+      - data/processed/realworld_test.parquet
+      - data/processed/oos_dev.parquet
+      - data/processed/oos_test.parquet
+      - data/interim/jury_queue.parquet
+      - reports/data/realworld_coverage.md:
           cache: false

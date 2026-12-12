@@ -4,6 +4,7 @@ import pytest
 from travel_rag_router.data.schemas import (
     SchemaViolation,
     bitext_schema,
+    eval_set_schema,
     validate,
 )
 from travel_rag_router.data.taxonomy import Taxonomy
@@ -75,3 +76,35 @@ def test_many_offending_ids_are_truncated() -> None:
     )
     with pytest.raises(SchemaViolation, match=r"\(\+5 more\)"):
         validate(df, bitext_schema(TAX, 20), "x")
+
+
+def _eval() -> pd.DataFrame:
+    return pd.DataFrame(
+        {
+            "id": ["e1", "e2"],
+            "text": ["lost my bag", "what plug do i need"],
+            "topic": ["BAGGAGE", None],
+            "source": ["tweets", "clinc150"],
+            "label_source": ["dataset_map", "dataset_map"],
+            "split": ["realworld_dev", "oos_test"],
+            "original_label": ["Lost Luggage", "plug_type"],
+        }
+    ).astype({"topic": "object"})
+
+
+def test_eval_schema_accepts_null_topic_only_for_oos() -> None:
+    validate(_eval(), eval_set_schema(TAX, 512), "build_eval_sets")
+    bad = _eval()
+    bad.loc[0, "topic"] = None
+    bad.loc[1, "label_source"] = "guess"
+    with pytest.raises(SchemaViolation) as info:
+        validate(bad, eval_set_schema(TAX, 512), "build_eval_sets")
+    message = str(info.value)
+    assert "topic_null_iff_oos" in message and "e1" in message
+    assert "label_source_valid" in message
+
+
+def test_missing_column_is_reported() -> None:
+    bad = _eval().drop(columns=["source"])
+    with pytest.raises(SchemaViolation, match="source"):
+        validate(bad, eval_set_schema(TAX, 512), "build_eval_sets")

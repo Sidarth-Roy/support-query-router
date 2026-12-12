@@ -16,14 +16,16 @@ def test_repo_params_load_and_pin_every_source() -> None:
         "bitext_val": 3,
         "bitext_test": 3,
     }
-    assert raw_path(params, "bitext").as_posix() == "data/raw/bitext.csv"
+    assert params.split.tweets.fold_counts() == {"realworld_dev": 2, "realworld_test": 3}
+    assert raw_path(params, "tweets").as_posix() == "data/raw/tweets.csv"
+    assert raw_path(params, "clinc_test").as_posix() == "data/raw/clinc_test.parquet"
     for source in params.sources.values():
         assert len(source.sha256) == 64 and len(source.revision) == 40
 
 
 def test_missing_source_is_rejected() -> None:
     raw = load_params(REPO / "params.yaml").model_dump()
-    del raw["sources"]["bitext"]
+    del raw["sources"]["tweets"]
     with pytest.raises(ValidationError, match="missing"):
         Params.model_validate(raw)
 
