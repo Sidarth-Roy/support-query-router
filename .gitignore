@@ -43,3 +43,10 @@ CLAUDE.local.md
 .idea/
 .DS_Store
 site/
+
+# Claude Code agent worktrees
+.claude/worktrees/
+
+# Local MLflow store and generated site
+mlruns.db
+mlartifacts/
