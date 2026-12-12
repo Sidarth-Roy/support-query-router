@@ -33,3 +33,15 @@ def test_invalid_log_level_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LOG_LEVEL", "LOUD")
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+@pytest.mark.parametrize("raw", ["info", " Info ", "INFO"])
+def test_log_level_is_case_insensitive(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
+    monkeypatch.setenv("LOG_LEVEL", raw)
+    assert Settings(_env_file=None).log_level == "INFO"
+
+
+@pytest.mark.parametrize("raw", ["", "changeme", "  changeme "])
+def test_placeholder_api_key_means_no_key(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
+    monkeypatch.setenv("API_KEY", raw)
+    assert Settings(_env_file=None).api_key is None
