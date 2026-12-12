@@ -1,0 +1,101 @@
+# Data pipeline (SPEC 5.2): ingest -> map_taxonomy -> dedupe -> validate -> split -> build_eval_sets.
+# Run from the repo root: uv run dvc repro
+vars:
+  - mod: src/travel_rag_router/data
+
+stages:
+  ingest:
+    cmd: python -m travel_rag_router.data.cli ingest
+    deps:
+      - ${mod}/cli.py
+      - ${mod}/config.py
+      - ${mod}/sources.py
+    params:
+      - sources
+    outs:
+      - data/raw
+
+  map_taxonomy:
+    cmd: python -m travel_rag_router.data.cli map_taxonomy
+    deps:
+      - data/raw/bitext.csv
+      - configs/taxonomy.yaml
+      - ${mod}/taxonomy.py
+      - ${mod}/schemas.py
+    params:
+      - text
+    outs:
+      - data/interim/bitext_mapped.parquet
+
+  dedupe:
+    cmd: python -m travel_rag_router.data.cli dedupe
+    deps:
+      - data/interim/bitext_mapped.parquet
+      - ${mod}/normalise.py
+      - ${mod}/dedupe.py
+    params:
+      - seed
+      - dedupe
+    outs:
+      - data/interim/bitext_deduped.parquet
+      - data/interim/bitext_dedupe_stats.json
+
+  validate:
+    cmd: python -m travel_rag_router.data.cli validate
+    deps:
+      - data/interim/bitext_deduped.parquet
+      - configs/taxonomy.yaml
+      - ${mod}/schemas.py
+    outs:
+      - data/interim/bitext_validated.parquet
+
+  split:
+    cmd: python -m travel_rag_router.data.cli split
+    deps:
+      - data/interim/bitext_validated.parquet
+      - data/interim/bitext_dedupe_stats.json
+      - ${mod}/split.py
+      - ${mod}/dedupe.py
+      - ${mod}/reports.py
+    params:
+      - seed
+      - dedupe
+      - split.bitext
+    outs:
+      - data/processed/bitext_train.parquet
+      - data/processed/bitext_val.parquet
+      - data/processed/bitext_test.parquet
+      - reports/data/bitext_split_report.md:
+          cache: false
+
+  build_eval_sets:
+    cmd: python -m travel_rag_router.data.cli build_eval_sets
+    deps:
+      - data/raw/clinc_readme.md
+      - data/raw/clinc_validation.parquet
+      - data/raw/clinc_test.parquet
+      - data/raw/tweets.csv
+      - data/processed/bitext_train.parquet
+      - configs/label_maps
+      - configs/taxonomy.yaml
+      - ${mod}/realworld.py
+      - ${mod}/text_clean.py
+      - ${mod}/normalise.py
+      - ${mod}/dedupe.py
+      - ${mod}/split.py
+      - ${mod}/schemas.py
+      - ${mod}/reports.py
+    params:
+      - seed
+      - text
+      - dedupe
+      - split.tweets
+      - eval_sets
+    outs:
+      - data/processed/realworld_dev.parquet
+      - data/processed/realworld_test.parquet
+      - data/processed/oos_dev.parquet
+      - data/processed/oos_test.parquet
+      - data/interim/jury_queue.parquet
+      - reports/data/realworld_coverage.md:
+          cache: false

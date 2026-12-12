@@ -1,0 +1,20 @@
+# Twitter US Airline Sentiment `negativereason` -> topic map (SPEC section 5.3, ticket T-202).
+# Every value seen in the data must appear in exactly one bucket, or the build fails.
+# `map`: rows go to realworld_* with label_source = dataset_map.
+# `ambiguous`: rows go to data/interim/jury_queue.parquet for the LLM jury (T-203, SPEC D3).
+# `excluded`: dropped. `null` is a missing reason (positive and neutral tweets).
+source: tweets
+map:
+  Lost Luggage: BAGGAGE
+  Damaged Luggage: BAGGAGE
+  Flight Booking Problems: FLIGHT
+ambiguous:
+  - Cancelled Flight
+  - Late Flight
+  - Customer Service Issue
+  - longlines
+excluded:
+  - Bad Flight
+  - Flight Attendant Complaints
+  - Can't Tell
+  - null
