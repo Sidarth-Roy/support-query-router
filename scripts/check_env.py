@@ -21,17 +21,23 @@ def variable_names(example_text: str) -> list[str]:
         line = raw.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
-        names.append(line.split("=", 1)[0].strip())
+        name = line.split("=", 1)[0].strip()
+        if name.startswith("export "):
+            name = name.removeprefix("export ").strip()
+        names.append(name)
     return names
 
 
 def check(names: Iterable[str], env: Mapping[str, str]) -> tuple[list[str], list[str]]:
-    """Split names into (set, missing). A placeholder value counts as missing."""
+    """Split names into (set, missing).
+
+    Empty, "changeme", or a value containing "<...>" (e.g. a URL template) counts as missing.
+    """
     present: list[str] = []
     missing: list[str] = []
     for name in names:
-        value = env.get(name, "")
-        if value and value != PLACEHOLDER:
+        value = env.get(name, "").strip()
+        if value and value != PLACEHOLDER and "<" not in value:
             present.append(name)
         else:
             missing.append(name)
@@ -41,12 +47,18 @@ def check(names: Iterable[str], env: Mapping[str, str]) -> tuple[list[str], list
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     example = Path(args[0]) if args else Path(".env.example")
-    present, missing = check(variable_names(example.read_text(encoding="utf-8")), os.environ)
+    if not example.is_file():
+        print(f"check_env: {example} not found", file=sys.stderr)
+        return 2
+    text = example.read_text(encoding="utf-8-sig")
+    present, missing = check(variable_names(text), os.environ)
     for name in present:
         print(f"set      {name}")
     for name in missing:
         print(f"MISSING  {name}")
     print(f"{len(present)} set, {len(missing)} missing")
+    if missing:
+        print("Missing keys are expected until you finish docs/setup.md (T-002).")
     return 1 if missing else 0
 
 

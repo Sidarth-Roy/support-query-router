@@ -1,6 +1,7 @@
 """Fail if git tracks dataset or model files (SPEC R5.1, CLAUDE.md hard constraints).
 
-Forbidden: anything under data/, and *.onnx, *.parquet, *.csv outside tests/fixtures/.
+Forbidden: anything under data/ (any case), and data or model files (*.onnx, *.parquet,
+*.csv, *.pt, *.pth, *.safetensors, *.pkl, *.joblib, *.skops) outside tests/fixtures/.
 Allowed inside data/: *.dvc files, dvc.lock and .gitignore files (DVC's own metadata).
 Usage: python scripts/check_no_data.py   (reads `git ls-files` from the current repo)
 """
@@ -12,7 +13,17 @@ import sys
 from collections.abc import Iterable
 from pathlib import PurePosixPath
 
-FORBIDDEN_SUFFIXES = (".onnx", ".parquet", ".csv")
+FORBIDDEN_SUFFIXES = (
+    ".onnx",
+    ".parquet",
+    ".csv",
+    ".pt",
+    ".pth",
+    ".safetensors",
+    ".pkl",
+    ".joblib",
+    ".skops",
+)
 ALLOWED_DATA_NAMES = ("dvc.lock", ".gitignore")
 FIXTURES_DIR = "tests/fixtures"
 
@@ -29,7 +40,7 @@ def violations(paths: Iterable[str]) -> list[str]:
         if _is_dvc_metadata(path):
             continue
         in_fixtures = path.parts[:2] == tuple(FIXTURES_DIR.split("/"))
-        under_data = bool(path.parts) and path.parts[0] == "data"
+        under_data = bool(path.parts) and path.parts[0].lower() == "data"
         bad_suffix = path.suffix.lower() in FORBIDDEN_SUFFIXES and not in_fixtures
         if under_data or bad_suffix:
             bad.append(raw)

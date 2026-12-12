@@ -31,7 +31,14 @@ def main(stdin_text: str, run: RunFn = subprocess.run) -> int:
         )
         return 0
     try:
-        result = run(["task", "test"], capture_output=True, text=True, check=False)
+        result = run(
+            ["task", "test"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
     except OSError as exc:
         print(f"stop_tests: could not run `task test`: {exc}", file=sys.stderr)
         return 0
@@ -44,4 +51,4 @@ def main(stdin_text: str, run: RunFn = subprocess.run) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.stdin.read()))
+    sys.exit(main(sys.stdin.buffer.read().decode("utf-8", errors="replace")))
