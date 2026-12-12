@@ -20,7 +20,8 @@ Hard constraints:
 - One test file: uv run pytest tests/unit/test_x.py -q              [T-101]
 - Lint and typecheck: task lint typecheck                           [T-101]
 - Check keys are set (prints no values): task check-env             [T-101]
-- Run locally: docker compose -f docker/compose.yaml up             [T-104]
+- Run locally: docker compose -f docker/compose.yaml up -d          [T-104]
+- Run API without Docker: uv run uvicorn travel_rag_router.serving.app:app --port 8000
 - Eval: task eval MODEL=<registry-uri>                              [P3]
 
 ## Rules for the agent

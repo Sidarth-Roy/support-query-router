@@ -25,10 +25,12 @@ stop_tests = _load("stop_tests")
 class FakeRun:
     def __init__(self, returncode: int = 0, stdout: str = "", stderr: str = "") -> None:
         self.calls: list[list[str]] = []
+        self.kwargs: list[dict[str, Any]] = []
         self._result = SimpleNamespace(returncode=returncode, stdout=stdout, stderr=stderr)
 
-    def __call__(self, cmd: list[str], **_: Any) -> Any:
+    def __call__(self, cmd: list[str], **kwargs: Any) -> Any:
         self.calls.append(cmd)
+        self.kwargs.append(kwargs)
         return self._result
 
 
@@ -46,8 +48,8 @@ def test_python_file_runs_format_and_check_fix() -> None:
     run = FakeRun()
     assert format_python.main(_edit("/x/a.py"), run) == 0
     assert run.calls == [
-        ["uv", "run", "ruff", "format", "/x/a.py"],
-        ["uv", "run", "ruff", "check", "--fix", "/x/a.py"],
+        ["uv", "run", "ruff", "format", "--", "/x/a.py"],
+        ["uv", "run", "ruff", "check", "--fix", "--", "/x/a.py"],
     ]
 
 
@@ -76,6 +78,8 @@ def test_failing_tests_exit_two_with_tail(capsys: Any) -> None:
     assert run.calls == [["task", "test"]]
     err = capsys.readouterr().err
     assert "line99" in err
+    assert "line60" in err
+    assert "line59\n" not in err
     assert "line0\n" not in err
 
 
@@ -85,7 +89,31 @@ def test_passing_tests_exit_zero() -> None:
     assert run.calls == [["task", "test"]]
 
 
-def test_stop_hook_malformed_stdin_does_not_crash() -> None:
+def test_stop_hook_malformed_stdin_still_runs_tests() -> None:
+    # Malformed input is treated as "not active": tests still gate the stop.
     run = FakeRun(returncode=0)
     assert stop_tests.main("garbage", run) == 0
     assert stop_tests.main("[1]", run) == 0
+    assert run.calls == [["task", "test"], ["task", "test"]]
+
+
+def test_stop_hook_decodes_output_as_utf8() -> None:
+    run = FakeRun(returncode=0)
+    stop_tests.main("{}", run)
+    assert run.kwargs[-1]["encoding"] == "utf-8"
+    assert run.kwargs[-1]["errors"] == "replace"
+
+
+def test_format_handles_upper_case_and_stub_suffixes() -> None:
+    run = FakeRun()
+    format_python.main(_edit("/x/A.PY"), run)
+    format_python.main(_edit("/x/b.pyi"), run)
+    assert len(run.calls) == 4
+    assert all(kw["encoding"] == "utf-8" for kw in run.kwargs)
+
+
+def test_format_survives_decode_error() -> None:
+    def boom(cmd: list[str], **_: Any) -> Any:
+        raise UnicodeDecodeError("utf-8", b"\x81", 0, 1, "bad")
+
+    assert format_python.main(_edit("/x/a.py"), boom) == 0
