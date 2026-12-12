@@ -1,0 +1,24 @@
+# Pipeline parameters (SPEC section 5). Every source is pinned to a Hugging Face commit and a
+# SHA-256 of the downloaded file (SPEC R5.2). Hashes were computed on first download (2026-12-13).
+seed: 42
+
+sources:
+  bitext:
+    repo: bitext/Bitext-travel-llm-chatbot-training-dataset
+    revision: acd6b7f0c81081ab6f2d2e284eba5c73f0342b08
+    file: bitext-travel-llm-chatbot-training-dataset.csv
+    sha256: 426a6c7041ef7f71a2e05f21aa09148bb2b83fca35cc8dd6e511029efc96c8ca
+    licence: CDLA-Sharing-1.0
+
+text:
+  max_chars: 512
+
+dedupe:
+  lsh_threshold: 0.9
+  num_perm: 128
+  shingle_size: 3
+
+split:
+  bitext:
+    n_folds: 20
+    fractions: {bitext_train: 0.70, bitext_val: 0.15, bitext_test: 0.15}

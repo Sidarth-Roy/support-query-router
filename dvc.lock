@@ -1,0 +1,165 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m travel_rag_router.data.cli ingest
+    deps:
+    - path: src/travel_rag_router/data/cli.py
+      hash: md5
+      md5: 67e606dca075c0f75878303889cd9542
+      size: 6515
+    - path: src/travel_rag_router/data/config.py
+      hash: md5
+      md5: be1f6f7ee7fa99f5868fc8603d0a4edb
+      size: 3300
+    - path: src/travel_rag_router/data/sources.py
+      hash: md5
+      md5: ce1a329d58d9a07bbe1071aff5c71672
+      size: 2124
+    params:
+      params.yaml:
+        sources:
+          bitext:
+            repo: bitext/Bitext-travel-llm-chatbot-training-dataset
+            revision: acd6b7f0c81081ab6f2d2e284eba5c73f0342b08
+            file: bitext-travel-llm-chatbot-training-dataset.csv
+            sha256:
+              426a6c7041ef7f71a2e05f21aa09148bb2b83fca35cc8dd6e511029efc96c8ca
+            licence: CDLA-Sharing-1.0
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: d83588a133f23f1c43fd7fa8a53bfe42.dir
+      size: 19679834
+      nfiles: 1
+  map_taxonomy:
+    cmd: python -m travel_rag_router.data.cli map_taxonomy
+    deps:
+    - path: configs/taxonomy.yaml
+      hash: md5
+      md5: 1d07ff057eb72bd9fbe0bb06168da4de
+      size: 1445
+    - path: data/raw/bitext.csv
+      hash: md5
+      md5: 342545b391e310aae0fa38456ce59eec
+      size: 19679834
+    - path: src/travel_rag_router/data/schemas.py
+      hash: md5
+      md5: c5814f68435476d3d61bbc87611f9b81
+      size: 4244
+    - path: src/travel_rag_router/data/taxonomy.py
+      hash: md5
+      md5: 3420b91dd45da1929517f662e2426de8
+      size: 3404
+    params:
+      params.yaml:
+        text:
+          max_chars: 512
+    outs:
+    - path: data/interim/bitext_mapped.parquet
+      hash: md5
+      md5: 43571074bfbbc5ecc5612e73b6cb29d0
+      size: 768991
+  dedupe:
+    cmd: python -m travel_rag_router.data.cli dedupe
+    deps:
+    - path: data/interim/bitext_mapped.parquet
+      hash: md5
+      md5: 43571074bfbbc5ecc5612e73b6cb29d0
+      size: 768991
+    - path: src/travel_rag_router/data/dedupe.py
+      hash: md5
+      md5: 423a3c271dce0bdf5de95fe53957d673
+      size: 3799
+    - path: src/travel_rag_router/data/normalise.py
+      hash: md5
+      md5: cfb8155948b1decb432eba14a3b022a6
+      size: 687
+    params:
+      params.yaml:
+        dedupe:
+          lsh_threshold: 0.9
+          num_perm: 128
+          shingle_size: 3
+        seed: 42
+    outs:
+    - path: data/interim/bitext_dedupe_stats.json
+      hash: md5
+      md5: 91f110894091120b7329895ce5ad6930
+      size: 320
+    - path: data/interim/bitext_deduped.parquet
+      hash: md5
+      md5: 2c7de02bb8e698b50df03d3b134554f1
+      size: 1420894
+  validate:
+    cmd: python -m travel_rag_router.data.cli validate
+    deps:
+    - path: configs/taxonomy.yaml
+      hash: md5
+      md5: 1d07ff057eb72bd9fbe0bb06168da4de
+      size: 1445
+    - path: data/interim/bitext_deduped.parquet
+      hash: md5
+      md5: 2c7de02bb8e698b50df03d3b134554f1
+      size: 1420894
+    - path: src/travel_rag_router/data/schemas.py
+      hash: md5
+      md5: c5814f68435476d3d61bbc87611f9b81
+      size: 4244
+    outs:
+    - path: data/interim/bitext_validated.parquet
+      hash: md5
+      md5: 2c7de02bb8e698b50df03d3b134554f1
+      size: 1420894
+  split:
+    cmd: python -m travel_rag_router.data.cli split
+    deps:
+    - path: data/interim/bitext_dedupe_stats.json
+      hash: md5
+      md5: 91f110894091120b7329895ce5ad6930
+      size: 320
+    - path: data/interim/bitext_validated.parquet
+      hash: md5
+      md5: 2c7de02bb8e698b50df03d3b134554f1
+      size: 1420894
+    - path: src/travel_rag_router/data/dedupe.py
+      hash: md5
+      md5: 423a3c271dce0bdf5de95fe53957d673
+      size: 3799
+    - path: src/travel_rag_router/data/reports.py
+      hash: md5
+      md5: c51f26979a5be8dcf1b5acf18fd65a98
+      size: 3834
+    - path: src/travel_rag_router/data/split.py
+      hash: md5
+      md5: 3437e44e1876e5db3c298778543d88fd
+      size: 2624
+    params:
+      params.yaml:
+        dedupe:
+          lsh_threshold: 0.9
+          num_perm: 128
+          shingle_size: 3
+        seed: 42
+        split.bitext:
+          n_folds: 20
+          fractions:
+            bitext_train: 0.7
+            bitext_val: 0.15
+            bitext_test: 0.15
+    outs:
+    - path: data/processed/bitext_test.parquet
+      hash: md5
+      md5: 33d38265bf75e60ef5fd103dd59b1561
+      size: 228984
+    - path: data/processed/bitext_train.parquet
+      hash: md5
+      md5: 84e67ec8a78a5f654c3a29af622467f1
+      size: 1021581
+    - path: data/processed/bitext_val.parquet
+      hash: md5
+      md5: 5fb70c3c6e74ff091c0e8f29d7449acf
+      size: 230149
+    - path: reports/data/bitext_split_report.md
+      hash: md5
+      md5: cb032a8b6510da5fc5bbeea6ccc19815
+      size: 2217
