@@ -1,0 +1,64 @@
+[project]
+name = "travel-rag-router"
+version = "0.1.0"
+description = "Routes airline support questions to the right policy documents before RAG retrieval."
+authors = [
+    { name = "Sidarth Roy" }
+]
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+readme = "README.md"
+dependencies = [
+    "fastapi==0.168.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "uvicorn==0.56.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx==0.29.0",
+    "hypothesis==6.173.2",
+    "mypy==2.4.1",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.7",
+]
+docs = [
+    "mkdocs-material==9.8.2",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --cov=travel_rag_router --cov-report=term-missing --cov-fail-under=85"
+markers = [
+    "integration: needs Docker services (Qdrant, Redis)",
+    "live: calls a live external API; never runs in PR CI",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["travel_rag_router"]
