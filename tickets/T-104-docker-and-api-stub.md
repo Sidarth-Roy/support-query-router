@@ -5,7 +5,7 @@
 - Owner: agent
 - Depends on: T-101
 - Model: sonnet
-- Status: todo
+- Status: merged locally; image build, memory and size checks pending (Docker engine was not running)
 
 ## Goal
 `docker compose up` runs a stub API with Redis and Qdrant, and CI builds and scans the image.

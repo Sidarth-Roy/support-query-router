@@ -5,7 +5,7 @@
 - Owner: agent (the change to `.claude/settings.json` needs owner approval in the PR)
 - Depends on: T-101
 - Model: sonnet
-- Status: todo
+- Status: merged locally; GitHub checks pending T-002
 
 ## Goal
 The agent setup enforces the rules that must never break, and the review subagents exist.

@@ -5,7 +5,7 @@
 - Owner: agent
 - Depends on: T-101, T-002 (the repo must exist on GitHub)
 - Model: sonnet
-- Status: todo
+- Status: merged locally; GitHub checks pending T-002
 
 ## Goal
 Every PR runs the E1 CI gate (SPEC §10.2), and dependencies and secrets are watched automatically.
