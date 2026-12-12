@@ -13,5 +13,15 @@ Numbering: `T-<phase><nn>`, for example T-101 = phase P1, ticket 01. Branch: `ti
 | [T-104](T-104-docker-and-api-stub.md) | Docker Compose and API stub | serving | agent | T-101 | todo |
 | [T-105](T-105-docs-site-and-repo-files.md) | Docs site and repo files | docs | agent | T-101, T-002 | todo |
 | [T-106](T-106-p1-close.md) | Close P1 | shared | agent | T-101–T-105 | todo |
+| [T-201](T-201-data-pipeline-bitext.md) | Bitext ingest, taxonomy, dedupe, split | data | agent | P1 | todo |
+| [T-202](T-202-realworld-and-oos-sets.md) | Real-world and out-of-scope eval sets | data | agent | T-201 | todo |
+| [T-203](T-203-llm-jury.md) | LLM jury for ambiguous rows | data + models | agent | T-202, **T-002** | blocked |
+| [T-204](T-204-knowledge-base.md) | Northwind Air knowledge base | kb | agent | **T-002** | blocked |
+| [T-205](T-205-dataset-card-and-p2-note.md) | Dataset card and P2 learning note | docs | agent | T-201, T-202 | todo |
+| [T-301](T-301-logreg-baseline.md) | Embeddings and logreg baseline | models | agent | T-201, T-202 | todo |
+| [T-302](T-302-eval-harness-calibration-threshold.md) | Eval harness, calibration, threshold | models | agent | T-301 | todo |
+| [T-303](T-303-model-card-and-p3-note.md) | logreg model card and P3 learning note | docs | agent | T-302 | todo |
 
 **Order:** T-101 first, in the lead session; it adds every P1 dependency, so no later P1 ticket touches `pyproject.toml` or `uv.lock`. Then T-102 (ci lane), T-103 (agent lane), T-104 (serving lane) and T-105 (docs lane) run in parallel, one worktree each, because their files do not overlap (CLAUDE.md lanes). T-102 and T-105 also wait for T-002, which the owner does in parallel. T-106 closes the phase.
+
+**P2–P3:** T-201 → T-202 → T-301 → T-302 → T-303, with T-205 after T-202. T-203 and T-204 wait for the owner's API keys (T-002). The primary model comparison uses only `dataset_map` rows (SPEC R5.12), so P3 does not depend on the jury.
