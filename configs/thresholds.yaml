@@ -1,0 +1,20 @@
+# Routing thresholds and calibrators per model (SPEC R6.5, R6.6, ADR 0012).
+# Written by `python -m travel_rag_router.evaluation.run_eval`; do not edit by hand.
+# Fitted on realworld_dev + oos_dev only. `sha256` covers every other key of the entry.
+logreg:
+  threshold: 1.0
+  qualified: false
+  rule: 'SPEC R6.5: smallest t with routed precision >= target for every t'' >= t routing >= min_routed
+    dev rows; else 1.0'
+  target_precision: 0.97
+  min_routed: 50
+  fitted_on: [realworld_dev, oos_dev]
+  dev_precision: null
+  dev_coverage: 0.0
+  dev_routed: 0
+  dev_rows: 923
+  calibration: {method: sigmoid, slope: 0.16229422787282768, intercept: -1.3939156740378154}
+  model_uri: models:/travel-router-logreg/1
+  eval_run_id: 9dd64ec4794f4a67a3816ab032f56272
+  data_md5: {data.realworld_dev.md5: c40bc55c7f9a052823d31174fce40c47, data.oos_dev.md5: 67c8e16e94b5a438b921c5b8ae6298e4}
+  sha256: 292919f973d6e01d31c498309ed10c19c2879668c0ac0d881a5bd2ab82536809

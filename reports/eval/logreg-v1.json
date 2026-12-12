@@ -1,0 +1,517 @@
+{
+  "splits": {
+    "bitext_val": 4425,
+    "bitext_test": 4425,
+    "realworld_dev": 603,
+    "realworld_test": 904,
+    "oos_dev": 320,
+    "oos_test": 1330
+  },
+  "calibration": {
+    "method": "sigmoid",
+    "cv_folds": 5,
+    "cv_ece": {
+      "none": 0.4215484941626446,
+      "temperature": 0.03504454905342906,
+      "sigmoid": 0.01707453106538129,
+      "isotonic": 0.020552438937517882
+    },
+    "params": {
+      "method": "sigmoid",
+      "slope": 0.16229422787282768,
+      "intercept": -1.3939156740378154
+    },
+    "fitted_on": [
+      "realworld_dev",
+      "oos_dev"
+    ],
+    "dev_ece_after_fit": 0.023180432821511103
+  },
+  "threshold": {
+    "value": 1.0,
+    "qualified": false,
+    "reason": "no threshold routes >= 50 dev rows at precision >= 0.97",
+    "target_precision": 0.97,
+    "min_routed": 50,
+    "dev": {
+      "n": 923,
+      "routed": 0,
+      "routed_correct": 0,
+      "precision": NaN,
+      "coverage": 0.0,
+      "fallback_rate": 1.0
+    },
+    "dev_realworld": {
+      "n": 603,
+      "routed": 0,
+      "routed_correct": 0,
+      "precision": NaN,
+      "coverage": 0.0,
+      "fallback_rate": 1.0
+    },
+    "dev_oos": {
+      "n": 320,
+      "routed": 0,
+      "routed_correct": 0,
+      "precision": NaN,
+      "coverage": 0.0,
+      "fallback_rate": 1.0
+    },
+    "dev_best_supported": {
+      "n": 923,
+      "routed": 143,
+      "routed_correct": 48,
+      "precision": 0.3356643356643357,
+      "coverage": 0.15492957746478872,
+      "fallback_rate": 0.8450704225352113,
+      "threshold": 0.28113255335141896
+    },
+    "sha256": "292919f973d6e01d31c498309ed10c19c2879668c0ac0d881a5bd2ab82536809"
+  },
+  "bitext_val": {
+    "n": 4425,
+    "accuracy": 0.9961581920903955,
+    "macro_f1": 0.9969902118162932,
+    "macro_f1_labels": [
+      "BAGGAGE",
+      "BOARDING_PASS",
+      "CANCELLATION_FEE",
+      "CHECK_IN",
+      "CONTACT",
+      "FLIGHT",
+      "PRICES",
+      "REFUND",
+      "SEAT",
+      "TIME",
+      "TRIP"
+    ],
+    "per_topic": [
+      {
+        "topic": "BAGGAGE",
+        "support": 132,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "topic": "BOARDING_PASS",
+        "support": 208,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "topic": "CANCELLATION_FEE",
+        "support": 139,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "topic": "CHECK_IN",
+        "support": 115,
+        "precision": 1.0,
+        "recall": 0.991304347826087,
+        "f1": 0.9956331877729258
+      },
+      {
+        "topic": "CONTACT",
+        "support": 118,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "topic": "FLIGHT",
+        "support": 1504,
+        "precision": 0.9973386560212908,
+        "recall": 0.9966755319148937,
+        "f1": 0.9970069837046891
+      },
+      {
+        "topic": "PRICES",
+        "support": 261,
+        "precision": 0.9847908745247148,
+        "recall": 0.9923371647509579,
+        "f1": 0.9885496183206107
+      },
+      {
+        "topic": "REFUND",
+        "support": 129,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "topic": "SEAT",
+        "support": 212,
+        "precision": 0.986046511627907,
+        "recall": 1.0,
+        "f1": 0.9929742388758782
+      },
+      {
+        "topic": "TIME",
+        "support": 229,
+        "precision": 1.0,
+        "recall": 0.9956331877729258,
+        "f1": 0.9978118161925602
+      },
+      {
+        "topic": "TRIP",
+        "support": 1378,
+        "precision": 0.9956395348837209,
+        "recall": 0.9941944847605225,
+        "f1": 0.9949164851125636
+      }
+    ]
+  },
+  "bitext_test": {
+    "n": 4425,
+    "accuracy": 0.9957062146892656,
+    "macro_f1": 0.9969148498860299,
+    "macro_f1_labels": [
+      "BAGGAGE",
+      "BOARDING_PASS",
+      "CANCELLATION_FEE",
+      "CHECK_IN",
+      "CONTACT",
+      "FLIGHT",
+      "PRICES",
+      "REFUND",
+      "SEAT",
+      "TIME",
+      "TRIP"
+    ],
+    "per_topic": [
+      {
+        "topic": "BAGGAGE",
+        "support": 132,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "topic": "BOARDING_PASS",
+        "support": 209,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "topic": "CANCELLATION_FEE",
+        "support": 139,
+        "precision": 0.9928571428571429,
+        "recall": 1.0,
+        "f1": 0.996415770609319
+      },
+      {
+        "topic": "CHECK_IN",
+        "support": 116,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "topic": "CONTACT",
+        "support": 117,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "topic": "FLIGHT",
+        "support": 1505,
+        "precision": 0.9953611663353215,
+        "recall": 0.9980066445182725,
+        "f1": 0.9966821499668215
+      },
+      {
+        "topic": "PRICES",
+        "support": 261,
+        "precision": 0.9885496183206107,
+        "recall": 0.9923371647509579,
+        "f1": 0.9904397705544933
+      },
+      {
+        "topic": "REFUND",
+        "support": 128,
+        "precision": 1.0,
+        "recall": 0.9921875,
+        "f1": 0.996078431372549
+      },
+      {
+        "topic": "SEAT",
+        "support": 214,
+        "precision": 0.9906976744186047,
+        "recall": 0.9953271028037384,
+        "f1": 0.993006993006993
+      },
+      {
+        "topic": "TIME",
+        "support": 229,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "topic": "TRIP",
+        "support": 1375,
+        "precision": 0.9956172388604821,
+        "recall": 0.9912727272727273,
+        "f1": 0.9934402332361516
+      }
+    ]
+  },
+  "realworld_test": {
+    "n": 904,
+    "accuracy": 0.33517699115044247,
+    "macro_f1": 0.4479634296965084,
+    "macro_f1_labels": [
+      "BAGGAGE",
+      "FLIGHT"
+    ],
+    "per_topic": [
+      {
+        "topic": "BAGGAGE",
+        "support": 534,
+        "precision": 1.0,
+        "recall": 0.17228464419475656,
+        "f1": 0.2939297124600639
+      },
+      {
+        "topic": "FLIGHT",
+        "support": 370,
+        "precision": 0.6374622356495468,
+        "recall": 0.5702702702702702,
+        "f1": 0.6019971469329529
+      }
+    ],
+    "topics_measured": "2/11",
+    "ece_raw": 0.28454778011440324,
+    "ece_calibrated": 0.11333688117451154,
+    "routing": {
+      "n": 904,
+      "routed": 0,
+      "routed_correct": 0,
+      "precision": NaN,
+      "coverage": 0.0,
+      "fallback_rate": 1.0
+    },
+    "by_source": {
+      "clinc150": {
+        "n": 120,
+        "accuracy": 0.5333333333333333,
+        "macro_f1": 0.5888888888888889,
+        "macro_f1_labels": [
+          "BAGGAGE",
+          "FLIGHT"
+        ],
+        "per_topic": [
+          {
+            "topic": "BAGGAGE",
+            "support": 60,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          {
+            "topic": "FLIGHT",
+            "support": 60,
+            "precision": 0.7424242424242424,
+            "recall": 0.8166666666666667,
+            "f1": 0.7777777777777778
+          }
+        ]
+      },
+      "tweets": {
+        "n": 784,
+        "accuracy": 0.3048469387755102,
+        "macro_f1": 0.4214850469502091,
+        "macro_f1_labels": [
+          "BAGGAGE",
+          "FLIGHT"
+        ],
+        "per_topic": [
+          {
+            "topic": "BAGGAGE",
+            "support": 474,
+            "precision": 1.0,
+            "recall": 0.16244725738396623,
+            "f1": 0.279491833030853
+          },
+          {
+            "topic": "FLIGHT",
+            "support": 310,
+            "precision": 0.6113207547169811,
+            "recall": 0.5225806451612903,
+            "f1": 0.5634782608695652
+          }
+        ]
+      }
+    },
+    "ci95": {
+      "accuracy": {
+        "estimate": 0.33517699115044247,
+        "lower": 0.3008849557522124,
+        "upper": 0.3639380530973451
+      },
+      "macro_f1": {
+        "estimate": 0.4479634296965084,
+        "lower": 0.4113207055974152,
+        "upper": 0.47920733399638976
+      },
+      "ece_calibrated": {
+        "estimate": 0.11333688117451154,
+        "lower": 0.08778609845969894,
+        "upper": 0.14191723483308555
+      },
+      "fallback_rate": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      }
+    }
+  },
+  "realworld_test_jury": null,
+  "routing_test": {
+    "realworld_plus_oos": {
+      "n": 2234,
+      "routed": 0,
+      "routed_correct": 0,
+      "precision": NaN,
+      "coverage": 0.0,
+      "fallback_rate": 1.0
+    },
+    "realworld_plus_oos_precision_ci95": {
+      "estimate": NaN,
+      "lower": NaN,
+      "upper": NaN
+    },
+    "realworld_fallback_rate": 1.0,
+    "oos": {
+      "n": 1330,
+      "routed": 0,
+      "routed_correct": 0,
+      "precision": NaN,
+      "coverage": 0.0,
+      "fallback_rate": 1.0
+    },
+    "oos_fallback_rate": 1.0,
+    "ece_realworld_plus_oos_raw": 0.4738296524729231,
+    "ece_realworld_plus_oos_calibrated": 0.08565649739992325
+  },
+  "realworld_dev": {
+    "n": 603,
+    "accuracy": 0.351575456053068,
+    "macro_f1": 0.48375236435508895,
+    "macro_f1_labels": [
+      "BAGGAGE",
+      "FLIGHT"
+    ],
+    "per_topic": [
+      {
+        "topic": "BAGGAGE",
+        "support": 356,
+        "precision": 1.0,
+        "recall": 0.1853932584269663,
+        "f1": 0.3127962085308057
+      },
+      {
+        "topic": "FLIGHT",
+        "support": 247,
+        "precision": 0.7336683417085427,
+        "recall": 0.5910931174089069,
+        "f1": 0.6547085201793722
+      }
+    ]
+  },
+  "latency": {
+    "single_p50_ms": 13.031850001425482,
+    "single_p95_ms": 20.794095000746893,
+    "batch_size": 32,
+    "batch_p50_ms": 668.4132999944268,
+    "batch_p95_ms": 912.7731499953368,
+    "n_single": 200,
+    "n_batches": 30,
+    "batch_p50_per_query_ms": 20.887915624825837
+  },
+  "targets": [
+    {
+      "metric": "Macro F1, bitext_test",
+      "value": 0.9969148498860299,
+      "op": ">=",
+      "target": 0.95,
+      "met": true,
+      "note": ""
+    },
+    {
+      "metric": "Macro F1, realworld_test",
+      "value": 0.4479634296965084,
+      "op": ">=",
+      "target": 0.8,
+      "met": false,
+      "note": "measured topics only (2/11)"
+    },
+    {
+      "metric": "ECE, realworld_test, after calibration",
+      "value": 0.11333688117451154,
+      "op": "<=",
+      "target": 0.05,
+      "met": false,
+      "note": ""
+    },
+    {
+      "metric": "Routed precision at threshold, realworld_test + oos_test",
+      "value": NaN,
+      "op": ">=",
+      "target": 0.97,
+      "met": false,
+      "note": ""
+    },
+    {
+      "metric": "Fallback rate, realworld_test",
+      "value": 1.0,
+      "op": "<=",
+      "target": 0.2,
+      "met": false,
+      "note": ""
+    },
+    {
+      "metric": "oos_test routed to fallback",
+      "value": 1.0,
+      "op": ">=",
+      "target": 0.8,
+      "met": true,
+      "note": ""
+    },
+    {
+      "metric": "p95 latency, single query (ms)",
+      "value": 20.794095000746893,
+      "op": "<=",
+      "target": 30.0,
+      "met": true,
+      "note": "N1 is server-side on ubuntu-latest; this is in-process on the dev laptop"
+    }
+  ],
+  "meta": {
+    "model_uri": "models:/travel-router-logreg@challenger",
+    "registered_name": "travel-router-logreg",
+    "registered_version": "1",
+    "train_run_id": "f2c300a12bfd4b6d835e668d8a249592",
+    "eval_run_id": "9dd64ec4794f4a67a3816ab032f56272",
+    "git_sha": "ba31f1bca5de6a500239751775cd69a7d673656b",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "logreg_C": "10.0",
+    "seed": 42,
+    "n_bootstrap": 1000,
+    "command": "python -m travel_rag_router.evaluation.run_eval --model models:/travel-router-logreg@challenger",
+    "data_md5": {
+      "data.bitext_val.md5": "5fb70c3c6e74ff091c0e8f29d7449acf",
+      "data.bitext_test.md5": "33d38265bf75e60ef5fd103dd59b1561",
+      "data.realworld_dev.md5": "c40bc55c7f9a052823d31174fce40c47",
+      "data.realworld_test.md5": "db3d5b95f3f48b595d9b310ffc4aa2f8",
+      "data.oos_dev.md5": "67c8e16e94b5a438b921c5b8ae6298e4",
+      "data.oos_test.md5": "27898c266e3f7c073e08720eaadda722"
+    }
+  }
+}
