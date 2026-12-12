@@ -15,6 +15,7 @@ INTERIM_DIR = Path("data/interim")
 PROCESSED_DIR = Path("data/processed")
 REPORTS_DIR = Path("reports/data")
 TAXONOMY_PATH = Path("configs/taxonomy.yaml")
+LABEL_MAPS_DIR = Path("configs/label_maps")
 PARAMS_PATH = Path("params.yaml")
 
 
@@ -78,6 +79,15 @@ class SplitSpec(_Strict):
 
 class SplitParams(_Strict):
     bitext: SplitSpec
+    tweets: SplitSpec
+
+
+class EvalSetParams(_Strict):
+    clinc_config: str
+    tweet_min_words: int = Field(ge=1)
+    min_topic_test_rows: int = Field(ge=1)
+    realworld_test_min_rows: int = Field(ge=0)
+    realworld_dev_min_rows: int = Field(ge=0)
 
 
 class Params(_Strict):
@@ -86,11 +96,12 @@ class Params(_Strict):
     text: TextParams
     dedupe: DedupeParams
     split: SplitParams
+    eval_sets: EvalSetParams
 
     @field_validator("sources")
     @classmethod
     def _required_sources(cls, value: dict[str, Source]) -> dict[str, Source]:
-        required = {"bitext"}
+        required = {"bitext", "clinc_readme", "clinc_validation", "clinc_test", "tweets"}
         missing = sorted(required - value.keys())
         if missing:
             raise ValueError(f"params.yaml sources is missing {missing}")

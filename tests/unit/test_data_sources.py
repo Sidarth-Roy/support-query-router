@@ -72,10 +72,10 @@ def test_http_download_streams_response(tmp_path: Path, monkeypatch: pytest.Monk
 
 
 @pytest.mark.live
-def test_live_download_of_pinned_bitext(tmp_path: Path) -> None:
+def test_live_download_of_pinned_clinc_readme(tmp_path: Path) -> None:
     from travel_rag_router.data.config import load_params
 
     repo = Path(__file__).resolve().parents[2]
     params = load_params(repo / "params.yaml")
-    path = fetch_source("bitext", params.sources["bitext"], tmp_path)
-    assert sha256_file(path) == params.sources["bitext"].sha256
+    path = fetch_source("clinc_readme", params.sources["clinc_readme"], tmp_path)
+    assert sha256_file(path) == params.sources["clinc_readme"].sha256

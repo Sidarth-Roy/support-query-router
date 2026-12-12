@@ -15,6 +15,8 @@ import pandera.pandas as pa
 from travel_rag_router.data.taxonomy import Taxonomy
 
 BITEXT_SPLITS = ("bitext_train", "bitext_val", "bitext_test")
+EVAL_SPLITS = ("realworld_dev", "realworld_test", "oos_dev", "oos_test")
+LABEL_SOURCES = ("dataset_map", "jury_consensus")
 MAX_IDS_IN_MESSAGE = 20
 
 
@@ -66,6 +68,34 @@ def bitext_schema(
     if split:
         columns["split"] = pa.Column(str, _isin(list(BITEXT_SPLITS), "split_valid"))
     return pa.DataFrameSchema(columns, checks=[_topic_matches_intent(taxonomy)], strict=False)
+
+
+def eval_set_schema(
+    taxonomy: Taxonomy, max_chars: int, splits: Iterable[str] = EVAL_SPLITS
+) -> pa.DataFrameSchema:
+    """Real-world and out-of-scope rows. topic is null exactly when the split is oos_*."""
+    return pa.DataFrameSchema(
+        {
+            "id": _id_column(),
+            "text": _text_column(max_chars),
+            "topic": pa.Column(
+                str,
+                _isin(list(taxonomy.topics), "topic_in_taxonomy"),
+                nullable=True,
+            ),
+            "source": pa.Column(str, _isin(["clinc150", "tweets"], "source_known")),
+            "label_source": pa.Column(str, _isin(list(LABEL_SOURCES), "label_source_valid")),
+            "split": pa.Column(str, _isin(list(splits), "split_valid")),
+            "original_label": pa.Column(str, nullable=True),
+        },
+        checks=[
+            pa.Check(
+                lambda df: df["topic"].isna() == df["split"].str.startswith("oos_"),
+                name="topic_null_iff_oos",
+            )
+        ],
+        strict=True,
+    )
 
 
 def _offending_ids(df: pd.DataFrame, index_values: Iterable[Any]) -> list[str]:
