@@ -1,0 +1,44 @@
+# https://taskfile.dev  -  run `task --list` to see every task.
+version: "3"
+
+dotenv: [".env"]
+
+tasks:
+  install:
+    desc: Install the exact locked dependencies
+    cmds:
+      - uv sync --frozen --all-groups
+
+  test:
+    desc: Run the unit tests with coverage (integration and live tests excluded)
+    cmds:
+      - uv run pytest -m "not integration and not live" {{.CLI_ARGS}}
+
+  lint:
+    desc: Check formatting and lint rules
+    cmds:
+      - uv run ruff format --check .
+      - uv run ruff check .
+
+  format:
+    desc: Format code and apply safe lint fixes
+    cmds:
+      - uv run ruff format .
+      - uv run ruff check --fix .
+
+  typecheck:
+    desc: Run mypy in strict mode on src/
+    cmds:
+      - uv run mypy
+
+  check-env:
+    desc: Report which variables from .env.example are set (prints no values)
+    cmds:
+      - uv run python scripts/check_env.py .env.example
+
+  all:
+    desc: Lint, typecheck and test
+    cmds:
+      - task: lint
+      - task: typecheck
+      - task: test
