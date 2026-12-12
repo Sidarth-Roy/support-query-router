@@ -53,7 +53,7 @@ def per_topic(
     y_true: Sequence[str], y_pred: Sequence[str], labels: Sequence[str]
 ) -> list[TopicScore]:
     p, r, f, s = precision_recall_fscore_support(
-        list(y_true), list(y_pred), labels=list(labels), zero_division=0
+        list(y_true), list(y_pred), labels=list(labels), average=None, zero_division=0
     )
     return [
         TopicScore(str(t), int(n), float(pi), float(ri), float(fi))
@@ -142,6 +142,23 @@ def routing_stats(
         routed=int(routed.sum()),
         routed_correct=int((routed & corr).sum()),
     )
+
+
+def best_supported(
+    confidence: npt.ArrayLike, correct: npt.ArrayLike, min_routed: int = MIN_ROUTED
+) -> RoutingStats | None:
+    """Diagnostic: the threshold with the highest routed precision among those routing at
+    least `min_routed` rows (ties: more rows routed). None when no threshold has that support."""
+    conf = np.asarray(confidence, dtype=np.float64)
+    corr = np.asarray(correct, dtype=bool)
+    best: RoutingStats | None = None
+    for t in np.unique(conf):
+        stats = routing_stats(conf, corr, float(t))
+        if stats.routed < min_routed:
+            continue
+        if best is None or (stats.precision, stats.routed) > (best.precision, best.routed):
+            best = stats
+    return best
 
 
 @dataclass(frozen=True)
