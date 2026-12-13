@@ -61,3 +61,34 @@ A DVC pipeline (`dvc.yaml`) that downloads Banking77 and CLINC150 at pinned revi
    Test must stay unseen to give an honest estimate. `b77_val` is already used to pick `C`; reusing it for the threshold would fit two choices to one small set. A separate dev set that mirrors the test mixture, including out-of-scope rows, is what the threshold should be fitted to.
 3. *Two machines run `dvc repro` on the same commit and get different hashes. What do you check first?*
    Line endings and other byte-level differences in tracked inputs (`git ls-files --eol`), then unpinned sources or unseeded randomness.
+
+## P3: logreg baseline
+
+### What was built
+
+A logistic regression on `bge-small` embeddings with an `OUT_OF_SCOPE` class, a training command that logs to local MLflow and registers the model (`task train`), and one eval command that writes the report, JSON, plots and the threshold file (`task eval`). Results: [reports/eval/logreg-v3.md](../reports/eval/logreg-v3.md), summarised in the [model card](model-cards/logreg.md).
+
+### Concepts
+
+**Calibration.** A model is calibrated when, of all predictions made with confidence 0.8, about 80% are right. Raw scores from logistic regression or a neural net often are not. A calibrator is a small 1-D map from raw score to probability, fitted on held-out data: temperature scaling (one parameter), sigmoid / Platt (two), or isotonic (a monotone step function, flexible but needs more data). Docs: [scikit-learn, probability calibration](https://scikit-learn.org/stable/modules/calibration.html); Guo et al., 2017, [On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599).
+
+**ECE (expected calibration error).** Bin predictions by confidence, then take the row-weighted mean of |accuracy - mean confidence| over bins. 0 is perfect. The method was picked by 5-fold cross-validated ECE on dev, so the choice is not judged on the rows it was fitted to. v3: isotonic, ECE 0.008 on `realworld_test` (logreg-v3.md).
+
+**Threshold choice.** Routing trades precision for coverage: a higher threshold routes fewer queries but gets more of them right. SPEC R6.5 fixes the rule in advance: the smallest `t` such that every `t' >= t` routing at least 50 dev rows has routed precision >= 0.97. The "every `t' >= t`" part avoids a lucky dip, and the 50-row floor avoids a threshold that routes almost nothing. It is fitted on `realworld_dev` + `oos_dev` and only reported on test. v3: `t = 0.7547`, 0.979 precision on dev (logreg-v3.md).
+
+### The precision miss, and why the dev set was not changed again
+
+v2 scored 0.967 routed precision on test against 0.97 ([logreg-v2.md](../reports/eval/logreg-v2.md)). The dev set had only 6% out-of-scope rows against 24.5% on test, so the threshold could not see out-of-scope errors. ADR 0017 fixed the dev set's design, and the report says this was decided after seeing the v2 test result.
+
+v3 still scores 0.967 [0.960, 0.974]. In-scope routed precision is 0.978; the miss is 31 routed `oos_test` rows (3.1%) against 1.0% of `oos_dev`. The held-out CLINC intents in `oos_dev` are easier to reject than CLINC's `oos` rows in `oos_test`.
+
+Changing the dev set again to close this gap would mean choosing the dev set by its test score. After a few rounds the test set acts as a dev set, and its number no longer estimates new traffic (the "garden of forking paths"). So the miss is recorded, the target stays, and the next models (encoder, LLM) are judged on the same frozen rules.
+
+### Check yourself
+
+1. *Isotonic won on dev. When would you prefer temperature scaling?*
+   With few dev rows: isotonic has many free steps and can overfit; temperature has one parameter and keeps the ranking.
+2. *Why not pick the threshold that gives exactly 0.97 on test?*
+   That fits the threshold to test. The reported precision would be biased up and the test set would stop being an honest estimate.
+3. *Routed precision on in-scope rows is 0.978, but overall 0.967. What does that tell you?*
+   Topic errors are fine; the errors are out-of-scope queries routed with high confidence. Fix that with better out-of-scope data or a stronger model, not by moving the threshold on test.

@@ -8,6 +8,7 @@ Routes retail-bank support questions (Banking77) to one of 11 topics, or `OUT_OF
 ## Results so far
 
 logreg v3 on Banking77 + CLINC150 out-of-scope. Source: [reports/eval/logreg-v3.md](reports/eval/logreg-v3.md), eval run `b8717f4d0117470fa72f19455a5bd0d3` (local MLflow).
+Details: [model card](docs/model-cards/logreg.md) · [learning notes](docs/learning.md).
 
 | SPEC 10.1 target | v3 [95% CI] | |
 |---|---|---|
