@@ -14,6 +14,7 @@ dependencies = [
     "numpy==2.5.5",
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
+    "pyyaml==6.0.4",
     "scikit-learn==1.10.0",
     "uvicorn==0.56.0",
 ]
