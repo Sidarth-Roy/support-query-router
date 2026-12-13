@@ -11,7 +11,7 @@ gh auth login
 
 ## 2. Create the repository
 
-Create a **public** GitHub repo named `travel-rag-router` and push this folder. The agent prepares the commit; you push.
+Create a **public** GitHub repo named `support-query-router` and push this folder. The agent prepares the commit; you push.
 
 ## 3. Create the free accounts
 
@@ -36,7 +36,7 @@ For each service create an API key or token, then put it in both places, using t
 1. The local `.env` file (copy `.env.example` to `.env`; it is git-ignored).
 2. GitHub, **Settings, Secrets and variables, Actions**, with the same names.
 
-Never paste a key into a chat, issue or commit. See [SECURITY.md](https://github.com/<github-user>/travel-rag-router/blob/main/SECURITY.md).
+Never paste a key into a chat, issue or commit. See [SECURITY.md](https://github.com/<github-user>/support-query-router/blob/main/SECURITY.md).
 
 ## 5. Kaggle credentials
 

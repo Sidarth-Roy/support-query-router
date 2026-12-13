@@ -1,4 +1,4 @@
-# travel-rag-router
+# support-query-router
 
 Routes airline support questions to the right policy documents before RAG retrieval.
 

@@ -5,9 +5,14 @@ from typing import Any
 
 import pytest
 
-from travel_rag_router.data import sources
-from travel_rag_router.data.config import Source
-from travel_rag_router.data.sources import ChecksumError, fetch_source, http_download, sha256_file
+from support_query_router.data import sources
+from support_query_router.data.config import Source
+from support_query_router.data.sources import (
+    ChecksumError,
+    fetch_source,
+    http_download,
+    sha256_file,
+)
 
 PAYLOAD = b"instruction,intent\nhello,check_in\n"
 REV = "a" * 40
@@ -73,7 +78,7 @@ def test_http_download_streams_response(tmp_path: Path, monkeypatch: pytest.Monk
 
 @pytest.mark.live
 def test_live_download_of_pinned_clinc_readme(tmp_path: Path) -> None:
-    from travel_rag_router.data.config import load_params
+    from support_query_router.data.config import load_params
 
     repo = Path(__file__).resolve().parents[2]
     params = load_params(repo / "params.yaml")

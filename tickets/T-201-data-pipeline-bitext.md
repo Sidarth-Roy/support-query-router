@@ -11,7 +11,7 @@
 `dvc repro` downloads Bitext at a pinned revision, maps intents to topics, removes duplicates, validates, and writes grouped, stratified train/val/test splits.
 
 ## Files
-params.yaml, dvc.yaml, configs/taxonomy.yaml, src/travel_rag_router/data/{sources.py,taxonomy.py,normalise.py,dedupe.py,schemas.py,split.py,cli.py},
+params.yaml, dvc.yaml, configs/taxonomy.yaml, src/support_query_router/data/{sources.py,taxonomy.py,normalise.py,dedupe.py,schemas.py,split.py,cli.py},
 tests/unit/test_data_*.py, tests/fixtures/data/
 
 ## Facts checked on 2026-12-13

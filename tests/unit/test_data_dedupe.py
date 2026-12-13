@@ -1,7 +1,7 @@
 import pandas as pd
 
-from travel_rag_router.data.config import DedupeParams
-from travel_rag_router.data.dedupe import (
+from support_query_router.data.config import DedupeParams
+from support_query_router.data.dedupe import (
     build_index,
     cluster_labels,
     cross_group_pairs,

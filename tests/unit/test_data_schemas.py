@@ -1,13 +1,13 @@
 import pandas as pd
 import pytest
 
-from travel_rag_router.data.schemas import (
+from support_query_router.data.schemas import (
     SchemaViolation,
     bitext_schema,
     eval_set_schema,
     validate,
 )
-from travel_rag_router.data.taxonomy import Taxonomy
+from support_query_router.data.taxonomy import Taxonomy
 
 TAX = Taxonomy(topics=("BAGGAGE", "FLIGHT"), intent_to_topic={"bag": "BAGGAGE", "fly": "FLIGHT"})
 

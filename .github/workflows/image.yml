@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  IMAGE: travel-rag-router-api:ci
+  IMAGE: support-query-router-api:ci
   MAX_MEM_MB: "450"   # SPEC N2
   MAX_SIZE_MB: "400"  # SPEC N3 (compressed)
 

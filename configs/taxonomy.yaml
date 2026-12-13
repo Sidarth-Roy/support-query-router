@@ -1,7 +1,7 @@
 # Routing taxonomy (SPEC section 4, ADR 0011).
 # Topics are assigned per intent, never from the dataset's category column.
 # check_trip_prices appears under both PRICES and TRIP in Bitext; it maps to PRICES.
-# Validated by travel_rag_router.data.taxonomy: 11 topics, 33 intents, each intent once.
+# Validated by support_query_router.data.taxonomy: 11 topics, 33 intents, each intent once.
 version: 1
 topics:
   - name: BAGGAGE

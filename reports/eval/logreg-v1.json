@@ -494,8 +494,8 @@
     }
   ],
   "meta": {
-    "model_uri": "models:/travel-router-logreg@challenger",
-    "registered_name": "travel-router-logreg",
+    "model_uri": "models:/support-router-logreg@challenger",
+    "registered_name": "support-router-logreg",
     "registered_version": "1",
     "train_run_id": "f2c300a12bfd4b6d835e668d8a249592",
     "eval_run_id": "9dd64ec4794f4a67a3816ab032f56272",
@@ -504,7 +504,7 @@
     "logreg_C": "10.0",
     "seed": 42,
     "n_bootstrap": 1000,
-    "command": "python -m travel_rag_router.evaluation.run_eval --model models:/travel-router-logreg@challenger",
+    "command": "python -m support_query_router.evaluation.run_eval --model models:/support-router-logreg@challenger",
     "data_md5": {
       "data.bitext_val.md5": "5fb70c3c6e74ff091c0e8f29d7449acf",
       "data.bitext_test.md5": "33d38265bf75e60ef5fd103dd59b1561",

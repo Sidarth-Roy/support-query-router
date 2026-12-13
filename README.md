@@ -1,7 +1,7 @@
-# travel-rag-router
+# support-query-router
 
-[![CI](https://github.com/<github-user>/travel-rag-router/actions/workflows/ci.yml/badge.svg)](https://github.com/<github-user>/travel-rag-router/actions/workflows/ci.yml)
-[![Docs](https://github.com/<github-user>/travel-rag-router/actions/workflows/docs.yml/badge.svg)](https://github.com/<github-user>/travel-rag-router/actions/workflows/docs.yml)
+[![CI](https://github.com/<github-user>/support-query-router/actions/workflows/ci.yml/badge.svg)](https://github.com/<github-user>/support-query-router/actions/workflows/ci.yml)
+[![Docs](https://github.com/<github-user>/support-query-router/actions/workflows/docs.yml/badge.svg)](https://github.com/<github-user>/support-query-router/actions/workflows/docs.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > Badge URLs use the placeholder `<github-user>` until the repo owner's GitHub username is set (SPEC D1, resolved in T-002). The CI workflow arrives with T-102.
@@ -37,7 +37,7 @@ task all                              # lint, typecheck, tests
 cp .env.example .env                  # then fill in your own keys
 task check-env                        # lists which keys are set, prints no values;
                                       # exits 1 until every key is filled (expected before T-002)
-uv run uvicorn travel_rag_router.serving.app:app --port 8000   # API without Docker
+uv run uvicorn support_query_router.serving.app:app --port 8000   # API without Docker
 docker compose -f docker/compose.yaml up -d                    # or the full local stack
 ```
 
@@ -68,7 +68,7 @@ Phase definitions and "done when" checks: [PLAN.md section 5](PLAN.md).
 - [SPEC.md](SPEC.md): requirements, the source of truth
 - [Architecture decision records](docs/adr/README.md): why each choice was made
 - [tickets/](tickets/README.md): the unit of work, one per branch
-- [Docs site](https://<github-user>.github.io/travel-rag-router/): spec, decisions, setup, costs, learning notes (live after the owner enables Pages)
+- [Docs site](https://<github-user>.github.io/support-query-router/): spec, decisions, setup, costs, learning notes (live after the owner enables Pages)
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md)
 
 Licensed under the [MIT License](LICENSE). Datasets keep their own licences and are never committed (see SPEC section 5).

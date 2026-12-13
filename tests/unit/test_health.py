@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-from travel_rag_router.serving.app import app, create_app
-from travel_rag_router.serving.settings import Settings
+from support_query_router.serving.app import app, create_app
+from support_query_router.serving.settings import Settings
 
 
 def test_healthz_returns_ok() -> None:

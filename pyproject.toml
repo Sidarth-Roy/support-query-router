@@ -1,5 +1,5 @@
 [project]
-name = "travel-rag-router"
+name = "support-query-router"
 version = "0.1.0"
 description = "Routes airline support questions to the right policy documents before RAG retrieval."
 authors = [
@@ -66,7 +66,7 @@ plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --strict-markers --cov=travel_rag_router --cov-report=term-missing --cov-fail-under=85"
+addopts = "-q --strict-markers --cov=support_query_router --cov-report=term-missing --cov-fail-under=85"
 markers = [
     "integration: needs Docker services (Qdrant, Redis)",
     "live: calls a live external API; never runs in PR CI",
@@ -74,4 +74,4 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-source = ["travel_rag_router"]
+source = ["support_query_router"]
