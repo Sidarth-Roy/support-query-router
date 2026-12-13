@@ -113,3 +113,30 @@ def test_classification_helpers() -> None:
     assert m.macro_f1(y_true, y_pred, ["A", "B"]) == pytest.approx((2 / 3 + 1.0) / 2)
     scores = m.per_topic(y_true, y_pred, ["A", "B"])
     assert [(s.topic, s.support) for s in scores] == [("A", 2), ("B", 2)]
+
+
+def test_rows_predicted_out_of_scope_are_never_routed() -> None:
+    """R4.2 / R6.6: a non-routable row stays unrouted at any threshold, even confidence 1.0."""
+    conf = np.array([1.0, 0.9, 0.8])
+    correct = np.array([True, True, False])
+    routable = np.array([False, True, True])
+    stats = m.routing_stats(conf, correct, 0.0, routable)
+    assert (stats.routed, stats.routed_correct) == (2, 1)
+    with pytest.raises(ValueError, match="one entry per row"):
+        m.routing_stats(conf, correct, 0.0, routable[:2])
+
+
+def test_select_threshold_ignores_out_of_scope_predictions() -> None:
+    # 60 correct routable rows at 0.9, 40 wrong rows predicted OUT_OF_SCOPE at 0.99:
+    # without the mask no t >= 0.9 reaches 0.97 precision; with it, t = 0.9 qualifies.
+    conf = np.array([0.9] * 60 + [0.99] * 40)
+    correct = np.array([True] * 60 + [False] * 40)
+    routable = np.array([True] * 60 + [False] * 40)
+    assert not m.select_threshold(conf, correct).qualified
+    choice = m.select_threshold(conf, correct, routable=routable)
+    assert choice.qualified and choice.threshold == pytest.approx(0.9)
+    assert choice.dev.routed == 60 and choice.dev.precision == 1.0
+    none = m.select_threshold(conf, correct, routable=np.zeros(100, dtype=bool))
+    assert not none.qualified and none.threshold == 1.0 and none.reason == "no routable dev rows"
+    best = m.best_supported(conf, correct, routable=routable)
+    assert best is not None and best.routed == 60

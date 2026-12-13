@@ -1,20 +1,24 @@
-# Training config for the `logreg` classifier (SPEC 6.2, ticket T-301).
-# Run: uv run --group pipeline python -m support_query_router.training.train_logreg
+# Training config for the `logreg` classifier (SPEC v1.1 6.2, tickets T-301, T-304).
+# Run: task train  (uv run --group pipeline python -m support_query_router.training.train_logreg)
 seed: 42
 registered_name: support-router-logreg
-alias: challenger
+# Training only sets `candidate`; the eval harness moves `challenger` after a passing eval (R6.2).
+alias: candidate
 experiment: support-router
 
 embedding:
   model_name: BAAI/bge-small-en-v1.5
-  batch_size: 64
+  batch_size: 32
 
 logreg:
-  # C is chosen by macro F1 on bitext_val; ties go to the smaller C (stronger regularisation).
-  c_grid: [0.01, 0.1, 1.0, 10.0, 100.0]
+  # C is chosen by macro F1 (11 topics) on b77_val; ties go to the smaller C.
+  c_grid: [0.1, 1.0, 10.0, 100.0]
   class_weight: balanced
   max_iter: 3000
 
 data:
-  train: data/processed/bitext_train.parquet
-  val: data/processed/bitext_val.parquet
+  # b77_train + oos_train: 11 topics plus the OUT_OF_SCOPE class (ADR 0015).
+  train:
+    - data/processed/b77_train.parquet
+    - data/processed/oos_train.parquet
+  val: data/processed/b77_val.parquet
