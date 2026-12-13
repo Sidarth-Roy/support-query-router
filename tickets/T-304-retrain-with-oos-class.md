@@ -5,7 +5,7 @@
 - Owner: agent
 - Depends on: T-206, ADR 0015
 - Model: opus
-- Status: todo
+- Status: done (routed precision 0.967 < 0.97 target; @challenger not set)
 
 ## Goal
 A registered `support-router-logreg` version trained on `b77_train` + `oos_train`, calibrated and thresholded on `realworld_dev` + `oos_dev`, evaluated on `realworld_test` + `oos_test` against every SPEC 10.1 target, with a report citing MLflow run IDs.

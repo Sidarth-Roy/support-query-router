@@ -10,7 +10,19 @@ Routes customer-support questions for a retail bank (Banking77, real customer qu
 
 The project compares three classifiers behind one FastAPI service (logistic regression on embeddings, an int8 ONNX DistilBERT, and a Groq LLM) on accuracy, calibration, latency and cost, and measures whether routing improves retrieval. It is built by Claude Code agents under owner-approved gates, and runs on free tiers only (no credit card).
 
-**No results yet.** Nothing here reports a metric because nothing has been measured. Baselines arrive in P3, the classifier comparison in P3-P5, and the retrieval benefit in P7. Every number that appears later will cite an MLflow run or a file produced by a command.
+## Results so far
+
+Baseline: logistic regression on embeddings, with an `OUT_OF_SCOPE` class, on Banking77 + CLINC150 out-of-scope. Source: [reports/eval/logreg-v2.md](reports/eval/logreg-v2.md), eval run `02974d30b6ac4acb9b6a9896d0f3c10e` (local MLflow store until DagsHub is set up). Train and test come from the same distribution (ADR 0014), so these numbers are optimistic for real traffic.
+
+| SPEC 10.1 target | Result [95% CI] | |
+|---|---|---|
+| Macro F1, realworld_test >= 0.80 | 0.947 [0.938, 0.955] | met |
+| ECE after calibration <= 0.05 | 0.012 [0.008, 0.019] | met |
+| Routed precision >= 0.97 | 0.967 | **not met** |
+| Fallback rate <= 20% | 8.5% | met |
+| Out-of-scope sent to fallback >= 80% | 97.1% | met |
+
+The encoder, int8 and retrieval targets are measured in P4-P7.
 
 ## Architecture
 
