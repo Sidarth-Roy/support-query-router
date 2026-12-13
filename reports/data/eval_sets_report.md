@@ -88,7 +88,7 @@ Whole intents drawn with seed 42 from every `included` CLINC domain (`params.yam
 
 Held-out train rows beyond the oos_dev size are used nowhere (row `oos dev heldout train rows unused` above). Limitation: some held-out intents have related intents in the same domain that stay in oos_train (e.g. calendar / calendar_update), so a held-out intent is new as an intent but not always as a topic; and oos_test is only CLINC `oos` rows while most oos_dev rows are in-domain CLINC intents.
 
-The test share uses only the row counts of `realworld_test` and `oos_test` (read without any column), never their text, labels or predictions. ADR 0017 was written after the logreg v2 test result was seen; it changes the dev set's design, not a model.
+The test share uses only the row counts of `realworld_test` and `oos_test` (read without any column), never their text, labels or predictions. ADR 0017 was written after the logreg v2 test result was seen. It changes the dev set and, by removing the held-out intents, oos_train; no model setting or target is changed by it.
 
 | mixture | in-scope rows | out-of-scope rows | out-of-scope share |
 |---|---|---|---|

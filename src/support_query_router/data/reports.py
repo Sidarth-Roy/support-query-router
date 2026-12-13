@@ -148,7 +148,8 @@ def _heldout_section(every: pd.DataFrame, heldout: HeldoutDraw) -> list[str]:
         "`oos` rows while most oos_dev rows are in-domain CLINC intents.",
         "The test share uses only the row counts of `realworld_test` and `oos_test` (read "
         "without any column), never their text, labels or predictions. ADR 0017 was written "
-        "after the logreg v2 test result was seen; it changes the dev set's design, not a model.",
+        "after the logreg v2 test result was seen. It changes the dev set and, by removing the "
+        "held-out intents, oos_train; no model setting or target is changed by it.",
         md_table(
             ["mixture", "in-scope rows", "out-of-scope rows", "out-of-scope share"],
             [
