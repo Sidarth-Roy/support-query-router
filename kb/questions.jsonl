@@ -1,0 +1,1224 @@
+{"chunk_id": "account-001", "topic": "ACCOUNT", "question": "why hasn't my cash deposit shown up yet?"}
+{"chunk_id": "account-001", "topic": "ACCOUNT", "question": "my cheque still says pending after a couple of days"}
+{"chunk_id": "account-001", "topic": "ACCOUNT", "question": "when will the money I put in at a shop appear in my account?"}
+{"chunk_id": "account-001", "topic": "ACCOUNT", "question": "deposit still not in my balance, what's going on?"}
+{"chunk_id": "account-002", "topic": "ACCOUNT", "question": "how many days does a cash deposit need?"}
+{"chunk_id": "account-002", "topic": "ACCOUNT", "question": "when will my cheque be cleared?"}
+{"chunk_id": "account-002", "topic": "ACCOUNT", "question": "does a weekend delay my deposit?"}
+{"chunk_id": "account-002", "topic": "ACCOUNT", "question": "what's the usual time for a shop cash top-up to show?"}
+{"chunk_id": "account-003", "topic": "ACCOUNT", "question": "do I get charged for putting cash in the app?"}
+{"chunk_id": "account-003", "topic": "ACCOUNT", "question": "is there a fee for cheque deposits?"}
+{"chunk_id": "account-003", "topic": "ACCOUNT", "question": "how much can I deposit before hitting a limit?"}
+{"chunk_id": "account-003", "topic": "ACCOUNT", "question": "why was part of my cash deposit taken as a fee?"}
+{"chunk_id": "account-004", "topic": "ACCOUNT", "question": "my cash deposit still isn't there after a few days, what now?"}
+{"chunk_id": "account-004", "topic": "ACCOUNT", "question": "cheque deposit missing, how can I fix it?"}
+{"chunk_id": "account-004", "topic": "ACCOUNT", "question": "where do I see a failed deposit in the app?"}
+{"chunk_id": "account-004", "topic": "ACCOUNT", "question": "need help tracing a cash top-up that didn't show up"}
+{"chunk_id": "account-005", "topic": "ACCOUNT", "question": "Can I sign up for an account from anywhere in Europe?"}
+{"chunk_id": "account-005", "topic": "ACCOUNT", "question": "What age do I need to be to open a Northwind account?"}
+{"chunk_id": "account-005", "topic": "ACCOUNT", "question": "How long does the ID check take?"}
+{"chunk_id": "account-005", "topic": "ACCOUNT", "question": "Is there a limit on how much money I can keep in my account?"}
+{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "How fast does a bank transfer top-up show up?"}
+{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "Do I pay anything to add money with my UK debit card?"}
+{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "Can I set up automatic top-ups?"}
+{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "What's the fee for adding cash at a shop?"}
+{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "How much can I withdraw from an ATM each month for free?"}
+{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "Do I get charged for exchanging money on the weekend?"}
+{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "What's the fee if I need a new card?"}
+{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "Is there a limit on how many cards I can have?"}
+{"chunk_id": "account-008", "topic": "ACCOUNT", "question": "Why can't I create an account from my current country?"}
+{"chunk_id": "account-008", "topic": "ACCOUNT", "question": "I moved to the UK - how do I update my address?"}
+{"chunk_id": "account-008", "topic": "ACCOUNT", "question": "My ID verification failed, what should I do?"}
+{"chunk_id": "account-008", "topic": "ACCOUNT", "question": "Does support ever ask for my full PIN?"}
+{"chunk_id": "account-009", "topic": "ACCOUNT", "question": "How do I edit my address in the app?"}
+{"chunk_id": "account-009", "topic": "ACCOUNT", "question": "Can I change my name without calling support?"}
+{"chunk_id": "account-009", "topic": "ACCOUNT", "question": "Where do I update my phone number?"}
+{"chunk_id": "account-009", "topic": "ACCOUNT", "question": "What's the process for updating personal info?"}
+{"chunk_id": "account-010", "topic": "ACCOUNT", "question": "How fast will my new address show up?"}
+{"chunk_id": "account-010", "topic": "ACCOUNT", "question": "When does a name change take effect?"}
+{"chunk_id": "account-010", "topic": "ACCOUNT", "question": "Do I have to wait for verification before I can use my updated phone?"}
+{"chunk_id": "account-010", "topic": "ACCOUNT", "question": "How long does it take to update my email?"}
+{"chunk_id": "account-011", "topic": "ACCOUNT", "question": "Is there a charge for changing my name?"}
+{"chunk_id": "account-011", "topic": "ACCOUNT", "question": "How many times can I update my address?"}
+{"chunk_id": "account-011", "topic": "ACCOUNT", "question": "Do I pay anything to change my phone number?"}
+{"chunk_id": "account-011", "topic": "ACCOUNT", "question": "Are there limits on how often I can edit my details?"}
+{"chunk_id": "account-012", "topic": "ACCOUNT", "question": "Why can't I save my new address?"}
+{"chunk_id": "account-012", "topic": "ACCOUNT", "question": "My name change is stuck in verification, what do I do?"}
+{"chunk_id": "account-012", "topic": "ACCOUNT", "question": "The app says my ID upload failed, any tips?"}
+{"chunk_id": "account-012", "topic": "ACCOUNT", "question": "I updated my details but they're not showing up"}
+{"chunk_id": "account-013", "topic": "ACCOUNT", "question": "How do I delete my Northwind account?"}
+{"chunk_id": "account-013", "topic": "ACCOUNT", "question": "Can I close my account from the app?"}
+{"chunk_id": "account-013", "topic": "ACCOUNT", "question": "What steps do I need to follow to shut down my account?"}
+{"chunk_id": "account-013", "topic": "ACCOUNT", "question": "Is there a way to close my account without calling support?"}
+{"chunk_id": "account-014", "topic": "ACCOUNT", "question": "What do I do with the money left in my account when I close it?"}
+{"chunk_id": "account-014", "topic": "ACCOUNT", "question": "Do I need to transfer my balance before deleting my account?"}
+{"chunk_id": "account-014", "topic": "ACCOUNT", "question": "Can I get a cash payout when I shut my account down?"}
+{"chunk_id": "account-014", "topic": "ACCOUNT", "question": "Will pending refunds still go to me after I close the account?"}
+{"chunk_id": "account-015", "topic": "ACCOUNT", "question": "How long does it take to close my account?"}
+{"chunk_id": "account-015", "topic": "ACCOUNT", "question": "Are there any fees for shutting down my Northwind account?"}
+{"chunk_id": "account-015", "topic": "ACCOUNT", "question": "What's the fastest way to finish closing my account?"}
+{"chunk_id": "account-015", "topic": "ACCOUNT", "question": "Do I have to wait for pending refunds before I can close my account?"}
+{"chunk_id": "account-016", "topic": "ACCOUNT", "question": "Why can't I close my account, it says there's still a balance?"}
+{"chunk_id": "account-016", "topic": "ACCOUNT", "question": "I get an error when I try to delete my account, what do I do?"}
+{"chunk_id": "account-016", "topic": "ACCOUNT", "question": "Do I need to delete my spare cards before closing the account?"}
+{"chunk_id": "account-016", "topic": "ACCOUNT", "question": "My verification failed when I tried to close my account - how can I fix it?"}
+{"chunk_id": "card_order-001", "topic": "CARD_ORDER", "question": "how do i turn on my new card"}
+{"chunk_id": "card_order-001", "topic": "CARD_ORDER", "question": "what's the steps to activate my visa"}
+{"chunk_id": "card_order-001", "topic": "CARD_ORDER", "question": "can I activate my card in the app"}
+{"chunk_id": "card_order-001", "topic": "CARD_ORDER", "question": "do i need to go to an ATM to activate it"}
+{"chunk_id": "card_order-002", "topic": "CARD_ORDER", "question": "how long does it take for my card to be usable after I activate it"}
+{"chunk_id": "card_order-002", "topic": "CARD_ORDER", "question": "why can't i use my card right after activation"}
+{"chunk_id": "card_order-002", "topic": "CARD_ORDER", "question": "does activation happen instantly"}
+{"chunk_id": "card_order-002", "topic": "CARD_ORDER", "question": "my card activation is pending what does that mean"}
+{"chunk_id": "card_order-003", "topic": "CARD_ORDER", "question": "is there a charge to activate my card"}
+{"chunk_id": "card_order-003", "topic": "CARD_ORDER", "question": "do i have a limit on how many times i can activate"}
+{"chunk_id": "card_order-003", "topic": "CARD_ORDER", "question": "do i pay anything when i get a replacement card activated"}
+{"chunk_id": "card_order-003", "topic": "CARD_ORDER", "question": "does activation affect my free ATM allowance"}
+{"chunk_id": "card_order-004", "topic": "CARD_ORDER", "question": "my card activation keeps failing"}
+{"chunk_id": "card_order-004", "topic": "CARD_ORDER", "question": "why does the app say my card can't be activated"}
+{"chunk_id": "card_order-004", "topic": "CARD_ORDER", "question": "i tried activating at an ATM but it's still inactive"}
+{"chunk_id": "card_order-004", "topic": "CARD_ORDER", "question": "does a frozen card stop activation"}
+{"chunk_id": "card_order-005", "topic": "CARD_ORDER", "question": "My card is about to expire, how do I get a new one?"}
+{"chunk_id": "card_order-005", "topic": "CARD_ORDER", "question": "Can I order a replacement for an expiring card in the app?"}
+{"chunk_id": "card_order-005", "topic": "CARD_ORDER", "question": "How long does it take to get a new card when the old one expires?"}
+{"chunk_id": "card_order-005", "topic": "CARD_ORDER", "question": "Do I have to pay extra for a fast replacement card?"}
+{"chunk_id": "card_order-006", "topic": "CARD_ORDER", "question": "Will I be charged for a new card when my old one expires?"}
+{"chunk_id": "card_order-006", "topic": "CARD_ORDER", "question": "Is there a fee for faster delivery of a replacement card?"}
+{"chunk_id": "card_order-006", "topic": "CARD_ORDER", "question": "How much does an express replacement card cost?"}
+{"chunk_id": "card_order-006", "topic": "CARD_ORDER", "question": "Do I have to pay for a spare card when my card expires?"}
+{"chunk_id": "card_order-007", "topic": "CARD_ORDER", "question": "My new card still hasn't arrived, what should I do?"}
+{"chunk_id": "card_order-007", "topic": "CARD_ORDER", "question": "How can I track my replacement card delivery?"}
+{"chunk_id": "card_order-007", "topic": "CARD_ORDER", "question": "Can I get another card if the first replacement got lost?"}
+{"chunk_id": "card_order-007", "topic": "CARD_ORDER", "question": "What can I use while waiting for my expiring card to be replaced?"}
+{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "How early can I order a new card before my current one expires?"}
+{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "Does ordering a replacement card affect my spare-card limit?"}
+{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "Can I get a free replacement if my card is damaged near expiry?"}
+{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "What if I live outside the UK and need a replacement for an expiring card?"}
+{"chunk_id": "card_order-009", "topic": "CARD_ORDER", "question": "How do I get my first debit card?"}
+{"chunk_id": "card_order-009", "topic": "CARD_ORDER", "question": "Where do I order a physical card in the app?"}
+{"chunk_id": "card_order-009", "topic": "CARD_ORDER", "question": "Can I have a card delivered faster?"}
+{"chunk_id": "card_order-009", "topic": "CARD_ORDER", "question": "What's the cost for my first card?"}
+{"chunk_id": "card_order-010", "topic": "CARD_ORDER", "question": "When will my new card show up?"}
+{"chunk_id": "card_order-010", "topic": "CARD_ORDER", "question": "How can I track my card delivery?"}
+{"chunk_id": "card_order-010", "topic": "CARD_ORDER", "question": "What's the difference between standard and express shipping?"}
+{"chunk_id": "card_order-010", "topic": "CARD_ORDER", "question": "My card hasn't arrived yet - what do I do?"}
+{"chunk_id": "card_order-011", "topic": "CARD_ORDER", "question": "Do I have to pay for my first card?"}
+{"chunk_id": "card_order-011", "topic": "CARD_ORDER", "question": "How much does a replacement card cost?"}
+{"chunk_id": "card_order-011", "topic": "CARD_ORDER", "question": "What are the fees for express delivery?"}
+{"chunk_id": "card_order-011", "topic": "CARD_ORDER", "question": "Is there a limit to how many cards I can have?"}
+{"chunk_id": "card_order-012", "topic": "CARD_ORDER", "question": "Why did my card order get rejected?"}
+{"chunk_id": "card_order-012", "topic": "CARD_ORDER", "question": "I can't add a new spare card - what's wrong?"}
+{"chunk_id": "card_order-012", "topic": "CARD_ORDER", "question": "Do I need a UK address to get a card?"}
+{"chunk_id": "card_order-012", "topic": "CARD_ORDER", "question": "What should I do if I don't have enough money for a replacement fee?"}
+{"chunk_id": "card_order-013", "topic": "CARD_ORDER", "question": "How do I get my first card from the app?"}
+{"chunk_id": "card_order-013", "topic": "CARD_ORDER", "question": "Where do I order a new Visa card?"}
+{"chunk_id": "card_order-013", "topic": "CARD_ORDER", "question": "Can I order a physical card for free?"}
+{"chunk_id": "card_order-013", "topic": "CARD_ORDER", "question": "What steps do I follow to request my first debit card?"}
+{"chunk_id": "card_order-014", "topic": "CARD_ORDER", "question": "How long will my new card take to arrive?"}
+{"chunk_id": "card_order-014", "topic": "CARD_ORDER", "question": "What's the difference between standard and express delivery?"}
+{"chunk_id": "card_order-014", "topic": "CARD_ORDER", "question": "When can I expect the card after I order it?"}
+{"chunk_id": "card_order-014", "topic": "CARD_ORDER", "question": "Can I get my card faster than the normal 3-5 days?"}
+{"chunk_id": "card_order-015", "topic": "CARD_ORDER", "question": "Do I have to pay for a replacement card?"}
+{"chunk_id": "card_order-015", "topic": "CARD_ORDER", "question": "How much does it cost to get an extra spare card?"}
+{"chunk_id": "card_order-015", "topic": "CARD_ORDER", "question": "What are the fees for express card delivery?"}
+{"chunk_id": "card_order-015", "topic": "CARD_ORDER", "question": "Is there a limit to how many cards I can have?"}
+{"chunk_id": "card_order-016", "topic": "CARD_ORDER", "question": "My card hasn't arrived yet, what should I do?"}
+{"chunk_id": "card_order-016", "topic": "CARD_ORDER", "question": "How can I track my card delivery?"}
+{"chunk_id": "card_order-016", "topic": "CARD_ORDER", "question": "Can I change the address after I've ordered the card?"}
+{"chunk_id": "card_order-016", "topic": "CARD_ORDER", "question": "What happens if the delivery company loses my card?"}
+{"chunk_id": "card_order-017", "topic": "CARD_ORDER", "question": "How do I get my first debit card?"}
+{"chunk_id": "card_order-017", "topic": "CARD_ORDER", "question": "Where do I order a card in the app?"}
+{"chunk_id": "card_order-017", "topic": "CARD_ORDER", "question": "Can I get a card faster than normal?"}
+{"chunk_id": "card_order-017", "topic": "CARD_ORDER", "question": "Do I have to pay for my first card?"}
+{"chunk_id": "card_order-018", "topic": "CARD_ORDER", "question": "When will my new card arrive?"}
+{"chunk_id": "card_order-018", "topic": "CARD_ORDER", "question": "How long does express shipping take?"}
+{"chunk_id": "card_order-018", "topic": "CARD_ORDER", "question": "My card hasn't arrived yet - what now?"}
+{"chunk_id": "card_order-018", "topic": "CARD_ORDER", "question": "Can I track my card delivery?"}
+{"chunk_id": "card_order-019", "topic": "CARD_ORDER", "question": "How many extra cards can I have?"}
+{"chunk_id": "card_order-019", "topic": "CARD_ORDER", "question": "Is there a charge for a replacement card?"}
+{"chunk_id": "card_order-019", "topic": "CARD_ORDER", "question": "Do spare cards cost anything?"}
+{"chunk_id": "card_order-019", "topic": "CARD_ORDER", "question": "What are the limits on multiple cards?"}
+{"chunk_id": "card_order-020", "topic": "CARD_ORDER", "question": "Why can't I order a new card?"}
+{"chunk_id": "card_order-020", "topic": "CARD_ORDER", "question": "The app shows an error when I try to get a replacement."}
+{"chunk_id": "card_order-020", "topic": "CARD_ORDER", "question": "Do I need to verify my address to order a card?"}
+{"chunk_id": "card_order-020", "topic": "CARD_ORDER", "question": "What should I do if the card order keeps failing?"}
+{"chunk_id": "card_order-021", "topic": "CARD_ORDER", "question": "How do I get a disposable virtual card?"}
+{"chunk_id": "card_order-021", "topic": "CARD_ORDER", "question": "Can I have more than one disposable card at once?"}
+{"chunk_id": "card_order-021", "topic": "CARD_ORDER", "question": "What happens after I use a disposable card?"}
+{"chunk_id": "card_order-021", "topic": "CARD_ORDER", "question": "Is there a fee for disposable virtual cards?"}
+{"chunk_id": "card_order-022", "topic": "CARD_ORDER", "question": "How long does a payment with a disposable card stay pending?"}
+{"chunk_id": "card_order-022", "topic": "CARD_ORDER", "question": "When will I see a refund from a disposable card purchase?"}
+{"chunk_id": "card_order-022", "topic": "CARD_ORDER", "question": "Do disposable cards have any special settlement rules?"}
+{"chunk_id": "card_order-022", "topic": "CARD_ORDER", "question": "Can a merchant hold money from a disposable card for weeks?"}
+{"chunk_id": "card_order-023", "topic": "CARD_ORDER", "question": "Are there any fees for using disposable virtual cards?"}
+{"chunk_id": "card_order-023", "topic": "CARD_ORDER", "question": "Do I get charged extra when I buy overseas with a disposable card?"}
+{"chunk_id": "card_order-023", "topic": "CARD_ORDER", "question": "Is there a weekend markup on disposable card purchases?"}
+{"chunk_id": "card_order-023", "topic": "CARD_ORDER", "question": "How does the free monthly exchange allowance work for disposable cards?"}
+{"chunk_id": "card_order-024", "topic": "CARD_ORDER", "question": "Why was my disposable card declined?"}
+{"chunk_id": "card_order-024", "topic": "CARD_ORDER", "question": "Can I use the same disposable card for two payments?"}
+{"chunk_id": "card_order-024", "topic": "CARD_ORDER", "question": "What do I do if I hit the disposable card limit?"}
+{"chunk_id": "card_order-024", "topic": "CARD_ORDER", "question": "My merchant says the card isn't active - how can I fix that?"}
+{"chunk_id": "card_order-025", "topic": "CARD_ORDER", "question": "How do I get a disposable virtual card?"}
+{"chunk_id": "card_order-025", "topic": "CARD_ORDER", "question": "Where can I find the option to create a disposable card?"}
+{"chunk_id": "card_order-025", "topic": "CARD_ORDER", "question": "Can I make a disposable card right in the app?"}
+{"chunk_id": "card_order-025", "topic": "CARD_ORDER", "question": "I need a one-time card for a purchase, how do I set it up?"}
+{"chunk_id": "card_order-026", "topic": "CARD_ORDER", "question": "When can I start using the disposable card?"}
+{"chunk_id": "card_order-026", "topic": "CARD_ORDER", "question": "How long does a disposable virtual card stay valid?"}
+{"chunk_id": "card_order-026", "topic": "CARD_ORDER", "question": "Does the disposable card expire after a certain time?"}
+{"chunk_id": "card_order-026", "topic": "CARD_ORDER", "question": "What happens to the card number after I make a payment?"}
+{"chunk_id": "card_order-027", "topic": "CARD_ORDER", "question": "Is there any cost for a disposable virtual card?"}
+{"chunk_id": "card_order-027", "topic": "CARD_ORDER", "question": "Do I pay fees when I use a disposable card abroad?"}
+{"chunk_id": "card_order-027", "topic": "CARD_ORDER", "question": "What spending limits apply to disposable cards?"}
+{"chunk_id": "card_order-027", "topic": "CARD_ORDER", "question": "Are there any extra charges for one-time virtual cards?"}
+{"chunk_id": "card_order-028", "topic": "CARD_ORDER", "question": "Why did my disposable virtual card get declined?"}
+{"chunk_id": "card_order-028", "topic": "CARD_ORDER", "question": "I can't use the disposable card for an online purchase, what's wrong?"}
+{"chunk_id": "card_order-028", "topic": "CARD_ORDER", "question": "The card number seems to be reused, why can't I pay again?"}
+{"chunk_id": "card_order-028", "topic": "CARD_ORDER", "question": "How do I fix a disposable virtual card that isn't working?"}
+{"chunk_id": "card_order-029", "topic": "CARD_ORDER", "question": "How do I get a physical card from the app?"}
+{"chunk_id": "card_order-029", "topic": "CARD_ORDER", "question": "Where do I click to order my first debit card?"}
+{"chunk_id": "card_order-029", "topic": "CARD_ORDER", "question": "Can I have my card sent to my home address?"}
+{"chunk_id": "card_order-029", "topic": "CARD_ORDER", "question": "What's the fastest way to receive my new card?"}
+{"chunk_id": "card_order-030", "topic": "CARD_ORDER", "question": "How long will my card take to arrive?"}
+{"chunk_id": "card_order-030", "topic": "CARD_ORDER", "question": "What's the difference between standard and express shipping?"}
+{"chunk_id": "card_order-030", "topic": "CARD_ORDER", "question": "Can I track my card delivery?"}
+{"chunk_id": "card_order-030", "topic": "CARD_ORDER", "question": "My card hasn't shown up yet - what do I do?"}
+{"chunk_id": "card_order-031", "topic": "CARD_ORDER", "question": "Do I have to pay for my first card?"}
+{"chunk_id": "card_order-031", "topic": "CARD_ORDER", "question": "How much does it cost to replace a lost card?"}
+{"chunk_id": "card_order-031", "topic": "CARD_ORDER", "question": "What's the price for express delivery?"}
+{"chunk_id": "card_order-031", "topic": "CARD_ORDER", "question": "Are there any hidden fees for ordering a card?"}
+{"chunk_id": "card_order-032", "topic": "CARD_ORDER", "question": "Why can't I order a new card?"}
+{"chunk_id": "card_order-032", "topic": "CARD_ORDER", "question": "The app says there's an error when I try to get a card."}
+{"chunk_id": "card_order-032", "topic": "CARD_ORDER", "question": "Do I need a certain balance to order a card?"}
+{"chunk_id": "card_order-032", "topic": "CARD_ORDER", "question": "My address looks wrong - can I change it before the card ships?"}
+{"chunk_id": "card_order-033", "topic": "CARD_ORDER", "question": "how do i get another card from northwind"}
+{"chunk_id": "card_order-033", "topic": "CARD_ORDER", "question": "can i order a spare debit card in the app"}
+{"chunk_id": "card_order-033", "topic": "CARD_ORDER", "question": "what's the process for a second card"}
+{"chunk_id": "card_order-033", "topic": "CARD_ORDER", "question": "where do i request an extra visa card"}
+{"chunk_id": "card_order-034", "topic": "CARD_ORDER", "question": "how long does a spare card take to arrive"}
+{"chunk_id": "card_order-034", "topic": "CARD_ORDER", "question": "can i get my extra card faster"}
+{"chunk_id": "card_order-034", "topic": "CARD_ORDER", "question": "what's the shipping time for a new visa card"}
+{"chunk_id": "card_order-034", "topic": "CARD_ORDER", "question": "do you offer express delivery for spare cards"}
+{"chunk_id": "card_order-035", "topic": "CARD_ORDER", "question": "how much does a spare card cost"}
+{"chunk_id": "card_order-035", "topic": "CARD_ORDER", "question": "is there a fee for extra debit cards"}
+{"chunk_id": "card_order-035", "topic": "CARD_ORDER", "question": "what are the charges for a replacement card"}
+{"chunk_id": "card_order-035", "topic": "CARD_ORDER", "question": "can i have more than three spare cards"}
+{"chunk_id": "card_order-036", "topic": "CARD_ORDER", "question": "i ordered a spare card but it hasn't shown up"}
+{"chunk_id": "card_order-036", "topic": "CARD_ORDER", "question": "how can i cancel a spare card order"}
+{"chunk_id": "card_order-036", "topic": "CARD_ORDER", "question": "my extra card never arrived what do i do"}
+{"chunk_id": "card_order-036", "topic": "CARD_ORDER", "question": "the replacement card is broken how do i fix it"}
+{"chunk_id": "card_order-037", "topic": "CARD_ORDER", "question": "How do I get a virtual card in the app?"}
+{"chunk_id": "card_order-037", "topic": "CARD_ORDER", "question": "Can I create a virtual card right now?"}
+{"chunk_id": "card_order-037", "topic": "CARD_ORDER", "question": "Where do I find the option to add a virtual card?"}
+{"chunk_id": "card_order-037", "topic": "CARD_ORDER", "question": "I need a virtual card for online shopping - how to set it up?"}
+{"chunk_id": "card_order-038", "topic": "CARD_ORDER", "question": "How long does it take for a virtual card to work?"}
+{"chunk_id": "card_order-038", "topic": "CARD_ORDER", "question": "When does a virtual card become usable?"}
+{"chunk_id": "card_order-038", "topic": "CARD_ORDER", "question": "Is there a delay before I can use my new virtual card?"}
+{"chunk_id": "card_order-038", "topic": "CARD_ORDER", "question": "Why does my virtual card say pending?"}
+{"chunk_id": "card_order-039", "topic": "CARD_ORDER", "question": "Are there any fees for virtual cards?"}
+{"chunk_id": "card_order-039", "topic": "CARD_ORDER", "question": "How many virtual cards can I have?"}
+{"chunk_id": "card_order-039", "topic": "CARD_ORDER", "question": "Do virtual cards cost anything to create?"}
+{"chunk_id": "card_order-039", "topic": "CARD_ORDER", "question": "Can I use a virtual card for cash withdrawals?"}
+{"chunk_id": "card_order-040", "topic": "CARD_ORDER", "question": "My virtual card keeps getting declined, what can I do?"}
+{"chunk_id": "card_order-040", "topic": "CARD_ORDER", "question": "Why does my virtual card say frozen?"}
+{"chunk_id": "card_order-040", "topic": "CARD_ORDER", "question": "I tried to pay with a disposable virtual card and it didn't work"}
+{"chunk_id": "card_order-040", "topic": "CARD_ORDER", "question": "How can I fix a virtual card that shows expired?"}
+{"chunk_id": "card_order-041", "topic": "CARD_ORDER", "question": "How do I get my first debit card?"}
+{"chunk_id": "card_order-041", "topic": "CARD_ORDER", "question": "Where do I order a physical card in the app?"}
+{"chunk_id": "card_order-041", "topic": "CARD_ORDER", "question": "Can I have my card shipped faster?"}
+{"chunk_id": "card_order-041", "topic": "CARD_ORDER", "question": "What steps do I need to follow to request a new card?"}
+{"chunk_id": "card_order-042", "topic": "CARD_ORDER", "question": "How long will my card take to get here?"}
+{"chunk_id": "card_order-042", "topic": "CARD_ORDER", "question": "What's the difference between standard and express shipping?"}
+{"chunk_id": "card_order-042", "topic": "CARD_ORDER", "question": "Will the card be delivered to my address outside the UK?"}
+{"chunk_id": "card_order-042", "topic": "CARD_ORDER", "question": "How do I know when my card has been shipped?"}
+{"chunk_id": "card_order-043", "topic": "CARD_ORDER", "question": "How much does it cost to get a new card?"}
+{"chunk_id": "card_order-043", "topic": "CARD_ORDER", "question": "Can I order a spare card and how much is it?"}
+{"chunk_id": "card_order-043", "topic": "CARD_ORDER", "question": "What are the fees for a replacement card?"}
+{"chunk_id": "card_order-043", "topic": "CARD_ORDER", "question": "Do I have to pay for extra cards?"}
+{"chunk_id": "card_order-044", "topic": "CARD_ORDER", "question": "Why can't I order a new card?"}
+{"chunk_id": "card_order-044", "topic": "CARD_ORDER", "question": "I got an error when trying to get a replacement, what do I do?"}
+{"chunk_id": "card_order-044", "topic": "CARD_ORDER", "question": "Can I cancel a card order before it ships?"}
+{"chunk_id": "card_order-044", "topic": "CARD_ORDER", "question": "What if my address isn't accepted?"}
+{"chunk_id": "card_order-045", "topic": "CARD_ORDER", "question": "how do i get my first visa card from northwind?"}
+{"chunk_id": "card_order-045", "topic": "CARD_ORDER", "question": "can i order a visa debit through the app?"}
+{"chunk_id": "card_order-045", "topic": "CARD_ORDER", "question": "what's the process for getting a physical card?"}
+{"chunk_id": "card_order-045", "topic": "CARD_ORDER", "question": "how long does it take to receive my first card?"}
+{"chunk_id": "card_order-046", "topic": "CARD_ORDER", "question": "how long will my visa card take to arrive?"}
+{"chunk_id": "card_order-046", "topic": "CARD_ORDER", "question": "is there a fee for getting a spare card?"}
+{"chunk_id": "card_order-046", "topic": "CARD_ORDER", "question": "what's the cost of express delivery for a new card?"}
+{"chunk_id": "card_order-046", "topic": "CARD_ORDER", "question": "can i have more than one extra visa card?"}
+{"chunk_id": "card_order-047", "topic": "CARD_ORDER", "question": "my card order is stuck, what do I do?"}
+{"chunk_id": "card_order-047", "topic": "CARD_ORDER", "question": "why hasn't my visa card been shipped yet?"}
+{"chunk_id": "card_order-047", "topic": "CARD_ORDER", "question": "can I cancel my card order before it goes out?"}
+{"chunk_id": "card_order-047", "topic": "CARD_ORDER", "question": "I'm under 18, can I still order a card?"}
+{"chunk_id": "card_payments-001", "topic": "CARD_PAYMENTS", "question": "How do I put my Northwind card on Apple Pay?"}
+{"chunk_id": "card_payments-001", "topic": "CARD_PAYMENTS", "question": "Can I add my Visa to Google Pay from the app?"}
+{"chunk_id": "card_payments-001", "topic": "CARD_PAYMENTS", "question": "What's the steps to link my card to Apple wallet?"}
+{"chunk_id": "card_payments-001", "topic": "CARD_PAYMENTS", "question": "How do I remove a Northwind card from Google Pay?"}
+{"chunk_id": "card_payments-002", "topic": "CARD_PAYMENTS", "question": "How long does an Apple Pay purchase take to clear?"}
+{"chunk_id": "card_payments-002", "topic": "CARD_PAYMENTS", "question": "When will a Google Pay payment show as settled?"}
+{"chunk_id": "card_payments-002", "topic": "CARD_PAYMENTS", "question": "Why is my Apple Pay transaction still pending?"}
+{"chunk_id": "card_payments-002", "topic": "CARD_PAYMENTS", "question": "Do Google Pay purchases get held for a long time?"}
+{"chunk_id": "card_payments-003", "topic": "CARD_PAYMENTS", "question": "Do I get charged extra for Apple Pay purchases?"}
+{"chunk_id": "card_payments-003", "topic": "CARD_PAYMENTS", "question": "Is there a fee for using Google Pay with my Visa?"}
+{"chunk_id": "card_payments-003", "topic": "CARD_PAYMENTS", "question": "Are weekend exchange fees the same on Apple Pay?"}
+{"chunk_id": "card_payments-003", "topic": "CARD_PAYMENTS", "question": "Will Northwind add a surcharge for digital wallet payments?"}
+{"chunk_id": "card_payments-004", "topic": "CARD_PAYMENTS", "question": "Why did my Apple Pay payment get declined?"}
+{"chunk_id": "card_payments-004", "topic": "CARD_PAYMENTS", "question": "Google Pay keeps saying card not recognized - what do I do?"}
+{"chunk_id": "card_payments-004", "topic": "CARD_PAYMENTS", "question": "My tap-to-pay isn't working, should I re-add the card?"}
+{"chunk_id": "card_payments-004", "topic": "CARD_PAYMENTS", "question": "Can a frozen card cause Apple Pay failures?"}
+{"chunk_id": "card_payments-005", "topic": "CARD_PAYMENTS", "question": "I saw a charge I didn't make, what do I do?"}
+{"chunk_id": "card_payments-005", "topic": "CARD_PAYMENTS", "question": "How can I report a payment I don't recognise?"}
+{"chunk_id": "card_payments-005", "topic": "CARD_PAYMENTS", "question": "Someone used my card without my permission, how do I dispute it?"}
+{"chunk_id": "card_payments-005", "topic": "CARD_PAYMENTS", "question": "Where do I flag a suspicious card transaction?"}
+{"chunk_id": "card_payments-006", "topic": "CARD_PAYMENTS", "question": "How long does it take to get my money back after disputing a charge?"}
+{"chunk_id": "card_payments-006", "topic": "CARD_PAYMENTS", "question": "When will a refund appear for a payment I disputed?"}
+{"chunk_id": "card_payments-006", "topic": "CARD_PAYMENTS", "question": "What's the timeline for a card payment dispute?"}
+{"chunk_id": "card_payments-006", "topic": "CARD_PAYMENTS", "question": "How soon can I expect my money if I report an unknown transaction?"}
+{"chunk_id": "card_payments-007", "topic": "CARD_PAYMENTS", "question": "Will I be charged for filing a payment dispute?"}
+{"chunk_id": "card_payments-007", "topic": "CARD_PAYMENTS", "question": "Are there any fees for reporting a fraudulent card charge?"}
+{"chunk_id": "card_payments-007", "topic": "CARD_PAYMENTS", "question": "What limits apply when I contest an unknown transaction?"}
+{"chunk_id": "card_payments-007", "topic": "CARD_PAYMENTS", "question": "Do I lose any of my free ATM withdrawals if I dispute a payment?"}
+{"chunk_id": "card_payments-008", "topic": "CARD_PAYMENTS", "question": "I don't recognise a charge but it might be a subscription, what should I check?"}
+{"chunk_id": "card_payments-008", "topic": "CARD_PAYMENTS", "question": "Why does a payment show a weird merchant name?"}
+{"chunk_id": "card_payments-008", "topic": "CARD_PAYMENTS", "question": "Could a small test transaction be why I see an unknown payment?"}
+{"chunk_id": "card_payments-008", "topic": "CARD_PAYMENTS", "question": "How can I tell if a strange charge is legit or not?"}
+{"chunk_id": "card_payments-009", "topic": "CARD_PAYMENTS", "question": "Why did my card get rejected at the checkout?"}
+{"chunk_id": "card_payments-009", "topic": "CARD_PAYMENTS", "question": "My payment didn't go through, what should I check?"}
+{"chunk_id": "card_payments-009", "topic": "CARD_PAYMENTS", "question": "Card keeps saying declined, any ideas?"}
+{"chunk_id": "card_payments-009", "topic": "CARD_PAYMENTS", "question": "Can you tell me why the merchant refused my card?"}
+{"chunk_id": "card_payments-010", "topic": "CARD_PAYMENTS", "question": "How long will a declined payment stay as pending?"}
+{"chunk_id": "card_payments-010", "topic": "CARD_PAYMENTS", "question": "When will a rejected transaction finally disappear?"}
+{"chunk_id": "card_payments-010", "topic": "CARD_PAYMENTS", "question": "Why is my declined payment still showing?"}
+{"chunk_id": "card_payments-010", "topic": "CARD_PAYMENTS", "question": "Pending decline - how many days till it clears?"}
+{"chunk_id": "card_payments-011", "topic": "CARD_PAYMENTS", "question": "Could fees be why my card was declined?"}
+{"chunk_id": "card_payments-011", "topic": "CARD_PAYMENTS", "question": "Did I hit a limit on my card payment?"}
+{"chunk_id": "card_payments-011", "topic": "CARD_PAYMENTS", "question": "Is there a weekend charge that stopped my purchase?"}
+{"chunk_id": "card_payments-011", "topic": "CARD_PAYMENTS", "question": "Do I have a daily limit that blocks my card?"}
+{"chunk_id": "card_payments-012", "topic": "CARD_PAYMENTS", "question": "What can I do to fix a declined card payment?"}
+{"chunk_id": "card_payments-012", "topic": "CARD_PAYMENTS", "question": "Help me troubleshoot a card that won't go through."}
+{"chunk_id": "card_payments-012", "topic": "CARD_PAYMENTS", "question": "My card keeps getting rejected, any tips?"}
+{"chunk_id": "card_payments-012", "topic": "CARD_PAYMENTS", "question": "How to get a virtual card to bypass this decline?"}
+{"chunk_id": "card_payments-013", "topic": "CARD_PAYMENTS", "question": "I found a direct debit I never set up, what do I do?"}
+{"chunk_id": "card_payments-013", "topic": "CARD_PAYMENTS", "question": "How can I report an unknown direct debit?"}
+{"chunk_id": "card_payments-013", "topic": "CARD_PAYMENTS", "question": "Someone took money from my account via direct debit, can I get it back?"}
+{"chunk_id": "card_payments-013", "topic": "CARD_PAYMENTS", "question": "What's the process for disputing a direct debit I didn't authorise?"}
+{"chunk_id": "card_payments-014", "topic": "CARD_PAYMENTS", "question": "How long will a disputed direct debit stay pending?"}
+{"chunk_id": "card_payments-014", "topic": "CARD_PAYMENTS", "question": "When will I see the money back after I dispute a direct debit?"}
+{"chunk_id": "card_payments-014", "topic": "CARD_PAYMENTS", "question": "How long does it take for a direct debit dispute to be resolved?"}
+{"chunk_id": "card_payments-014", "topic": "CARD_PAYMENTS", "question": "Will my balance be frozen while you investigate a direct debit?"}
+{"chunk_id": "card_payments-015", "topic": "CARD_PAYMENTS", "question": "Do you charge anything for disputing a direct debit?"}
+{"chunk_id": "card_payments-015", "topic": "CARD_PAYMENTS", "question": "Are there any limits on how many direct debit disputes I can make?"}
+{"chunk_id": "card_payments-015", "topic": "CARD_PAYMENTS", "question": "Will I be fined if I dispute a direct debit that turns out to be legit?"}
+{"chunk_id": "card_payments-015", "topic": "CARD_PAYMENTS", "question": "Is there a fee for filing a direct debit not recognised claim?"}
+{"chunk_id": "card_payments-016", "topic": "CARD_PAYMENTS", "question": "Why does a direct debit show a strange merchant name?"}
+{"chunk_id": "card_payments-016", "topic": "CARD_PAYMENTS", "question": "I don't recognise the description of a direct debit, what could it be?"}
+{"chunk_id": "card_payments-016", "topic": "CARD_PAYMENTS", "question": "Could a family member have set up a direct debit without telling me?"}
+{"chunk_id": "card_payments-016", "topic": "CARD_PAYMENTS", "question": "How can I figure out who took the money with a direct debit?"}
+{"chunk_id": "card_payments-017", "topic": "CARD_PAYMENTS", "question": "Why is my card payment still pending?"}
+{"chunk_id": "card_payments-017", "topic": "CARD_PAYMENTS", "question": "How many days can a payment stay pending?"}
+{"chunk_id": "card_payments-017", "topic": "CARD_PAYMENTS", "question": "When will a pending charge disappear?"}
+{"chunk_id": "card_payments-017", "topic": "CARD_PAYMENTS", "question": "Can a merchant hold money for a long time?"}
+{"chunk_id": "card_payments-018", "topic": "CARD_PAYMENTS", "question": "Do I get charged while a payment is pending?"}
+{"chunk_id": "card_payments-018", "topic": "CARD_PAYMENTS", "question": "Why was I charged a fee on a pending transaction?"}
+{"chunk_id": "card_payments-018", "topic": "CARD_PAYMENTS", "question": "Is there a weekend fee for pending card payments?"}
+{"chunk_id": "card_payments-018", "topic": "CARD_PAYMENTS", "question": "Are there any extra costs for merchant holds?"}
+{"chunk_id": "card_payments-019", "topic": "CARD_PAYMENTS", "question": "Can I stop a payment that's still pending?"}
+{"chunk_id": "card_payments-019", "topic": "CARD_PAYMENTS", "question": "How do I get a pending charge reversed?"}
+{"chunk_id": "card_payments-019", "topic": "CARD_PAYMENTS", "question": "I need to cancel a pending transaction - what should I do?"}
+{"chunk_id": "card_payments-019", "topic": "CARD_PAYMENTS", "question": "Is it possible to dispute a payment before it's settled?"}
+{"chunk_id": "card_payments-020", "topic": "CARD_PAYMENTS", "question": "My pending payment is still not settled after a week, why?"}
+{"chunk_id": "card_payments-020", "topic": "CARD_PAYMENTS", "question": "Why hasn't my card charge cleared yet?"}
+{"chunk_id": "card_payments-020", "topic": "CARD_PAYMENTS", "question": "What causes a pending transaction to stay longer than usual?"}
+{"chunk_id": "card_payments-020", "topic": "CARD_PAYMENTS", "question": "Is there a limit to how long a pending payment can stay?"}
+{"chunk_id": "card_payments-021", "topic": "CARD_PAYMENTS", "question": "why did my card payment disappear?"}
+{"chunk_id": "card_payments-021", "topic": "CARD_PAYMENTS", "question": "my purchase was cancelled, what does that mean?"}
+{"chunk_id": "card_payments-021", "topic": "CARD_PAYMENTS", "question": "I see a reverted status on a transaction, is that normal?"}
+{"chunk_id": "card_payments-021", "topic": "CARD_PAYMENTS", "question": "did the merchant void my payment?"}
+{"chunk_id": "card_payments-022", "topic": "CARD_PAYMENTS", "question": "when will the money come back after a payment was reverted?"}
+{"chunk_id": "card_payments-022", "topic": "CARD_PAYMENTS", "question": "how many days does a reversed transaction take?"}
+{"chunk_id": "card_payments-022", "topic": "CARD_PAYMENTS", "question": "I still don't see my funds after a voided payment"}
+{"chunk_id": "card_payments-022", "topic": "CARD_PAYMENTS", "question": "why hasn't the reverted amount been credited yet?"}
+{"chunk_id": "card_payments-023", "topic": "CARD_PAYMENTS", "question": "do I get charged when a payment is voided?"}
+{"chunk_id": "card_payments-023", "topic": "CARD_PAYMENTS", "question": "are there any fees for a reversed card transaction?"}
+{"chunk_id": "card_payments-023", "topic": "CARD_PAYMENTS", "question": "does a reverted payment affect my free exchange limit?"}
+{"chunk_id": "card_payments-023", "topic": "CARD_PAYMENTS", "question": "will a cancelled payment count towards my ATM limit?"}
+{"chunk_id": "card_payments-024", "topic": "CARD_PAYMENTS", "question": "my payment was reversed but I still didn't get my order"}
+{"chunk_id": "card_payments-024", "topic": "CARD_PAYMENTS", "question": "I see a reverted transaction and the merchant says they got paid"}
+{"chunk_id": "card_payments-024", "topic": "CARD_PAYMENTS", "question": "what should I do if a voided payment means I didn't receive anything?"}
+{"chunk_id": "card_payments-024", "topic": "CARD_PAYMENTS", "question": "the merchant says they have my money even though it's marked reverted"}
+{"chunk_id": "card_payments-025", "topic": "CARD_PAYMENTS", "question": "I got charged twice for the same thing, what do I do?"}
+{"chunk_id": "card_payments-025", "topic": "CARD_PAYMENTS", "question": "Why does my card show two payments for one purchase?"}
+{"chunk_id": "card_payments-025", "topic": "CARD_PAYMENTS", "question": "My statement has a duplicate transaction, how can I get it removed?"}
+{"chunk_id": "card_payments-025", "topic": "CARD_PAYMENTS", "question": "Can I dispute a double charge on my card?"}
+{"chunk_id": "card_payments-026", "topic": "CARD_PAYMENTS", "question": "How long before a double charge disappears?"}
+{"chunk_id": "card_payments-026", "topic": "CARD_PAYMENTS", "question": "When will a duplicate payment be removed from my account?"}
+{"chunk_id": "card_payments-026", "topic": "CARD_PAYMENTS", "question": "What's the timeframe for fixing a double-charged card transaction?"}
+{"chunk_id": "card_payments-026", "topic": "CARD_PAYMENTS", "question": "How soon can I see a refund for a duplicate payment?"}
+{"chunk_id": "card_payments-027", "topic": "CARD_PAYMENTS", "question": "Will I be charged for disputing a double charge?"}
+{"chunk_id": "card_payments-027", "topic": "CARD_PAYMENTS", "question": "Are there any limits on how many duplicate payments I can dispute?"}
+{"chunk_id": "card_payments-027", "topic": "CARD_PAYMENTS", "question": "Do I pay anything to get a refund for a duplicate card payment?"}
+{"chunk_id": "card_payments-027", "topic": "CARD_PAYMENTS", "question": "Is there a fee for opening a dispute on a double-charged transaction?"}
+{"chunk_id": "card_problems-001", "topic": "CARD_PROBLEMS", "question": "Why did my card get rejected at the shop?"}
+{"chunk_id": "card_problems-001", "topic": "CARD_PROBLEMS", "question": "My payment didn't go through, what could be wrong?"}
+{"chunk_id": "card_problems-001", "topic": "CARD_PROBLEMS", "question": "Is there a limit that stopped my purchase?"}
+{"chunk_id": "card_problems-001", "topic": "CARD_PROBLEMS", "question": "Can weekend exchange fees cause a decline?"}
+{"chunk_id": "card_problems-002", "topic": "CARD_PROBLEMS", "question": "My purchase is still pending, why?"}
+{"chunk_id": "card_problems-002", "topic": "CARD_PROBLEMS", "question": "When will a hold on my card disappear?"}
+{"chunk_id": "card_problems-002", "topic": "CARD_PROBLEMS", "question": "Why hasn't my payment cleared after a week?"}
+{"chunk_id": "card_problems-002", "topic": "CARD_PROBLEMS", "question": "Can a merchant keep my money for 2 weeks?"}
+{"chunk_id": "card_problems-003", "topic": "CARD_PROBLEMS", "question": "Do I get charged for buying stuff overseas?"}
+{"chunk_id": "card_problems-003", "topic": "CARD_PROBLEMS", "question": "What extra cost is there on weekends?"}
+{"chunk_id": "card_problems-003", "topic": "CARD_PROBLEMS", "question": "Is there a fee for using my card in another currency?"}
+{"chunk_id": "card_problems-003", "topic": "CARD_PROBLEMS", "question": "Why did my payment cost a little more on Saturday?"}
+{"chunk_id": "card_problems-004", "topic": "CARD_PROBLEMS", "question": "My card won't work, is it frozen?"}
+{"chunk_id": "card_problems-004", "topic": "CARD_PROBLEMS", "question": "I entered the wrong PIN three times, what now?"}
+{"chunk_id": "card_problems-004", "topic": "CARD_PROBLEMS", "question": "How can I unblock my PIN?"}
+{"chunk_id": "card_problems-004", "topic": "CARD_PROBLEMS", "question": "Why does the app say my card is blocked?"}
+{"chunk_id": "card_problems-005", "topic": "CARD_PROBLEMS", "question": "why does my card keep getting declined at the checkout?"}
+{"chunk_id": "card_problems-005", "topic": "CARD_PROBLEMS", "question": "my card won't work in the shop, what's up?"}
+{"chunk_id": "card_problems-005", "topic": "CARD_PROBLEMS", "question": "is there a limit that's stopping my payment?"}
+{"chunk_id": "card_problems-005", "topic": "CARD_PROBLEMS", "question": "why did the store say my card was invalid?"}
+{"chunk_id": "card_problems-006", "topic": "CARD_PROBLEMS", "question": "my payment is still pending, why?"}
+{"chunk_id": "card_problems-006", "topic": "CARD_PROBLEMS", "question": "why hasn't my card charge cleared yet?"}
+{"chunk_id": "card_problems-006", "topic": "CARD_PROBLEMS", "question": "how long does a pending transaction stay?"}
+{"chunk_id": "card_problems-006", "topic": "CARD_PROBLEMS", "question": "merchant held my money for days, what now?"}
+{"chunk_id": "card_problems-007", "topic": "CARD_PROBLEMS", "question": "i typed my pin wrong three times, now it's blocked"}
+{"chunk_id": "card_problems-007", "topic": "CARD_PROBLEMS", "question": "how do i unblock my card pin?"}
+{"chunk_id": "card_problems-007", "topic": "CARD_PROBLEMS", "question": "my card stopped working after entering the wrong pin"}
+{"chunk_id": "card_problems-007", "topic": "CARD_PROBLEMS", "question": "can i reset my pin without going to a bank?"}
+{"chunk_id": "card_problems-008", "topic": "CARD_PROBLEMS", "question": "why won't the ATM give me cash?"}
+{"chunk_id": "card_problems-008", "topic": "CARD_PROBLEMS", "question": "my card gets rejected at the ATM"}
+{"chunk_id": "card_problems-008", "topic": "CARD_PROBLEMS", "question": "am i over my ATM limit?"}
+{"chunk_id": "card_problems-008", "topic": "CARD_PROBLEMS", "question": "atm says my card is invalid"}
+{"chunk_id": "card_problems-009", "topic": "CARD_PROBLEMS", "question": "My card got stuck in an ATM, what should I do?"}
+{"chunk_id": "card_problems-009", "topic": "CARD_PROBLEMS", "question": "ATM ate my debit card, how can I freeze it?"}
+{"chunk_id": "card_problems-009", "topic": "CARD_PROBLEMS", "question": "How do I get a new card after an ATM swallowed it?"}
+{"chunk_id": "card_problems-009", "topic": "CARD_PROBLEMS", "question": "Can I still use a virtual card while waiting for a replacement?"}
+{"chunk_id": "card_problems-010", "topic": "CARD_PROBLEMS", "question": "How fast can I get a new card after an ATM ate mine?"}
+{"chunk_id": "card_problems-010", "topic": "CARD_PROBLEMS", "question": "When will the replacement card arrive?"}
+{"chunk_id": "card_problems-010", "topic": "CARD_PROBLEMS", "question": "Is there an express option for a swallowed card?"}
+{"chunk_id": "card_problems-010", "topic": "CARD_PROBLEMS", "question": "How long does the replacement process take?"}
+{"chunk_id": "card_problems-011", "topic": "CARD_PROBLEMS", "question": "Do I have to pay to get a new card after an ATM swallowed it?"}
+{"chunk_id": "card_problems-011", "topic": "CARD_PROBLEMS", "question": "How much does a replacement cost?"}
+{"chunk_id": "card_problems-011", "topic": "CARD_PROBLEMS", "question": "Is the first replacement free?"}
+{"chunk_id": "card_problems-011", "topic": "CARD_PROBLEMS", "question": "Can I get an express replacement and how much is it?"}
+{"chunk_id": "card_problems-012", "topic": "CARD_PROBLEMS", "question": "My card was taken by the ATM but it still shows as active, what now?"}
+{"chunk_id": "card_problems-012", "topic": "CARD_PROBLEMS", "question": "Why isn't my swallowed card appearing in the app?"}
+{"chunk_id": "card_problems-012", "topic": "CARD_PROBLEMS", "question": "Can I still make payments after an ATM ate my card?"}
+{"chunk_id": "card_problems-012", "topic": "CARD_PROBLEMS", "question": "How do I manually request a replacement if it doesn't auto-generate?"}
+{"chunk_id": "card_problems-013", "topic": "CARD_PROBLEMS", "question": "My tap just isn't going through, what gives?"}
+{"chunk_id": "card_problems-013", "topic": "CARD_PROBLEMS", "question": "Why does my contactless keep failing?"}
+{"chunk_id": "card_problems-013", "topic": "CARD_PROBLEMS", "question": "Do I need to use my PIN before I can tap again?"}
+{"chunk_id": "card_problems-013", "topic": "CARD_PROBLEMS", "question": "Is there a limit on how much I can pay contactlessly?"}
+{"chunk_id": "card_problems-014", "topic": "CARD_PROBLEMS", "question": "I locked my PIN, now contactless won't work - how fix it?"}
+{"chunk_id": "card_problems-014", "topic": "CARD_PROBLEMS", "question": "Can I unblock my card from the app?"}
+{"chunk_id": "card_problems-014", "topic": "CARD_PROBLEMS", "question": "Do I need to go to an ATM to get contactless working again?"}
+{"chunk_id": "card_problems-014", "topic": "CARD_PROBLEMS", "question": "What do I do after three wrong PIN tries?"}
+{"chunk_id": "card_problems-015", "topic": "CARD_PROBLEMS", "question": "The shop's terminal keeps saying my card is declined when I tap."}
+{"chunk_id": "card_problems-015", "topic": "CARD_PROBLEMS", "question": "Why does the card work with chip but not contactless?"}
+{"chunk_id": "card_problems-015", "topic": "CARD_PROBLEMS", "question": "Can a faulty terminal cause contactless issues?"}
+{"chunk_id": "card_problems-015", "topic": "CARD_PROBLEMS", "question": "My contactless gets rejected at one store but works elsewhere."}
+{"chunk_id": "card_problems-016", "topic": "CARD_PROBLEMS", "question": "My contactless stopped after I bought something abroad on the weekend."}
+{"chunk_id": "card_problems-016", "topic": "CARD_PROBLEMS", "question": "Do weekend fees affect my card's tap function?"}
+{"chunk_id": "card_problems-016", "topic": "CARD_PROBLEMS", "question": "Why can't I tap after a foreign purchase?"}
+{"chunk_id": "card_problems-016", "topic": "CARD_PROBLEMS", "question": "Is there a link between exchange fees and contactless not working?"}
+{"chunk_id": "card_problems-017", "topic": "CARD_PROBLEMS", "question": "my virtual card keeps getting rejected"}
+{"chunk_id": "card_problems-017", "topic": "CARD_PROBLEMS", "question": "why does the app say my virtual card is declined?"}
+{"chunk_id": "card_problems-017", "topic": "CARD_PROBLEMS", "question": "can't pay with my virtual card"}
+{"chunk_id": "card_problems-017", "topic": "CARD_PROBLEMS", "question": "virtual card not working at checkout"}
+{"chunk_id": "card_problems-018", "topic": "CARD_PROBLEMS", "question": "when can I start using a new virtual card"}
+{"chunk_id": "card_problems-018", "topic": "CARD_PROBLEMS", "question": "how fast does a virtual card work"}
+{"chunk_id": "card_problems-018", "topic": "CARD_PROBLEMS", "question": "do I have to wait for a virtual card to activate"}
+{"chunk_id": "card_problems-018", "topic": "CARD_PROBLEMS", "question": "my virtual card just created but not usable"}
+{"chunk_id": "card_problems-019", "topic": "CARD_PROBLEMS", "question": "are there any fees for virtual card purchases"}
+{"chunk_id": "card_problems-019", "topic": "CARD_PROBLEMS", "question": "what's the spending limit on my virtual card"}
+{"chunk_id": "card_problems-019", "topic": "CARD_PROBLEMS", "question": "do I get charged for using a disposable virtual card"}
+{"chunk_id": "card_problems-019", "topic": "CARD_PROBLEMS", "question": "can I withdraw cash with a virtual card"}
+{"chunk_id": "cash_atm-001", "topic": "CASH_ATM", "question": "How do I get cash from an ATM?"}
+{"chunk_id": "cash_atm-001", "topic": "CASH_ATM", "question": "Can I use my Northwind card at any ATM?"}
+{"chunk_id": "cash_atm-001", "topic": "CASH_ATM", "question": "What steps do I follow to withdraw money?"}
+{"chunk_id": "cash_atm-001", "topic": "CASH_ATM", "question": "Do I need a physical card to pull out cash?"}
+{"chunk_id": "cash_atm-002", "topic": "CASH_ATM", "question": "Do I get charged for ATM withdrawals?"}
+{"chunk_id": "cash_atm-002", "topic": "CASH_ATM", "question": "How much free cash can I take out each month?"}
+{"chunk_id": "cash_atm-002", "topic": "CASH_ATM", "question": "What's the fee after I exceed the free limit?"}
+{"chunk_id": "cash_atm-002", "topic": "CASH_ATM", "question": "Why was I charged a fee after an ATM withdrawal?"}
+{"chunk_id": "cash_atm-003", "topic": "CASH_ATM", "question": "What's the max I can pull out in a day?"}
+{"chunk_id": "cash_atm-003", "topic": "CASH_ATM", "question": "Why was my ATM withdrawal declined?"}
+{"chunk_id": "cash_atm-003", "topic": "CASH_ATM", "question": "Is there a limit on how much cash I can get each month?"}
+{"chunk_id": "cash_atm-003", "topic": "CASH_ATM", "question": "Can I increase my daily ATM limit?"}
+{"chunk_id": "cash_atm-004", "topic": "CASH_ATM", "question": "Why did the ATM say my withdrawal was pending?"}
+{"chunk_id": "cash_atm-004", "topic": "CASH_ATM", "question": "I didn't get cash but it looks like I was charged."}
+{"chunk_id": "cash_atm-004", "topic": "CASH_ATM", "question": "My card keeps getting blocked at the ATM."}
+{"chunk_id": "cash_atm-004", "topic": "CASH_ATM", "question": "What should I do if an ATM won't give me money?"}
+{"chunk_id": "cash_atm-005", "topic": "CASH_ATM", "question": "How do I get cash from an ATM with my Northwind card?"}
+{"chunk_id": "cash_atm-005", "topic": "CASH_ATM", "question": "What steps do I follow to withdraw money?"}
+{"chunk_id": "cash_atm-005", "topic": "CASH_ATM", "question": "Can I use the app to see my PIN before I go to the ATM?"}
+{"chunk_id": "cash_atm-005", "topic": "CASH_ATM", "question": "Which ATMs work with my Visa debit card?"}
+{"chunk_id": "cash_atm-006", "topic": "CASH_ATM", "question": "Why am I being charged for an ATM withdrawal?"}
+{"chunk_id": "cash_atm-006", "topic": "CASH_ATM", "question": "When do I start paying fees for cash withdrawals?"}
+{"chunk_id": "cash_atm-006", "topic": "CASH_ATM", "question": "How much does the bank charge after I use my free cash limit?"}
+{"chunk_id": "cash_atm-006", "topic": "CASH_ATM", "question": "Do I get charged extra on weekends for taking out cash?"}
+{"chunk_id": "cash_atm-007", "topic": "CASH_ATM", "question": "What's the most cash I can pull in one day?"}
+{"chunk_id": "cash_atm-007", "topic": "CASH_ATM", "question": "Is there a limit on how much I can withdraw each month?"}
+{"chunk_id": "cash_atm-007", "topic": "CASH_ATM", "question": "Can I increase my daily ATM limit?"}
+{"chunk_id": "cash_atm-007", "topic": "CASH_ATM", "question": "How do I know how much of my free cash withdrawal I've used?"}
+{"chunk_id": "cash_atm-008", "topic": "CASH_ATM", "question": "Why did the ATM say my card was declined?"}
+{"chunk_id": "cash_atm-008", "topic": "CASH_ATM", "question": "My cash withdrawal is still pending - what's going on?"}
+{"chunk_id": "cash_atm-008", "topic": "CASH_ATM", "question": "The ATM gave me money but my app doesn't show it yet."}
+{"chunk_id": "cash_atm-008", "topic": "CASH_ATM", "question": "Can I unfreeze my card if an ATM blocks it?"}
+{"chunk_id": "cash_atm-009", "topic": "CASH_ATM", "question": "I see a cash withdrawal I didn't do, what now?"}
+{"chunk_id": "cash_atm-009", "topic": "CASH_ATM", "question": "Someone stole money from my account at an ATM?"}
+{"chunk_id": "cash_atm-009", "topic": "CASH_ATM", "question": "Why is there an ATM charge I never made?"}
+{"chunk_id": "cash_atm-009", "topic": "CASH_ATM", "question": "How can I report a fake ATM transaction?"}
+{"chunk_id": "cash_atm-010", "topic": "CASH_ATM", "question": "How long before I get my money back for a fake ATM withdrawal?"}
+{"chunk_id": "cash_atm-010", "topic": "CASH_ATM", "question": "When will the bank finish looking into my unauthorised cash withdrawal?"}
+{"chunk_id": "cash_atm-010", "topic": "CASH_ATM", "question": "How quickly can I get a refund for a wrong ATM charge?"}
+{"chunk_id": "cash_atm-010", "topic": "CASH_ATM", "question": "What's the timeframe for resolving an ATM dispute?"}
+{"chunk_id": "cash_atm-011", "topic": "CASH_ATM", "question": "Do I get charged for a fake ATM withdrawal?"}
+{"chunk_id": "cash_atm-011", "topic": "CASH_ATM", "question": "Why was there a fee on a cash transaction I didn't do?"}
+{"chunk_id": "cash_atm-011", "topic": "CASH_ATM", "question": "Will the 2% ATM fee be refunded if the withdrawal was fraudulent?"}
+{"chunk_id": "cash_atm-011", "topic": "CASH_ATM", "question": "Can I be charged for an unauthorised cash pull?"}
+{"chunk_id": "cash_atm-012", "topic": "CASH_ATM", "question": "I see a cash withdrawal but I never took out cash - why?"}
+{"chunk_id": "cash_atm-012", "topic": "CASH_ATM", "question": "What's a phantom ATM transaction?"}
+{"chunk_id": "cash_atm-012", "topic": "CASH_ATM", "question": "Why does my app show an ATM pull I didn't do?"}
+{"chunk_id": "cash_atm-012", "topic": "CASH_ATM", "question": "Can a merchant's cash-back show up as an ATM withdrawal?"}
+{"chunk_id": "cash_atm-013", "topic": "CASH_ATM", "question": "Why did the ATM say my card was declined?"}
+{"chunk_id": "cash_atm-013", "topic": "CASH_ATM", "question": "I tried to get cash and it got rejected - what's up?"}
+{"chunk_id": "cash_atm-013", "topic": "CASH_ATM", "question": "The machine wouldn't give me money, any idea why?"}
+{"chunk_id": "cash_atm-013", "topic": "CASH_ATM", "question": "My cash withdrawal got blocked, help?"}
+{"chunk_id": "cash_atm-014", "topic": "CASH_ATM", "question": "Will the money come back after an ATM decline?"}
+{"chunk_id": "cash_atm-014", "topic": "CASH_ATM", "question": "How long does a cash-withdrawal hold stay on my account?"}
+{"chunk_id": "cash_atm-014", "topic": "CASH_ATM", "question": "My ATM transaction is still pending after being declined - why?"}
+{"chunk_id": "cash_atm-014", "topic": "CASH_ATM", "question": "When will a declined cash withdrawal disappear from my balance?"}
+{"chunk_id": "cash_atm-015", "topic": "CASH_ATM", "question": "Do I get charged a fee when an ATM decline happens?"}
+{"chunk_id": "cash_atm-015", "topic": "CASH_ATM", "question": "I'm over my free ATM limit - will a declined attempt still cost me?"}
+{"chunk_id": "cash_atm-015", "topic": "CASH_ATM", "question": "Will a declined cash withdrawal still add the 2% fee?"}
+{"chunk_id": "cash_atm-015", "topic": "CASH_ATM", "question": "Why did I get a fee notice after a cash withdrawal was declined?"}
+{"chunk_id": "cash_atm-016", "topic": "CASH_ATM", "question": "What can I do if an ATM keeps rejecting my card?"}
+{"chunk_id": "cash_atm-016", "topic": "CASH_ATM", "question": "How do I fix a cash withdrawal that keeps getting declined?"}
+{"chunk_id": "cash_atm-016", "topic": "CASH_ATM", "question": "ATM won't give me money - any troubleshooting tips?"}
+{"chunk_id": "cash_atm-016", "topic": "CASH_ATM", "question": "My card gets declined at the ATM, what should I check?"}
+{"chunk_id": "cash_atm-017", "topic": "CASH_ATM", "question": "How do I get cash out of an ATM with my card?"}
+{"chunk_id": "cash_atm-017", "topic": "CASH_ATM", "question": "What steps do I follow when using an ATM?"}
+{"chunk_id": "cash_atm-017", "topic": "CASH_ATM", "question": "Why does the ATM say my withdrawal is pending?"}
+{"chunk_id": "cash_atm-017", "topic": "CASH_ATM", "question": "When will the cash I asked for actually be taken from my balance?"}
+{"chunk_id": "cash_atm-018", "topic": "CASH_ATM", "question": "Why isn't my cash withdrawal showing as finished yet?"}
+{"chunk_id": "cash_atm-018", "topic": "CASH_ATM", "question": "How long does an ATM withdrawal stay pending?"}
+{"chunk_id": "cash_atm-018", "topic": "CASH_ATM", "question": "Do withdrawals made after 6 pm take longer?"}
+{"chunk_id": "cash_atm-018", "topic": "CASH_ATM", "question": "When will the money actually be taken from my account after I get cash?"}
+{"chunk_id": "cash_atm-019", "topic": "CASH_ATM", "question": "Do I get charged for taking out cash?"}
+{"chunk_id": "cash_atm-019", "topic": "CASH_ATM", "question": "How much can I withdraw for free each month?"}
+{"chunk_id": "cash_atm-019", "topic": "CASH_ATM", "question": "What fee applies after I use my free cash allowance?"}
+{"chunk_id": "cash_atm-019", "topic": "CASH_ATM", "question": "Why was I charged a percentage on my recent ATM withdrawal?"}
+{"chunk_id": "cash_atm-020", "topic": "CASH_ATM", "question": "My ATM withdrawal is still pending after a day, what do I do?"}
+{"chunk_id": "cash_atm-020", "topic": "CASH_ATM", "question": "Why was my cash request declined at the machine?"}
+{"chunk_id": "cash_atm-020", "topic": "CASH_ATM", "question": "I think the ATM ate my money - how can I get it back?"}
+{"chunk_id": "cash_atm-020", "topic": "CASH_ATM", "question": "Can you help me cancel a cash withdrawal that hasn't gone through yet?"}
+{"chunk_id": "cash_atm-021", "topic": "CASH_ATM", "question": "Why did the ATM only give me part of the money I asked for?"}
+{"chunk_id": "cash_atm-021", "topic": "CASH_ATM", "question": "I got less cash than I wanted, what should I do?"}
+{"chunk_id": "cash_atm-021", "topic": "CASH_ATM", "question": "The machine gave me the wrong amount of cash, how can I fix it?"}
+{"chunk_id": "cash_atm-021", "topic": "CASH_ATM", "question": "My ATM withdrawal shows a different amount than what I received"}
+{"chunk_id": "cash_atm-022", "topic": "CASH_ATM", "question": "How soon will I get my money back if the ATM gave me too little?"}
+{"chunk_id": "cash_atm-022", "topic": "CASH_ATM", "question": "When will the missing cash be credited after I report it?"}
+{"chunk_id": "cash_atm-022", "topic": "CASH_ATM", "question": "How long does a cash-shortage refund take?"}
+{"chunk_id": "cash_atm-022", "topic": "CASH_ATM", "question": "I reported an ATM error, but I haven't got the money back yet"}
+{"chunk_id": "cash_atm-023", "topic": "CASH_ATM", "question": "Do I get charged for a partial cash withdrawal?"}
+{"chunk_id": "cash_atm-023", "topic": "CASH_ATM", "question": "Will I pay extra fees because the ATM gave me less money?"}
+{"chunk_id": "cash_atm-023", "topic": "CASH_ATM", "question": "How does the free-withdrawal limit work if the ATM gave the wrong amount?"}
+{"chunk_id": "cash_atm-023", "topic": "CASH_ATM", "question": "Are there any fees when I report an ATM cash error?"}
+{"chunk_id": "cash_atm-024", "topic": "CASH_ATM", "question": "My ATM withdrawal is still pending but I got no money, what now?"}
+{"chunk_id": "cash_atm-024", "topic": "CASH_ATM", "question": "The app shows a pending cash withdrawal and I didn't receive anything"}
+{"chunk_id": "cash_atm-024", "topic": "CASH_ATM", "question": "Why is my ATM transaction pending and I have no cash?"}
+{"chunk_id": "cash_atm-024", "topic": "CASH_ATM", "question": "How can I cancel a pending ATM withdrawal that gave me nothing"}
+{"chunk_id": "cash_atm-025", "topic": "CASH_ATM", "question": "what exchange rate did you use for my cash withdrawal?"}
+{"chunk_id": "cash_atm-025", "topic": "CASH_ATM", "question": "how can i see the rate on my ATM transaction?"}
+{"chunk_id": "cash_atm-025", "topic": "CASH_ATM", "question": "did you charge me a different rate for my cash pull?"}
+{"chunk_id": "cash_atm-025", "topic": "CASH_ATM", "question": "where do i find the exchange details for my ATM cash?"}
+{"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "why did i get extra charge on my ATM cash withdrawal?"}
+{"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "was my cash pull done on a weekend?"}
+{"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "what's this 1% thing on my foreign cash withdrawal?"}
+{"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "did the ATM apply a weekend fee to my cash?"}
+{"chunk_id": "cash_atm-027", "topic": "CASH_ATM", "question": "my cash withdrawal rate looks wrong, what now?"}
+{"chunk_id": "cash_atm-027", "topic": "CASH_ATM", "question": "how can i dispute a bad exchange rate on an ATM pull?"}
+{"chunk_id": "cash_atm-027", "topic": "CASH_ATM", "question": "i think the ATM used the wrong rate, can you check?"}
+{"chunk_id": "cash_atm-027", "topic": "CASH_ATM", "question": "why is the rate on my cash withdrawal different from the market?"}
+{"chunk_id": "fees_exchange-001", "topic": "FEES_EXCHANGE", "question": "why did my card payment have an extra charge?"}
+{"chunk_id": "fees_exchange-001", "topic": "FEES_EXCHANGE", "question": "what's this 1% fee on my purchase?"}
+{"chunk_id": "fees_exchange-001", "topic": "FEES_EXCHANGE", "question": "did I get charged for using my card on the weekend?"}
+{"chunk_id": "fees_exchange-001", "topic": "FEES_EXCHANGE", "question": "where does the extra amount on my receipt come from?"}
+{"chunk_id": "fees_exchange-002", "topic": "FEES_EXCHANGE", "question": "does the fee only happen on weekends?"}
+{"chunk_id": "fees_exchange-002", "topic": "FEES_EXCHANGE", "question": "are there any days when I pay extra for card payments?"}
+{"chunk_id": "fees_exchange-002", "topic": "FEES_EXCHANGE", "question": "do holidays affect card payment fees?"}
+{"chunk_id": "fees_exchange-002", "topic": "FEES_EXCHANGE", "question": "when will my card payment be free of exchange fees?"}
+{"chunk_id": "fees_exchange-003", "topic": "FEES_EXCHANGE", "question": "will I see a fee on a small purchase?"}
+{"chunk_id": "fees_exchange-003", "topic": "FEES_EXCHANGE", "question": "how big does a transaction have to be for the weekend fee to matter?"}
+{"chunk_id": "fees_exchange-003", "topic": "FEES_EXCHANGE", "question": "does the 1% fee apply to every amount?"}
+{"chunk_id": "fees_exchange-003", "topic": "FEES_EXCHANGE", "question": "why is my £300 flight cost a little higher on Saturday?"}
+{"chunk_id": "fees_exchange-004", "topic": "FEES_EXCHANGE", "question": "why was I charged a fee on a Monday purchase?"}
+{"chunk_id": "fees_exchange-004", "topic": "FEES_EXCHANGE", "question": "I see an extra charge on a weekday card payment, what now?"}
+{"chunk_id": "fees_exchange-004", "topic": "FEES_EXCHANGE", "question": "did the merchant charge me a fee even though it was a weekday?"}
+{"chunk_id": "fees_exchange-004", "topic": "FEES_EXCHANGE", "question": "how can I get a fee removed from a weekday transaction?"}
+{"chunk_id": "fees_exchange-005", "topic": "FEES_EXCHANGE", "question": "Why did my foreign purchase cost more than expected?"}
+{"chunk_id": "fees_exchange-005", "topic": "FEES_EXCHANGE", "question": "Did I get charged extra for the exchange on my card payment?"}
+{"chunk_id": "fees_exchange-005", "topic": "FEES_EXCHANGE", "question": "What's up with the exchange rate on my recent transaction?"}
+{"chunk_id": "fees_exchange-005", "topic": "FEES_EXCHANGE", "question": "Why is the rate different from what I saw when I bought something abroad?"}
+{"chunk_id": "fees_exchange-006", "topic": "FEES_EXCHANGE", "question": "Do I get charged extra on weekends for card purchases?"}
+{"chunk_id": "fees_exchange-006", "topic": "FEES_EXCHANGE", "question": "Why is there a 1% fee on my foreign payment?"}
+{"chunk_id": "fees_exchange-006", "topic": "FEES_EXCHANGE", "question": "How does the weekend markup work for my card?"}
+{"chunk_id": "fees_exchange-006", "topic": "FEES_EXCHANGE", "question": "Is there a weekend exchange surcharge on my transaction?"}
+{"chunk_id": "fees_exchange-007", "topic": "FEES_EXCHANGE", "question": "How much free exchange can I get on my card payments?"}
+{"chunk_id": "fees_exchange-007", "topic": "FEES_EXCHANGE", "question": "When do I start paying fees for foreign currency conversions?"}
+{"chunk_id": "fees_exchange-007", "topic": "FEES_EXCHANGE", "question": "What's the monthly limit for fee-free exchange?"}
+{"chunk_id": "fees_exchange-007", "topic": "FEES_EXCHANGE", "question": "Do I get charged after a certain amount of foreign spending?"}
+{"chunk_id": "fees_exchange-008", "topic": "FEES_EXCHANGE", "question": "Why was I charged an exchange fee on a payment I thought was free?"}
+{"chunk_id": "fees_exchange-008", "topic": "FEES_EXCHANGE", "question": "I see a weird fee on my foreign transaction - what's up?"}
+{"chunk_id": "fees_exchange-008", "topic": "FEES_EXCHANGE", "question": "Can I dispute an unexpected exchange markup?"}
+{"chunk_id": "fees_exchange-008", "topic": "FEES_EXCHANGE", "question": "How do I figure out why my card payment had an extra charge?"}
+{"chunk_id": "fees_exchange-009", "topic": "FEES_EXCHANGE", "question": "Why did I get charged extra on my weekend purchase?"}
+{"chunk_id": "fees_exchange-009", "topic": "FEES_EXCHANGE", "question": "Do I pay a fee for exchanging money on Saturday?"}
+{"chunk_id": "fees_exchange-009", "topic": "FEES_EXCHANGE", "question": "What's this 1% markup I see on my card payment?"}
+{"chunk_id": "fees_exchange-009", "topic": "FEES_EXCHANGE", "question": "How does the weekend exchange fee work?"}
+{"chunk_id": "fees_exchange-010", "topic": "FEES_EXCHANGE", "question": "How much can I exchange for free each month?"}
+{"chunk_id": "fees_exchange-010", "topic": "FEES_EXCHANGE", "question": "When do I start paying exchange fees?"}
+{"chunk_id": "fees_exchange-010", "topic": "FEES_EXCHANGE", "question": "What's the limit for fee-free currency conversion?"}
+{"chunk_id": "fees_exchange-010", "topic": "FEES_EXCHANGE", "question": "Do I get charged after a certain amount of exchanges?"}
+{"chunk_id": "fees_exchange-011", "topic": "FEES_EXCHANGE", "question": "Where can I see the fee for a currency exchange I just did?"}
+{"chunk_id": "fees_exchange-011", "topic": "FEES_EXCHANGE", "question": "Why does my exchange show an extra charge?"}
+{"chunk_id": "fees_exchange-011", "topic": "FEES_EXCHANGE", "question": "How do I find out what exchange fee was applied?"}
+{"chunk_id": "fees_exchange-011", "topic": "FEES_EXCHANGE", "question": "What does the fee line mean on my exchange receipt?"}
+{"chunk_id": "fees_exchange-012", "topic": "FEES_EXCHANGE", "question": "I think I was charged the wrong exchange fee, what can I do?"}
+{"chunk_id": "fees_exchange-012", "topic": "FEES_EXCHANGE", "question": "Why does my exchange show a fee even though I'm under the limit?"}
+{"chunk_id": "fees_exchange-012", "topic": "FEES_EXCHANGE", "question": "Got a weird fee on a currency conversion, how to fix it?"}
+{"chunk_id": "fees_exchange-012", "topic": "FEES_EXCHANGE", "question": "My exchange cost more than I expected - troubleshoot?"}
+{"chunk_id": "fees_exchange-013", "topic": "FEES_EXCHANGE", "question": "How do I swap pounds for euros in the app?"}
+{"chunk_id": "fees_exchange-013", "topic": "FEES_EXCHANGE", "question": "Can I exchange money on the phone?"}
+{"chunk_id": "fees_exchange-013", "topic": "FEES_EXCHANGE", "question": "What's the quickest way to change currencies?"}
+{"chunk_id": "fees_exchange-013", "topic": "FEES_EXCHANGE", "question": "Is there a button to reverse a recent exchange?"}
+{"chunk_id": "fees_exchange-014", "topic": "FEES_EXCHANGE", "question": "When does the rate lock in after I hit confirm?"}
+{"chunk_id": "fees_exchange-014", "topic": "FEES_EXCHANGE", "question": "How fast is the currency conversion?"}
+{"chunk_id": "fees_exchange-014", "topic": "FEES_EXCHANGE", "question": "Do I get the rate I see right away?"}
+{"chunk_id": "fees_exchange-014", "topic": "FEES_EXCHANGE", "question": "Is there a delay before the exchange shows up?"}
+{"chunk_id": "fees_exchange-015", "topic": "FEES_EXCHANGE", "question": "How much does it cost to exchange money after the free limit?"}
+{"chunk_id": "fees_exchange-015", "topic": "FEES_EXCHANGE", "question": "Do I get charged for currency swaps?"}
+{"chunk_id": "fees_exchange-015", "topic": "FEES_EXCHANGE", "question": "Is there a fee for exchanging over £1,000?"}
+{"chunk_id": "fees_exchange-015", "topic": "FEES_EXCHANGE", "question": "What fees apply if I exchange on a Saturday?"}
+{"chunk_id": "fees_exchange-016", "topic": "FEES_EXCHANGE", "question": "Why did my exchange get rejected?"}
+{"chunk_id": "fees_exchange-016", "topic": "FEES_EXCHANGE", "question": "What can cause an exchange to fail?"}
+{"chunk_id": "fees_exchange-016", "topic": "FEES_EXCHANGE", "question": "I'm hitting a limit when I try to swap currencies."}
+{"chunk_id": "fees_exchange-016", "topic": "FEES_EXCHANGE", "question": "How do I fix a rate that timed out?"}
+{"chunk_id": "fees_exchange-017", "topic": "FEES_EXCHANGE", "question": "How much do you charge for exchanging money?"}
+{"chunk_id": "fees_exchange-017", "topic": "FEES_EXCHANGE", "question": "Are there any fees when I swap currencies in the app?"}
+{"chunk_id": "fees_exchange-017", "topic": "FEES_EXCHANGE", "question": "Do I pay extra for weekend exchanges?"}
+{"chunk_id": "fees_exchange-017", "topic": "FEES_EXCHANGE", "question": "What's the cost after the first £1,000 of exchanges?"}
+{"chunk_id": "fees_exchange-018", "topic": "FEES_EXCHANGE", "question": "When does my free exchange limit start over?"}
+{"chunk_id": "fees_exchange-018", "topic": "FEES_EXCHANGE", "question": "How is the exchange fee calculated if I go over the £1,000?"}
+{"chunk_id": "fees_exchange-018", "topic": "FEES_EXCHANGE", "question": "Do fees reset every month or weekly?"}
+{"chunk_id": "fees_exchange-018", "topic": "FEES_EXCHANGE", "question": "If I exchange twice in one month, how much will I be charged?"}
+{"chunk_id": "fees_exchange-019", "topic": "FEES_EXCHANGE", "question": "Do I get charged if I cancel an exchange?"}
+{"chunk_id": "fees_exchange-019", "topic": "FEES_EXCHANGE", "question": "What if the exchange fails - am I still billed?"}
+{"chunk_id": "fees_exchange-019", "topic": "FEES_EXCHANGE", "question": "I made a mistake, can I reverse an exchange without a fee?"}
+{"chunk_id": "fees_exchange-019", "topic": "FEES_EXCHANGE", "question": "Will I be charged for a rejected currency swap?"}
+{"chunk_id": "fees_exchange-020", "topic": "FEES_EXCHANGE", "question": "When are exchange fees waived?"}
+{"chunk_id": "fees_exchange-020", "topic": "FEES_EXCHANGE", "question": "Do I ever pay no fee for a weekend exchange?"}
+{"chunk_id": "fees_exchange-020", "topic": "FEES_EXCHANGE", "question": "Are there special rules for big transfers or salary payments?"}
+{"chunk_id": "fees_exchange-020", "topic": "FEES_EXCHANGE", "question": "Can I get a higher free exchange limit?"}
+{"chunk_id": "fees_exchange-021", "topic": "FEES_EXCHANGE", "question": "Why is there an extra charge on my card payment in euros?"}
+{"chunk_id": "fees_exchange-021", "topic": "FEES_EXCHANGE", "question": "I was charged more than I expected for a foreign purchase, what's that about?"}
+{"chunk_id": "fees_exchange-021", "topic": "FEES_EXCHANGE", "question": "Is there a fee for using my card abroad on weekends?"}
+{"chunk_id": "fees_exchange-021", "topic": "FEES_EXCHANGE", "question": "What does the extra amount on my statement mean for a non-GBP payment?"}
+{"chunk_id": "fees_exchange-022", "topic": "FEES_EXCHANGE", "question": "How can I stop getting extra fees on my overseas purchases?"}
+{"chunk_id": "fees_exchange-022", "topic": "FEES_EXCHANGE", "question": "Is there a way to avoid the weekend exchange charge?"}
+{"chunk_id": "fees_exchange-022", "topic": "FEES_EXCHANGE", "question": "Can I change the date of a recurring foreign payment to avoid fees?"}
+{"chunk_id": "fees_exchange-022", "topic": "FEES_EXCHANGE", "question": "What should I do to keep my card payments fee-free?"}
+{"chunk_id": "fees_exchange-023", "topic": "FEES_EXCHANGE", "question": "Why did my weekend purchase only get a fee after a few days?"}
+{"chunk_id": "fees_exchange-023", "topic": "FEES_EXCHANGE", "question": "When does the 1% weekend charge get added to my payment?"}
+{"chunk_id": "fees_exchange-023", "topic": "FEES_EXCHANGE", "question": "Does the settlement date affect exchange fees?"}
+{"chunk_id": "fees_exchange-023", "topic": "FEES_EXCHANGE", "question": "Why do some of my foreign payments have a fee and others don't?"}
+{"chunk_id": "fees_exchange-024", "topic": "FEES_EXCHANGE", "question": "I think I was charged an exchange fee incorrectly, what can I do?"}
+{"chunk_id": "fees_exchange-024", "topic": "FEES_EXCHANGE", "question": "Why does my statement show a fee for a payment that was on a weekday?"}
+{"chunk_id": "fees_exchange-024", "topic": "FEES_EXCHANGE", "question": "Can I get help if I was charged for currency conversion by a merchant?"}
+{"chunk_id": "fees_exchange-024", "topic": "FEES_EXCHANGE", "question": "What should I do if I see an unexpected extra charge on my card payment?"}
+{"chunk_id": "fees_exchange-025", "topic": "FEES_EXCHANGE", "question": "How do I change pounds to euros in the app?"}
+{"chunk_id": "fees_exchange-025", "topic": "FEES_EXCHANGE", "question": "What's the steps for swapping currencies?"}
+{"chunk_id": "fees_exchange-025", "topic": "FEES_EXCHANGE", "question": "Can I exchange money on the phone?"}
+{"chunk_id": "fees_exchange-025", "topic": "FEES_EXCHANGE", "question": "Where do I find the exchange feature?"}
+{"chunk_id": "fees_exchange-026", "topic": "FEES_EXCHANGE", "question": "How long does it take for a currency swap to go through?"}
+{"chunk_id": "fees_exchange-026", "topic": "FEES_EXCHANGE", "question": "When will I see the new balance after I exchange?"}
+{"chunk_id": "fees_exchange-026", "topic": "FEES_EXCHANGE", "question": "Do I have to wait for the market to open after I convert?"}
+{"chunk_id": "fees_exchange-026", "topic": "FEES_EXCHANGE", "question": "Is the exchange instant or does it take a day?"}
+{"chunk_id": "fees_exchange-027", "topic": "FEES_EXCHANGE", "question": "Do I get charged for exchanging money?"}
+{"chunk_id": "fees_exchange-027", "topic": "FEES_EXCHANGE", "question": "What's the fee after I use my free exchange limit?"}
+{"chunk_id": "fees_exchange-027", "topic": "FEES_EXCHANGE", "question": "Why is there a weekend fee on currency exchanges?"}
+{"chunk_id": "fees_exchange-027", "topic": "FEES_EXCHANGE", "question": "How much will I pay to convert pounds to dollars?"}
+{"chunk_id": "fees_exchange-028", "topic": "FEES_EXCHANGE", "question": "Why did my currency exchange get rejected?"}
+{"chunk_id": "fees_exchange-028", "topic": "FEES_EXCHANGE", "question": "What can cause a conversion to be delayed?"}
+{"chunk_id": "fees_exchange-028", "topic": "FEES_EXCHANGE", "question": "I tried to swap money but it didn't work, help?"}
+{"chunk_id": "fees_exchange-028", "topic": "FEES_EXCHANGE", "question": "Are there limits that stop me from exchanging?"}
+{"chunk_id": "fees_exchange-029", "topic": "FEES_EXCHANGE", "question": "How do I change pounds to euros in the app?"}
+{"chunk_id": "fees_exchange-029", "topic": "FEES_EXCHANGE", "question": "Is there a fee when I exchange money on the weekend?"}
+{"chunk_id": "fees_exchange-029", "topic": "FEES_EXCHANGE", "question": "What's the limit for free currency exchanges each month?"}
+{"chunk_id": "fees_exchange-029", "topic": "FEES_EXCHANGE", "question": "Can I exchange more than £1,000 in a month?"}
+{"chunk_id": "fees_exchange-030", "topic": "FEES_EXCHANGE", "question": "Will I be charged for buying coffee in euros on a Saturday?"}
+{"chunk_id": "fees_exchange-030", "topic": "FEES_EXCHANGE", "question": "Do I pay extra when I use my card overseas?"}
+{"chunk_id": "fees_exchange-030", "topic": "FEES_EXCHANGE", "question": "How much does it cost to withdraw cash abroad after the free limit?"}
+{"chunk_id": "fees_exchange-030", "topic": "FEES_EXCHANGE", "question": "Is there a daily limit for foreign ATM withdrawals?"}
+{"chunk_id": "fees_exchange-031", "topic": "FEES_EXCHANGE", "question": "Why was I charged a fee on a currency exchange I thought was free?"}
+{"chunk_id": "fees_exchange-031", "topic": "FEES_EXCHANGE", "question": "I was billed for an ATM withdrawal even though I'm under the limit - what gives?"}
+{"chunk_id": "fees_exchange-031", "topic": "FEES_EXCHANGE", "question": "Did I get a weekend markup on my recent purchase?"}
+{"chunk_id": "fees_exchange-031", "topic": "FEES_EXCHANGE", "question": "My exchange fee looks higher than expected, how can I check?"}
+{"chunk_id": "identity-001", "topic": "IDENTITY", "question": "Can I open an account at 17?"}
+{"chunk_id": "identity-001", "topic": "IDENTITY", "question": "Do I need a parent to sign up for the app?"}
+{"chunk_id": "identity-001", "topic": "IDENTITY", "question": "How does a linked parent account work?"}
+{"chunk_id": "identity-001", "topic": "IDENTITY", "question": "What documents do I need if I'm under 18?"}
+{"chunk_id": "identity-002", "topic": "IDENTITY", "question": "How long does verification take for a teen?"}
+{"chunk_id": "identity-002", "topic": "IDENTITY", "question": "When will I know if my account is approved?"}
+{"chunk_id": "identity-002", "topic": "IDENTITY", "question": "Why am I waiting for my ID check?"}
+{"chunk_id": "identity-002", "topic": "IDENTITY", "question": "What if they need more documents?"}
+{"chunk_id": "identity-003", "topic": "IDENTITY", "question": "Are there any extra fees for teen accounts?"}
+{"chunk_id": "identity-003", "topic": "IDENTITY", "question": "What's the balance limit for a minor?"}
+{"chunk_id": "identity-003", "topic": "IDENTITY", "question": "Can I get more than three cards as a 16-year-old?"}
+{"chunk_id": "identity-003", "topic": "IDENTITY", "question": "Do ATM fees change for under-18 users?"}
+{"chunk_id": "identity-004", "topic": "IDENTITY", "question": "Why does the app say I'm too young?"}
+{"chunk_id": "identity-004", "topic": "IDENTITY", "question": "I can't link my parent's account - what do I do?"}
+{"chunk_id": "identity-004", "topic": "IDENTITY", "question": "The sign-up keeps failing, any tips?"}
+{"chunk_id": "identity-004", "topic": "IDENTITY", "question": "Is it normal to be asked for my full PIN?"}
+{"chunk_id": "identity-005", "topic": "IDENTITY", "question": "How do I verify who I am in the app?"}
+{"chunk_id": "identity-005", "topic": "IDENTITY", "question": "What pictures do I need to upload for identity check?"}
+{"chunk_id": "identity-005", "topic": "IDENTITY", "question": "Why is my verification taking so long?"}
+{"chunk_id": "identity-005", "topic": "IDENTITY", "question": "Where can I find the identity verification screen?"}
+{"chunk_id": "identity-006", "topic": "IDENTITY", "question": "When will I know if my ID was accepted?"}
+{"chunk_id": "identity-006", "topic": "IDENTITY", "question": "Why haven't I gotten a verification email yet?"}
+{"chunk_id": "identity-006", "topic": "IDENTITY", "question": "How long does identity verification take?"}
+{"chunk_id": "identity-006", "topic": "IDENTITY", "question": "Can I speed up the verification process?"}
+{"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Why can't I top up more than a thousand pounds?"}
+{"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Do I have to pay to verify my identity?"}
+{"chunk_id": "identity-007", "topic": "IDENTITY", "question": "What limits change after I'm verified?"}
+{"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Are there any fees for identity checks?"}
+{"chunk_id": "identity-008", "topic": "IDENTITY", "question": "Why did my identity check get rejected?"}
+{"chunk_id": "identity-008", "topic": "IDENTITY", "question": "I'm stuck on the verification screen, what do I do?"}
+{"chunk_id": "identity-008", "topic": "IDENTITY", "question": "My ID upload isn't working, any tips?"}
+{"chunk_id": "identity-008", "topic": "IDENTITY", "question": "Can I get help if verification keeps failing?"}
+{"chunk_id": "identity-009", "topic": "IDENTITY", "question": "How do I prove who I am in the app?"}
+{"chunk_id": "identity-009", "topic": "IDENTITY", "question": "What steps do I need to follow to verify my ID?"}
+{"chunk_id": "identity-009", "topic": "IDENTITY", "question": "Where do I upload my passport picture?"}
+{"chunk_id": "identity-009", "topic": "IDENTITY", "question": "Can I redo the identity check if something went wrong?"}
+{"chunk_id": "identity-010", "topic": "IDENTITY", "question": "When will I know if my ID is approved?"}
+{"chunk_id": "identity-010", "topic": "IDENTITY", "question": "How quickly does the app check my identity?"}
+{"chunk_id": "identity-010", "topic": "IDENTITY", "question": "Why am I still waiting for verification?"}
+{"chunk_id": "identity-010", "topic": "IDENTITY", "question": "Is it normal for identity checks to take a day or two?"}
+{"chunk_id": "identity-011", "topic": "IDENTITY", "question": "Do I have to pay to verify my ID?"}
+{"chunk_id": "identity-011", "topic": "IDENTITY", "question": "Is there a cost for uploading my passport?"}
+{"chunk_id": "identity-011", "topic": "IDENTITY", "question": "Will identity verification affect my account limits?"}
+{"chunk_id": "identity-011", "topic": "IDENTITY", "question": "Are there any hidden fees when I prove who I am?"}
+{"chunk_id": "identity-012", "topic": "IDENTITY", "question": "Why did my identity check get rejected?"}
+{"chunk_id": "identity-012", "topic": "IDENTITY", "question": "What should I do if verification is still pending after a day?"}
+{"chunk_id": "identity-012", "topic": "IDENTITY", "question": "How can I fix a failed ID upload?"}
+{"chunk_id": "identity-012", "topic": "IDENTITY", "question": "Who can I talk to if my verification is stuck?"}
+{"chunk_id": "identity-013", "topic": "IDENTITY", "question": "how do i upload my payslip for source of funds?"}
+{"chunk_id": "identity-013", "topic": "IDENTITY", "question": "where can i add the documents they asked for?"}
+{"chunk_id": "identity-013", "topic": "IDENTITY", "question": "what's the process to prove where my money comes from?"}
+{"chunk_id": "identity-013", "topic": "IDENTITY", "question": "can i take a picture of my income statement in the app?"}
+{"chunk_id": "identity-014", "topic": "IDENTITY", "question": "how fast will they check my source of funds?"}
+{"chunk_id": "identity-014", "topic": "IDENTITY", "question": "when will i know if my documents are approved?"}
+{"chunk_id": "identity-014", "topic": "IDENTITY", "question": "how long does the verification process take?"}
+{"chunk_id": "identity-014", "topic": "IDENTITY", "question": "why am i still waiting for source of funds approval?"}
+{"chunk_id": "identity-015", "topic": "IDENTITY", "question": "does it cost anything to verify my source of funds?"}
+{"chunk_id": "identity-015", "topic": "IDENTITY", "question": "will I get higher limits after source of funds approval?"}
+{"chunk_id": "identity-015", "topic": "IDENTITY", "question": "are there any fees for re-uploading documents?"}
+{"chunk_id": "identity-015", "topic": "IDENTITY", "question": "can I be charged for source of funds checks?"}
+{"chunk_id": "identity-016", "topic": "IDENTITY", "question": "why is my source of funds check not moving forward?"}
+{"chunk_id": "identity-016", "topic": "IDENTITY", "question": "what do I do if the app says my document is unclear?"}
+{"chunk_id": "identity-016", "topic": "IDENTITY", "question": "my verification has been pending for days, help!"}
+{"chunk_id": "identity-016", "topic": "IDENTITY", "question": "how can i fix a source of funds verification error?"}
+{"chunk_id": "identity-017", "topic": "IDENTITY", "question": "How do I prove who I am in the app?"}
+{"chunk_id": "identity-017", "topic": "IDENTITY", "question": "What steps do I need to take to verify my identity?"}
+{"chunk_id": "identity-017", "topic": "IDENTITY", "question": "Where can I upload my ID and selfie?"}
+{"chunk_id": "identity-017", "topic": "IDENTITY", "question": "Can I get verified right now or does it take a while?"}
+{"chunk_id": "identity-018", "topic": "IDENTITY", "question": "How long does identity verification usually take?"}
+{"chunk_id": "identity-018", "topic": "IDENTITY", "question": "Why is my verification still pending after a few hours?"}
+{"chunk_id": "identity-018", "topic": "IDENTITY", "question": "Do I have to wait days for my ID to be checked?"}
+{"chunk_id": "identity-018", "topic": "IDENTITY", "question": "What could make the verification process longer?"}
+{"chunk_id": "identity-019", "topic": "IDENTITY", "question": "Why did my ID verification get rejected?"}
+{"chunk_id": "identity-019", "topic": "IDENTITY", "question": "The app says my selfie doesn't match my ID, what should I do?"}
+{"chunk_id": "identity-019", "topic": "IDENTITY", "question": "My verification keeps failing, can I get help?"}
+{"chunk_id": "identity-019", "topic": "IDENTITY", "question": "What if the app asks for my full PIN during verification?"}
+{"chunk_id": "refunds-001", "topic": "REFUNDS", "question": "Why haven't I gotten my refund yet?"}
+{"chunk_id": "refunds-001", "topic": "REFUNDS", "question": "How many days does a refund take?"}
+{"chunk_id": "refunds-001", "topic": "REFUNDS", "question": "When will a merchant refund show up in my account?"}
+{"chunk_id": "refunds-001", "topic": "REFUNDS", "question": "I'm waiting for a refund, how long is normal?"}
+{"chunk_id": "refunds-002", "topic": "REFUNDS", "question": "My refund is less than what I paid, why?"}
+{"chunk_id": "refunds-002", "topic": "REFUNDS", "question": "Why did I get a different amount back?"}
+{"chunk_id": "refunds-002", "topic": "REFUNDS", "question": "Refund amount looks off, what happened?"}
+{"chunk_id": "refunds-002", "topic": "REFUNDS", "question": "Did I lose money on a refund?"}
+{"chunk_id": "refunds-003", "topic": "REFUNDS", "question": "Can I refund a payment that's still pending?"}
+{"chunk_id": "refunds-003", "topic": "REFUNDS", "question": "What if a merchant wants to cancel a pending charge?"}
+{"chunk_id": "refunds-003", "topic": "REFUNDS", "question": "Pending transaction - how do I get the money back?"}
+{"chunk_id": "refunds-003", "topic": "REFUNDS", "question": "Is there a way to reverse a pending card payment?"}
+{"chunk_id": "refunds-004", "topic": "REFUNDS", "question": "My refund is still missing after a week and a half, what now?"}
+{"chunk_id": "refunds-004", "topic": "REFUNDS", "question": "What do I do if a refund never shows up?"}
+{"chunk_id": "refunds-004", "topic": "REFUNDS", "question": "Refund didn't arrive after 10 days, need help"}
+{"chunk_id": "refunds-004", "topic": "REFUNDS", "question": "Help me track a missing merchant refund"}
+{"chunk_id": "refunds-005", "topic": "REFUNDS", "question": "Do I get charged when I receive a refund?"}
+{"chunk_id": "refunds-005", "topic": "REFUNDS", "question": "Is there a fee for merchant refunds?"}
+{"chunk_id": "refunds-005", "topic": "REFUNDS", "question": "Will a refund cost me anything?"}
+{"chunk_id": "refunds-005", "topic": "REFUNDS", "question": "Are refunds free on my account?"}
+{"chunk_id": "refunds-006", "topic": "REFUNDS", "question": "Can I get a refund for a cash top-up purchase?"}
+{"chunk_id": "refunds-006", "topic": "REFUNDS", "question": "I topped up with cash, can the merchant refund me?"}
+{"chunk_id": "refunds-006", "topic": "REFUNDS", "question": "Do I get my cash top-up fee back if I'm refunded?"}
+{"chunk_id": "refunds-006", "topic": "REFUNDS", "question": "Refund on a purchase made after a cash top-up"}
+{"chunk_id": "refunds-007", "topic": "REFUNDS", "question": "My refund is taking longer because of the weekend, why?"}
+{"chunk_id": "refunds-007", "topic": "REFUNDS", "question": "Why was my refund delayed on Saturday?"}
+{"chunk_id": "refunds-007", "topic": "REFUNDS", "question": "Do weekend days affect refund times?"}
+{"chunk_id": "refunds-007", "topic": "REFUNDS", "question": "Refund took extra days, is it because of the weekend?"}
+{"chunk_id": "refunds-008", "topic": "REFUNDS", "question": "How can I tell if a refund actually hit my account?"}
+{"chunk_id": "refunds-008", "topic": "REFUNDS", "question": "Where do I see the refunded amount in the app?"}
+{"chunk_id": "refunds-008", "topic": "REFUNDS", "question": "What does a refund look like in my transaction history?"}
+{"chunk_id": "refunds-008", "topic": "REFUNDS", "question": "How do I confirm a merchant refund was credited?"}
+{"chunk_id": "refunds-009", "topic": "REFUNDS", "question": "How do I ask a merchant for a refund?"}
+{"chunk_id": "refunds-009", "topic": "REFUNDS", "question": "Can I request a refund directly from the app?"}
+{"chunk_id": "refunds-009", "topic": "REFUNDS", "question": "What steps do I need to take to get my money back?"}
+{"chunk_id": "refunds-009", "topic": "REFUNDS", "question": "Where do I put a note when I ask for a refund?"}
+{"chunk_id": "refunds-010", "topic": "REFUNDS", "question": "How long does it take for a refund to show up?"}
+{"chunk_id": "refunds-010", "topic": "REFUNDS", "question": "When will I see the money after a merchant refunds me?"}
+{"chunk_id": "refunds-010", "topic": "REFUNDS", "question": "Why hasn't my refund appeared yet?"}
+{"chunk_id": "refunds-010", "topic": "REFUNDS", "question": "Do refunds take longer on weekends?"}
+{"chunk_id": "refunds-011", "topic": "REFUNDS", "question": "Will I be charged for getting a refund?"}
+{"chunk_id": "refunds-011", "topic": "REFUNDS", "question": "Are there any fees when a merchant sends money back?"}
+{"chunk_id": "refunds-011", "topic": "REFUNDS", "question": "Do refunds cost me extra?"}
+{"chunk_id": "refunds-011", "topic": "REFUNDS", "question": "Is there a charge for currency conversion on refunds?"}
+{"chunk_id": "refunds-012", "topic": "REFUNDS", "question": "How long do I have to ask for a refund?"}
+{"chunk_id": "refunds-012", "topic": "REFUNDS", "question": "Is there a maximum amount I can get back?"}
+{"chunk_id": "refunds-012", "topic": "REFUNDS", "question": "Can I get a refund for a big purchase?"}
+{"chunk_id": "refunds-012", "topic": "REFUNDS", "question": "Do refunds count against my account limit?"}
+{"chunk_id": "refunds-013", "topic": "REFUNDS", "question": "Why haven't I received my refund yet?"}
+{"chunk_id": "refunds-013", "topic": "REFUNDS", "question": "I see a refund in the merchant portal but not in my app."}
+{"chunk_id": "refunds-013", "topic": "REFUNDS", "question": "The refund amount is less than I expected."}
+{"chunk_id": "refunds-013", "topic": "REFUNDS", "question": "How can I track a refund that seems to be missing?"}
+{"chunk_id": "refunds-014", "topic": "REFUNDS", "question": "What do I do if the merchant won't refund me?"}
+{"chunk_id": "refunds-014", "topic": "REFUNDS", "question": "How can I dispute a payment for a refund?"}
+{"chunk_id": "refunds-014", "topic": "REFUNDS", "question": "My payment was cancelled - will I get my money back?"}
+{"chunk_id": "refunds-014", "topic": "REFUNDS", "question": "Can I get a refund if I filed a dispute already?"}
+{"chunk_id": "refunds-015", "topic": "REFUNDS", "question": "Will a refund increase my usable balance right away?"}
+{"chunk_id": "refunds-015", "topic": "REFUNDS", "question": "What happens if a refund makes my balance go over the limit?"}
+{"chunk_id": "refunds-015", "topic": "REFUNDS", "question": "Do I need to do anything after a large refund?"}
+{"chunk_id": "refunds-015", "topic": "REFUNDS", "question": "Does a refund restore my free ATM withdrawal quota?"}
+{"chunk_id": "security-001", "topic": "SECURITY", "question": "How do I change my card PIN in the app?"}
+{"chunk_id": "security-001", "topic": "SECURITY", "question": "Can I change my PIN at an ATM?"}
+{"chunk_id": "security-001", "topic": "SECURITY", "question": "What's the process for updating my PIN?"}
+{"chunk_id": "security-001", "topic": "SECURITY", "question": "Where do I go to set a new PIN for my card?"}
+{"chunk_id": "security-002", "topic": "SECURITY", "question": "How soon can I use my new PIN after I change it?"}
+{"chunk_id": "security-002", "topic": "SECURITY", "question": "Does the PIN change happen right away?"}
+{"chunk_id": "security-002", "topic": "SECURITY", "question": "Will my old PIN still work after I update it?"}
+{"chunk_id": "security-002", "topic": "SECURITY", "question": "When does the new PIN become active?"}
+{"chunk_id": "security-003", "topic": "SECURITY", "question": "Is there a charge for changing my PIN?"}
+{"chunk_id": "security-003", "topic": "SECURITY", "question": "How many times can I change my PIN in a day?"}
+{"chunk_id": "security-003", "topic": "SECURITY", "question": "Are there any fees if I change my PIN at a foreign ATM?"}
+{"chunk_id": "security-003", "topic": "SECURITY", "question": "Do PIN changes affect my free ATM withdrawals?"}
+{"chunk_id": "security-004", "topic": "SECURITY", "question": "My PIN change isn't working, what should I do?"}
+{"chunk_id": "security-004", "topic": "SECURITY", "question": "Why did the app say my PIN change failed?"}
+{"chunk_id": "security-004", "topic": "SECURITY", "question": "I tried to change my PIN at an ATM and it gave an error"}
+{"chunk_id": "security-004", "topic": "SECURITY", "question": "Can I get help if I can't update my PIN?"}
+{"chunk_id": "security-005", "topic": "SECURITY", "question": "Can I lock my card from the app?"}
+{"chunk_id": "security-005", "topic": "SECURITY", "question": "How do I stop my card from being used right now?"}
+{"chunk_id": "security-005", "topic": "SECURITY", "question": "What's the quickest way to freeze my debit card?"}
+{"chunk_id": "security-005", "topic": "SECURITY", "question": "I need to unfreeze my card, how do I do that?"}
+{"chunk_id": "security-006", "topic": "SECURITY", "question": "My card PIN got locked, how can I fix it?"}
+{"chunk_id": "security-006", "topic": "SECURITY", "question": "I entered the wrong PIN three times, what now?"}
+{"chunk_id": "security-006", "topic": "SECURITY", "question": "Is there a way to unblock my PIN without going to a bank?"}
+{"chunk_id": "security-006", "topic": "SECURITY", "question": "Can I reset my PIN from the app?"}
+{"chunk_id": "security-007", "topic": "SECURITY", "question": "I think someone stole my card details, what should I do?"}
+{"chunk_id": "security-007", "topic": "SECURITY", "question": "How do I report a fraudulent transaction?"}
+{"chunk_id": "security-007", "topic": "SECURITY", "question": "Can I get a new card if my card was compromised?"}
+{"chunk_id": "security-007", "topic": "SECURITY", "question": "My card was used without my permission, how do I block it?"}
+{"chunk_id": "security-008", "topic": "SECURITY", "question": "I see a payment I didn't make, why is it still pending?"}
+{"chunk_id": "security-008", "topic": "SECURITY", "question": "How long do I have to dispute a fraudulent card charge?"}
+{"chunk_id": "security-008", "topic": "SECURITY", "question": "What's the process for reporting an unauthorised transaction?"}
+{"chunk_id": "security-008", "topic": "SECURITY", "question": "Can I cancel a pending payment that looks suspicious?"}
+{"chunk_id": "security-009", "topic": "SECURITY", "question": "My card is missing, how do I lock it?"}
+{"chunk_id": "security-009", "topic": "SECURITY", "question": "Can I freeze my card in the app?"}
+{"chunk_id": "security-009", "topic": "SECURITY", "question": "What's the process for getting a new card after it's lost?"}
+{"chunk_id": "security-009", "topic": "SECURITY", "question": "How do I stop someone from using my stolen card?"}
+{"chunk_id": "security-010", "topic": "SECURITY", "question": "How long does it take for a stolen card to be fully blocked?"}
+{"chunk_id": "security-010", "topic": "SECURITY", "question": "Will I still be charged for pending payments after I freeze my card?"}
+{"chunk_id": "security-010", "topic": "SECURITY", "question": "What's the window to dispute a fraudulent charge?"}
+{"chunk_id": "security-010", "topic": "SECURITY", "question": "When will I see a credit for a disputed transaction?"}
+{"chunk_id": "security-011", "topic": "SECURITY", "question": "How much does it cost to get a new card after losing the old one?"}
+{"chunk_id": "security-011", "topic": "SECURITY", "question": "Can I get a replacement faster than standard delivery?"}
+{"chunk_id": "security-011", "topic": "SECURITY", "question": "Do I pay anything for a virtual card if my physical one is stolen?"}
+{"chunk_id": "security-011", "topic": "SECURITY", "question": "Is there a limit on how many replacement cards I can have?"}
+{"chunk_id": "security-012", "topic": "SECURITY", "question": "I tried to freeze my card but it's still active, what now?"}
+{"chunk_id": "security-012", "topic": "SECURITY", "question": "Why can't I order a new card after reporting my card stolen?"}
+{"chunk_id": "security-012", "topic": "SECURITY", "question": "The app isn't letting me replace my lost card, help!"}
+{"chunk_id": "security-012", "topic": "SECURITY", "question": "My freeze button isn't working, how do I stop fraud?"}
+{"chunk_id": "security-013", "topic": "SECURITY", "question": "my phone got stolen what do i do to stop my account"}
+{"chunk_id": "security-013", "topic": "SECURITY", "question": "how can i lock my account if i lost my phone"}
+{"chunk_id": "security-013", "topic": "SECURITY", "question": "is there a way to freeze my card from a computer"}
+{"chunk_id": "security-013", "topic": "SECURITY", "question": "i cant open the app because my phone is missing"}
+{"chunk_id": "security-014", "topic": "SECURITY", "question": "do i need a new card if my phone is gone"}
+{"chunk_id": "security-014", "topic": "SECURITY", "question": "can i stop my card from being used when i lose my phone"}
+{"chunk_id": "security-014", "topic": "SECURITY", "question": "how do i get a replacement card after my phone was stolen"}
+{"chunk_id": "security-014", "topic": "SECURITY", "question": "will my virtual cards still work if i cant use the app"}
+{"chunk_id": "security-015", "topic": "SECURITY", "question": "how long does it take to freeze my account"}
+{"chunk_id": "security-015", "topic": "SECURITY", "question": "is there a charge for locking my account when i lose my phone"}
+{"chunk_id": "security-015", "topic": "SECURITY", "question": "what does a replacement card cost after a phone theft"}
+{"chunk_id": "security-015", "topic": "SECURITY", "question": "can i stop a transfer that was pending when my phone disappeared"}
+{"chunk_id": "security-016", "topic": "SECURITY", "question": "i cant log into the website after losing my phone"}
+{"chunk_id": "security-016", "topic": "SECURITY", "question": "password reset not working when my phone is gone"}
+{"chunk_id": "security-016", "topic": "SECURITY", "question": "how do i prove who i am if i cant use the app"}
+{"chunk_id": "security-016", "topic": "SECURITY", "question": "i need help accessing my account without my phone"}
+{"chunk_id": "security-017", "topic": "SECURITY", "question": "I can't remember my app passcode, what do I do?"}
+{"chunk_id": "security-017", "topic": "SECURITY", "question": "How do I reset the login code for my account?"}
+{"chunk_id": "security-017", "topic": "SECURITY", "question": "Forgot my passcode, can I get a new one?"}
+{"chunk_id": "security-017", "topic": "SECURITY", "question": "What steps are needed to change a lost passcode?"}
+{"chunk_id": "security-018", "topic": "SECURITY", "question": "How long does it take to get a new passcode?"}
+{"chunk_id": "security-018", "topic": "SECURITY", "question": "Why am I still waiting for the reset email?"}
+{"chunk_id": "security-018", "topic": "SECURITY", "question": "When will I be able to log in after forgetting my code?"}
+{"chunk_id": "security-018", "topic": "SECURITY", "question": "Is the passcode recovery process quick?"}
+{"chunk_id": "security-019", "topic": "SECURITY", "question": "What security do you use to reset my passcode?"}
+{"chunk_id": "security-019", "topic": "SECURITY", "question": "Can I change my login code without showing ID?"}
+{"chunk_id": "security-019", "topic": "SECURITY", "question": "Are there limits on how many times I can request a reset?"}
+{"chunk_id": "security-019", "topic": "SECURITY", "question": "Why does the app block me after a few wrong tries?"}
+{"chunk_id": "security-020", "topic": "SECURITY", "question": "I didn't get the passcode reset email, what now?"}
+{"chunk_id": "security-020", "topic": "SECURITY", "question": "Why does the reset link say it's expired?"}
+{"chunk_id": "security-020", "topic": "SECURITY", "question": "My ID verification keeps failing, any tips?"}
+{"chunk_id": "security-020", "topic": "SECURITY", "question": "The app crashes when I try to reset my passcode"}
+{"chunk_id": "security-021", "topic": "SECURITY", "question": "I typed my PIN wrong too many times, how do I fix it?"}
+{"chunk_id": "security-021", "topic": "SECURITY", "question": "Can I unblock my card PIN in the app?"}
+{"chunk_id": "security-021", "topic": "SECURITY", "question": "My card got blocked after three tries, what now?"}
+{"chunk_id": "security-021", "topic": "SECURITY", "question": "Is there a way to reset the PIN at an ATM?"}
+{"chunk_id": "security-022", "topic": "SECURITY", "question": "How long does a blocked PIN stay blocked?"}
+{"chunk_id": "security-022", "topic": "SECURITY", "question": "Do I get charged if my PIN gets blocked?"}
+{"chunk_id": "security-022", "topic": "SECURITY", "question": "What happens if I keep entering the wrong PIN?"}
+{"chunk_id": "security-022", "topic": "SECURITY", "question": "Is there a limit to how many times I can try to unblock my PIN?"}
+{"chunk_id": "security-023", "topic": "SECURITY", "question": "I tried to unblock my PIN but it still says blocked, what should I do?"}
+{"chunk_id": "security-023", "topic": "SECURITY", "question": "Why won't the ATM let me reset my PIN?"}
+{"chunk_id": "security-023", "topic": "SECURITY", "question": "My card is frozen and my PIN is blocked, can I fix both?"}
+{"chunk_id": "security-023", "topic": "SECURITY", "question": "Do I need a new card if my PIN keeps getting blocked?"}
+{"chunk_id": "top_up-001", "topic": "TOP_UP", "question": "How do I set up auto top-up?"}
+{"chunk_id": "top_up-001", "topic": "TOP_UP", "question": "Can I make the app top up my account automatically?"}
+{"chunk_id": "top_up-001", "topic": "TOP_UP", "question": "Where do I find the automatic top-up settings?"}
+{"chunk_id": "top_up-001", "topic": "TOP_UP", "question": "I want the app to add money when my balance gets low - how?"}
+{"chunk_id": "top_up-002", "topic": "TOP_UP", "question": "How quickly does an automatic top-up happen?"}
+{"chunk_id": "top_up-002", "topic": "TOP_UP", "question": "Do I get the money right away when auto top-up triggers?"}
+{"chunk_id": "top_up-002", "topic": "TOP_UP", "question": "What if my auto top-up fails?"}
+{"chunk_id": "top_up-002", "topic": "TOP_UP", "question": "When will I see the auto top-up in my balance?"}
+{"chunk_id": "top_up-003", "topic": "TOP_UP", "question": "Will I be charged for auto top-ups?"}
+{"chunk_id": "top_up-003", "topic": "TOP_UP", "question": "Is there a fee if my auto top-up uses a foreign card?"}
+{"chunk_id": "top_up-003", "topic": "TOP_UP", "question": "What's the smallest auto top-up I can set?"}
+{"chunk_id": "top_up-003", "topic": "TOP_UP", "question": "Are there limits on how much auto top-up can add?"}
+{"chunk_id": "top_up-004", "topic": "TOP_UP", "question": "Why did my auto top-up not go through?"}
+{"chunk_id": "top_up-004", "topic": "TOP_UP", "question": "Automatic top-up keeps failing - what can I do?"}
+{"chunk_id": "top_up-004", "topic": "TOP_UP", "question": "My auto top-up stopped working, how to fix it?"}
+{"chunk_id": "top_up-004", "topic": "TOP_UP", "question": "Can I troubleshoot automatic top-up errors myself?"}
+{"chunk_id": "top_up-005", "topic": "TOP_UP", "question": "How do I add money to my account?"}
+{"chunk_id": "top_up-005", "topic": "TOP_UP", "question": "What are the ways to top up my Northwind balance?"}
+{"chunk_id": "top_up-005", "topic": "TOP_UP", "question": "Can I use cash to put money in the app?"}
+{"chunk_id": "top_up-005", "topic": "TOP_UP", "question": "Is there an instant way to top up with my card?"}
+{"chunk_id": "top_up-006", "topic": "TOP_UP", "question": "Why is my top-up still pending?"}
+{"chunk_id": "top_up-006", "topic": "TOP_UP", "question": "How long does a bank transfer top-up take?"}
+{"chunk_id": "top_up-006", "topic": "TOP_UP", "question": "My card top-up says pending, what's that about?"}
+{"chunk_id": "top_up-006", "topic": "TOP_UP", "question": "When will cash added at a shop show up?"}
+{"chunk_id": "top_up-007", "topic": "TOP_UP", "question": "Do I get charged for topping up with my card?"}
+{"chunk_id": "top_up-007", "topic": "TOP_UP", "question": "Is there a fee for adding cash at a shop?"}
+{"chunk_id": "top_up-007", "topic": "TOP_UP", "question": "What fees apply if I use a non-UK card?"}
+{"chunk_id": "top_up-007", "topic": "TOP_UP", "question": "Are bank-transfer top-ups free?"}
+{"chunk_id": "top_up-008", "topic": "TOP_UP", "question": "Why did my top-up not go through?"}
+{"chunk_id": "top_up-008", "topic": "TOP_UP", "question": "Is there a maximum amount I can top up?"}
+{"chunk_id": "top_up-008", "topic": "TOP_UP", "question": "My auto-top-up isn't working, what's wrong?"}
+{"chunk_id": "top_up-008", "topic": "TOP_UP", "question": "What should I do if a top-up is rejected?"}
+{"chunk_id": "top_up-009", "topic": "TOP_UP", "question": "How do I add money using a bank transfer?"}
+{"chunk_id": "top_up-009", "topic": "TOP_UP", "question": "What's the process for topping up from my other bank?"}
+{"chunk_id": "top_up-009", "topic": "TOP_UP", "question": "Where can I find the IBAN to send money to my account?"}
+{"chunk_id": "top_up-009", "topic": "TOP_UP", "question": "Can I transfer cash to my Northwind account by bank?"}
+{"chunk_id": "top_up-010", "topic": "TOP_UP", "question": "When will my bank transfer top-up show up?"}
+{"chunk_id": "top_up-010", "topic": "TOP_UP", "question": "How quickly does money arrive after I send a transfer?"}
+{"chunk_id": "top_up-010", "topic": "TOP_UP", "question": "Why is my transfer still pending?"}
+{"chunk_id": "top_up-010", "topic": "TOP_UP", "question": "What's the usual wait time for a bank-transfer top-up?"}
+{"chunk_id": "top_up-011", "topic": "TOP_UP", "question": "Will I be charged for a bank transfer top-up?"}
+{"chunk_id": "top_up-011", "topic": "TOP_UP", "question": "Are there any fees when I move money into my account by transfer?"}
+{"chunk_id": "top_up-011", "topic": "TOP_UP", "question": "Does Northwind take a cut of inbound transfers?"}
+{"chunk_id": "top_up-011", "topic": "TOP_UP", "question": "Do I pay anything to add cash via my bank?"}
+{"chunk_id": "top_up-012", "topic": "TOP_UP", "question": "Why hasn't my bank transfer top-up shown up?"}
+{"chunk_id": "top_up-012", "topic": "TOP_UP", "question": "I think I used the wrong reference - can I fix it?"}
+{"chunk_id": "top_up-012", "topic": "TOP_UP", "question": "My transfer is stuck, what should I do?"}
+{"chunk_id": "top_up-012", "topic": "TOP_UP", "question": "Do I need to send documents for a big deposit?"}
+{"chunk_id": "top_up-013", "topic": "TOP_UP", "question": "How do I add money with my debit card?"}
+{"chunk_id": "top_up-013", "topic": "TOP_UP", "question": "Can I top up instantly with a card?"}
+{"chunk_id": "top_up-013", "topic": "TOP_UP", "question": "What steps do I follow to top up in the app?"}
+{"chunk_id": "top_up-013", "topic": "TOP_UP", "question": "Is there an auto-top-up option for card deposits?"}
+{"chunk_id": "top_up-014", "topic": "TOP_UP", "question": "Why isn't my card top-up showing up right away?"}
+{"chunk_id": "top_up-014", "topic": "TOP_UP", "question": "How long does a card top-up take?"}
+{"chunk_id": "top_up-014", "topic": "TOP_UP", "question": "Do I have to wait for the money after I add it with my card?"}
+{"chunk_id": "top_up-014", "topic": "TOP_UP", "question": "What does a pending card top-up mean?"}
+{"chunk_id": "top_up-015", "topic": "TOP_UP", "question": "Will I be charged for topping up with my card?"}
+{"chunk_id": "top_up-015", "topic": "TOP_UP", "question": "Do I pay a fee if my debit card isn't UK-issued?"}
+{"chunk_id": "top_up-015", "topic": "TOP_UP", "question": "What's the cost of a card top-up?"}
+{"chunk_id": "top_up-015", "topic": "TOP_UP", "question": "Are there any extra charges when I add money with my card?"}
+{"chunk_id": "top_up-016", "topic": "TOP_UP", "question": "My card top-up was rejected - what can I do?"}
+{"chunk_id": "top_up-016", "topic": "TOP_UP", "question": "Why did my debit card top-up fail?"}
+{"chunk_id": "top_up-016", "topic": "TOP_UP", "question": "I can't add money with my card, any tips?"}
+{"chunk_id": "top_up-016", "topic": "TOP_UP", "question": "Is there a way to cancel a card top-up that's pending?"}
+{"chunk_id": "top_up-017", "topic": "TOP_UP", "question": "Can I put cash into my account at a shop?"}
+{"chunk_id": "top_up-017", "topic": "TOP_UP", "question": "How do I add money using cash at a partner store?"}
+{"chunk_id": "top_up-017", "topic": "TOP_UP", "question": "What's the process for a cash top-up?"}
+{"chunk_id": "top_up-017", "topic": "TOP_UP", "question": "Do I need a receipt for a cash deposit?"}
+{"chunk_id": "top_up-018", "topic": "TOP_UP", "question": "How fast does cash top-up show up in my account?"}
+{"chunk_id": "top_up-018", "topic": "TOP_UP", "question": "When can I add cash at a shop?"}
+{"chunk_id": "top_up-018", "topic": "TOP_UP", "question": "Do I have to wait for cash deposits to clear?"}
+{"chunk_id": "top_up-018", "topic": "TOP_UP", "question": "Is cash top-up available on weekends?"}
+{"chunk_id": "top_up-019", "topic": "TOP_UP", "question": "How much do you charge for a cash top-up?"}
+{"chunk_id": "top_up-019", "topic": "TOP_UP", "question": "What's the max amount I can add with cash?"}
+{"chunk_id": "top_up-019", "topic": "TOP_UP", "question": "Is there a fee for putting cash into my account?"}
+{"chunk_id": "top_up-019", "topic": "TOP_UP", "question": "Are there limits on cash deposits?"}
+{"chunk_id": "top_up-020", "topic": "TOP_UP", "question": "My cash top-up isn't showing up, what do I do?"}
+{"chunk_id": "top_up-020", "topic": "TOP_UP", "question": "I think the shop rejected my cash deposit, why?"}
+{"chunk_id": "top_up-020", "topic": "TOP_UP", "question": "Why did my cash top-up fail?"}
+{"chunk_id": "top_up-020", "topic": "TOP_UP", "question": "Help me troubleshoot a cash deposit problem"}
+{"chunk_id": "top_up-021", "topic": "TOP_UP", "question": "How do I add money to my account?"}
+{"chunk_id": "top_up-021", "topic": "TOP_UP", "question": "Can I top up with cash?"}
+{"chunk_id": "top_up-021", "topic": "TOP_UP", "question": "What's the fastest way to top up?"}
+{"chunk_id": "top_up-021", "topic": "TOP_UP", "question": "Where do I find my bank transfer details?"}
+{"chunk_id": "top_up-022", "topic": "TOP_UP", "question": "Why hasn't my top up shown up yet?"}
+{"chunk_id": "top_up-022", "topic": "TOP_UP", "question": "How long does a bank transfer top up take?"}
+{"chunk_id": "top_up-022", "topic": "TOP_UP", "question": "Do card top ups happen instantly?"}
+{"chunk_id": "top_up-022", "topic": "TOP_UP", "question": "Can I cancel a pending top up?"}
+{"chunk_id": "top_up-023", "topic": "TOP_UP", "question": "Do I get charged for topping up with my debit card?"}
+{"chunk_id": "top_up-023", "topic": "TOP_UP", "question": "Why was I charged £1 for a cash top up?"}
+{"chunk_id": "top_up-023", "topic": "TOP_UP", "question": "Is there a fee for topping up from abroad?"}
+{"chunk_id": "top_up-023", "topic": "TOP_UP", "question": "Are there any hidden fees when I add money?"}
+{"chunk_id": "top_up-024", "topic": "TOP_UP", "question": "My top up just failed, what do I do?"}
+{"chunk_id": "top_up-024", "topic": "TOP_UP", "question": "Why does the app say my card is declined?"}
+{"chunk_id": "top_up-024", "topic": "TOP_UP", "question": "Is there a limit on how much I can top up?"}
+{"chunk_id": "top_up-024", "topic": "TOP_UP", "question": "Do I need to verify anything after a top-up fails?"}
+{"chunk_id": "top_up-025", "topic": "TOP_UP", "question": "How do I add money to my account?"}
+{"chunk_id": "top_up-025", "topic": "TOP_UP", "question": "Can I top up with a bank transfer?"}
+{"chunk_id": "top_up-025", "topic": "TOP_UP", "question": "Is there a way to top up instantly with my card?"}
+{"chunk_id": "top_up-025", "topic": "TOP_UP", "question": "What's the process for topping up with cash at a shop?"}
+{"chunk_id": "top_up-026", "topic": "TOP_UP", "question": "Why hasn't my bank transfer top-up shown up yet?"}
+{"chunk_id": "top_up-026", "topic": "TOP_UP", "question": "Do card top-ups happen instantly?"}
+{"chunk_id": "top_up-026", "topic": "TOP_UP", "question": "How long does a cash top-up take to appear?"}
+{"chunk_id": "top_up-026", "topic": "TOP_UP", "question": "My top-up is pending - what does that mean?"}
+{"chunk_id": "top_up-027", "topic": "TOP_UP", "question": "Will I be charged for topping up with my foreign card?"}
+{"chunk_id": "top_up-027", "topic": "TOP_UP", "question": "Is there a fee for cash top-ups?"}
+{"chunk_id": "top_up-027", "topic": "TOP_UP", "question": "Do I pay anything to top up from my UK bank account?"}
+{"chunk_id": "top_up-027", "topic": "TOP_UP", "question": "Why was a fee taken from my recent top-up?"}
+{"chunk_id": "top_up-028", "topic": "TOP_UP", "question": "What's the maximum amount I can have in my account?"}
+{"chunk_id": "top_up-028", "topic": "TOP_UP", "question": "How do I set up an auto-top-up?"}
+{"chunk_id": "top_up-028", "topic": "TOP_UP", "question": "Why did my top-up get rejected?"}
+{"chunk_id": "top_up-028", "topic": "TOP_UP", "question": "My card top-up isn't working - what should I check?"}
+{"chunk_id": "top_up-029", "topic": "TOP_UP", "question": "Why did my top-up get sent back?"}
+{"chunk_id": "top_up-029", "topic": "TOP_UP", "question": "My top-up shows reverted - what does that mean?"}
+{"chunk_id": "top_up-029", "topic": "TOP_UP", "question": "I tried to add money but it disappeared, help!"}
+{"chunk_id": "top_up-029", "topic": "TOP_UP", "question": "What should I do if my top-up is reversed?"}
+{"chunk_id": "top_up-030", "topic": "TOP_UP", "question": "How long before a reversed top-up shows up on my card?"}
+{"chunk_id": "top_up-030", "topic": "TOP_UP", "question": "When will the money come back after a top-up is reverted?"}
+{"chunk_id": "top_up-030", "topic": "TOP_UP", "question": "My top-up was cancelled - how soon will I get the cash back?"}
+{"chunk_id": "top_up-030", "topic": "TOP_UP", "question": "What's the turnaround time for a reverted top-up?"}
+{"chunk_id": "top_up-031", "topic": "TOP_UP", "question": "Do I get charged when a top-up is reversed?"}
+{"chunk_id": "top_up-031", "topic": "TOP_UP", "question": "Will the 0.3% fee be returned if my top-up gets reverted?"}
+{"chunk_id": "top_up-031", "topic": "TOP_UP", "question": "Are there any extra costs for a reverted top-up?"}
+{"chunk_id": "top_up-031", "topic": "TOP_UP", "question": "Did I lose money when my top-up was cancelled?"}
+{"chunk_id": "top_up-032", "topic": "TOP_UP", "question": "Why does every top-up I make get reversed?"}
+{"chunk_id": "top_up-032", "topic": "TOP_UP", "question": "My top-up keeps failing and gets reverted - help me fix it."}
+{"chunk_id": "top_up-032", "topic": "TOP_UP", "question": "Is there a limit causing my top-ups to be sent back?"}
+{"chunk_id": "top_up-032", "topic": "TOP_UP", "question": "What can cause a top-up to be constantly reverted?"}
+{"chunk_id": "top_up-033", "topic": "TOP_UP", "question": "How do I add money with my debit card?"}
+{"chunk_id": "top_up-033", "topic": "TOP_UP", "question": "Can I top up instantly using my card?"}
+{"chunk_id": "top_up-033", "topic": "TOP_UP", "question": "What steps do I follow to put cash in via card?"}
+{"chunk_id": "top_up-033", "topic": "TOP_UP", "question": "Where in the app do I enter my card details to top up?"}
+{"chunk_id": "top_up-034", "topic": "TOP_UP", "question": "Why isn't my card top-up showing yet?"}
+{"chunk_id": "top_up-034", "topic": "TOP_UP", "question": "How quickly does a card top-up appear?"}
+{"chunk_id": "top_up-034", "topic": "TOP_UP", "question": "My balance didn't update after I added money with my card."}
+{"chunk_id": "top_up-034", "topic": "TOP_UP", "question": "Is there a delay when I top up with my debit card?"}
+{"chunk_id": "top_up-035", "topic": "TOP_UP", "question": "Do I get charged for topping up with my debit card?"}
+{"chunk_id": "top_up-035", "topic": "TOP_UP", "question": "Is there a fee if I use a non-UK card to add money?"}
+{"chunk_id": "top_up-035", "topic": "TOP_UP", "question": "How much does a card top-up cost?"}
+{"chunk_id": "top_up-035", "topic": "TOP_UP", "question": "Why was I charged extra on my card top-up?"}
+{"chunk_id": "top_up-036", "topic": "TOP_UP", "question": "My card top-up was declined, what can I do?"}
+{"chunk_id": "top_up-036", "topic": "TOP_UP", "question": "Why can't I add money with my debit card?"}
+{"chunk_id": "top_up-036", "topic": "TOP_UP", "question": "I get an error when I try to top up - any tips?"}
+{"chunk_id": "top_up-036", "topic": "TOP_UP", "question": "Card top-up isn't working, help me troubleshoot."}
+{"chunk_id": "top_up-037", "topic": "TOP_UP", "question": "How do I add money to my account?"}
+{"chunk_id": "top_up-037", "topic": "TOP_UP", "question": "Can I top up with cash?"}
+{"chunk_id": "top_up-037", "topic": "TOP_UP", "question": "What's the fastest way to add funds?"}
+{"chunk_id": "top_up-037", "topic": "TOP_UP", "question": "Is there a limit on how much I can top up?"}
+{"chunk_id": "top_up-038", "topic": "TOP_UP", "question": "Do I get charged for topping up with my card?"}
+{"chunk_id": "top_up-038", "topic": "TOP_UP", "question": "What's the fee for adding cash?"}
+{"chunk_id": "top_up-038", "topic": "TOP_UP", "question": "Is there a top-up amount limit?"}
+{"chunk_id": "top_up-038", "topic": "TOP_UP", "question": "Why was my top-up declined?"}
+{"chunk_id": "top_up-039", "topic": "TOP_UP", "question": "Why isn't my top-up showing up?"}
+{"chunk_id": "top_up-039", "topic": "TOP_UP", "question": "My card top-up got rejected, what gives?"}
+{"chunk_id": "top_up-039", "topic": "TOP_UP", "question": "Did I hit a balance limit with my top-up?"}
+{"chunk_id": "top_up-039", "topic": "TOP_UP", "question": "How long does a bank-transfer top-up take?"}
+{"chunk_id": "transfers-001", "topic": "TRANSFERS", "question": "Why hasn't my balance gone up after I transferred money?"}
+{"chunk_id": "transfers-001", "topic": "TRANSFERS", "question": "My transfer shows pending, why is my balance still the same?"}
+{"chunk_id": "transfers-001", "topic": "TRANSFERS", "question": "When will the money I sent to my account appear?"}
+{"chunk_id": "transfers-001", "topic": "TRANSFERS", "question": "Why is my account not reflecting the recent bank transfer?"}
+{"chunk_id": "transfers-002", "topic": "TRANSFERS", "question": "How long does a SEPA transfer take to show up?"}
+{"chunk_id": "transfers-002", "topic": "TRANSFERS", "question": "When will a SWIFT transfer be reflected in my balance?"}
+{"chunk_id": "transfers-002", "topic": "TRANSFERS", "question": "Do UK transfers always show up instantly?"}
+{"chunk_id": "transfers-002", "topic": "TRANSFERS", "question": "Why is my international transfer still not in my account?"}
+{"chunk_id": "transfers-003", "topic": "TRANSFERS", "question": "Why did I receive less money than I expected from a transfer?"}
+{"chunk_id": "transfers-003", "topic": "TRANSFERS", "question": "Are there any fees for incoming SWIFT payments?"}
+{"chunk_id": "transfers-003", "topic": "TRANSFERS", "question": "Did I get charged for converting the currency on my transfer?"}
+{"chunk_id": "transfers-003", "topic": "TRANSFERS", "question": "My transfer amount looks different - what fees were applied?"}
+{"chunk_id": "transfers-004", "topic": "TRANSFERS", "question": "My transfer is still pending after a day - what now?"}
+{"chunk_id": "transfers-004", "topic": "TRANSFERS", "question": "I sent money to my account and it never showed up, help!"}
+{"chunk_id": "transfers-004", "topic": "TRANSFERS", "question": "Why hasn't the incoming transfer been credited yet?"}
+{"chunk_id": "transfers-004", "topic": "TRANSFERS", "question": "What should I do if my balance doesn't update after a bank transfer?"}
+{"chunk_id": "transfers-005", "topic": "TRANSFERS", "question": "Why does the app say I can't add this person as a beneficiary?"}
+{"chunk_id": "transfers-005", "topic": "TRANSFERS", "question": "My beneficiary keeps getting blocked, what's up?"}
+{"chunk_id": "transfers-005", "topic": "TRANSFERS", "question": "Can I send money to someone outside the UK?"}
+{"chunk_id": "transfers-005", "topic": "TRANSFERS", "question": "What details are needed for a new beneficiary?"}
+{"chunk_id": "transfers-006", "topic": "TRANSFERS", "question": "How do I get a blocked beneficiary unblocked?"}
+{"chunk_id": "transfers-006", "topic": "TRANSFERS", "question": "Can I talk to support about a beneficiary that won't save?"}
+{"chunk_id": "transfers-006", "topic": "TRANSFERS", "question": "What should I do if the app says the beneficiary is not allowed?"}
+{"chunk_id": "transfers-006", "topic": "TRANSFERS", "question": "Is there a way to fix a rejected beneficiary entry?"}
+{"chunk_id": "transfers-007", "topic": "TRANSFERS", "question": "Why does the app stop me from adding a beneficiary for a big transfer?"}
+{"chunk_id": "transfers-007", "topic": "TRANSFERS", "question": "Is there a max amount I can send to one person?"}
+{"chunk_id": "transfers-007", "topic": "TRANSFERS", "question": "Can I increase my transfer limits?"}
+{"chunk_id": "transfers-007", "topic": "TRANSFERS", "question": "My beneficiary is blocked because I'm sending too much?"}
+{"chunk_id": "transfers-008", "topic": "TRANSFERS", "question": "Did my beneficiary get blocked because of sanctions?"}
+{"chunk_id": "transfers-008", "topic": "TRANSFERS", "question": "Why does compliance stop me from adding this person?"}
+{"chunk_id": "transfers-008", "topic": "TRANSFERS", "question": "Can I send money to a crypto exchange?"}
+{"chunk_id": "transfers-008", "topic": "TRANSFERS", "question": "How do I prove my beneficiary is legitimate?"}
+{"chunk_id": "transfers-009", "topic": "TRANSFERS", "question": "How do I stop a transfer I just started?"}
+{"chunk_id": "transfers-009", "topic": "TRANSFERS", "question": "Can I cancel a transfer before it goes through?"}
+{"chunk_id": "transfers-009", "topic": "TRANSFERS", "question": "I changed my mind about a payment, can I undo it?"}
+{"chunk_id": "transfers-009", "topic": "TRANSFERS", "question": "Is there a way to retract a pending transfer in the app?"}
+{"chunk_id": "transfers-010", "topic": "TRANSFERS", "question": "How long do I have to cancel a transfer?"}
+{"chunk_id": "transfers-010", "topic": "TRANSFERS", "question": "What's the window for pulling back a payment?"}
+{"chunk_id": "transfers-010", "topic": "TRANSFERS", "question": "Can I cancel a SEPA transfer after I send it?"}
+{"chunk_id": "transfers-010", "topic": "TRANSFERS", "question": "Do SWIFT transfers let me stop them once they're sent?"}
+{"chunk_id": "transfers-011", "topic": "TRANSFERS", "question": "Is there a charge to cancel a transfer?"}
+{"chunk_id": "transfers-011", "topic": "TRANSFERS", "question": "Do I pay anything if I need to reverse a payment after it's sent?"}
+{"chunk_id": "transfers-011", "topic": "TRANSFERS", "question": "What fees apply if I recall a SWIFT transfer?"}
+{"chunk_id": "transfers-011", "topic": "TRANSFERS", "question": "Can I cancel a transfer that would make my balance exceed the limit?"}
+{"chunk_id": "transfers-012", "topic": "TRANSFERS", "question": "Why can't I cancel my transfer?"}
+{"chunk_id": "transfers-012", "topic": "TRANSFERS", "question": "The cancel button isn't showing up - what do I do?"}
+{"chunk_id": "transfers-012", "topic": "TRANSFERS", "question": "I tried to stop a payment but it still went through, how can I fix it?"}
+{"chunk_id": "transfers-012", "topic": "TRANSFERS", "question": "What should I do if the app says the transfer is already sent?"}
+{"chunk_id": "transfers-013", "topic": "TRANSFERS", "question": "Why did my transfer get bounced?"}
+{"chunk_id": "transfers-013", "topic": "TRANSFERS", "question": "My transfer says declined - what's up?"}
+{"chunk_id": "transfers-013", "topic": "TRANSFERS", "question": "I tried sending money and it got blocked, why?"}
+{"chunk_id": "transfers-013", "topic": "TRANSFERS", "question": "Transfer got rejected, can you tell me why?"}
+{"chunk_id": "transfers-014", "topic": "TRANSFERS", "question": "Can I stop a transfer I just made?"}
+{"chunk_id": "transfers-014", "topic": "TRANSFERS", "question": "How do I cancel a transfer before it goes through?"}
+{"chunk_id": "transfers-014", "topic": "TRANSFERS", "question": "I see a pending transfer - can I pull it back?"}
+{"chunk_id": "transfers-014", "topic": "TRANSFERS", "question": "Is there a way to abort a transfer I started?"}
+{"chunk_id": "transfers-015", "topic": "TRANSFERS", "question": "Why am I hitting a limit on my transfers?"}
+{"chunk_id": "transfers-015", "topic": "TRANSFERS", "question": "My transfer won't go through - did I exceed a limit?"}
+{"chunk_id": "transfers-015", "topic": "TRANSFERS", "question": "Is there a daily cap on how much I can send?"}
+{"chunk_id": "transfers-015", "topic": "TRANSFERS", "question": "How much can I transfer before it gets blocked?"}
+{"chunk_id": "transfers-016", "topic": "TRANSFERS", "question": "Did a fee cause my transfer to fail?"}
+{"chunk_id": "transfers-016", "topic": "TRANSFERS", "question": "Why was my international transfer declined - not enough money?"}
+{"chunk_id": "transfers-016", "topic": "TRANSFERS", "question": "I got a fee notice and my transfer didn't go through, what happened?"}
+{"chunk_id": "transfers-016", "topic": "TRANSFERS", "question": "Transfer got blocked because of charges?"}
+{"chunk_id": "transfers-017", "topic": "TRANSFERS", "question": "I just made a transfer, can I stop it?"}
+{"chunk_id": "transfers-017", "topic": "TRANSFERS", "question": "How do I cancel a transfer that's still pending?"}
+{"chunk_id": "transfers-017", "topic": "TRANSFERS", "question": "My transfer shows pending - can I reverse it?"}
+{"chunk_id": "transfers-017", "topic": "TRANSFERS", "question": "Is there a way to undo a transfer before it goes through?"}
+{"chunk_id": "transfers-018", "topic": "TRANSFERS", "question": "My UK transfer isn't showing up yet, what's up?"}
+{"chunk_id": "transfers-018", "topic": "TRANSFERS", "question": "Why did my supposedly instant transfer take ages?"}
+{"chunk_id": "transfers-018", "topic": "TRANSFERS", "question": "Transfer to a UK bank is still pending after a couple of hours"}
+{"chunk_id": "transfers-018", "topic": "TRANSFERS", "question": "I thought UK transfers were instant - why is mine delayed?"}
+{"chunk_id": "transfers-019", "topic": "TRANSFERS", "question": "Do I get charged for sending money overseas?"}
+{"chunk_id": "transfers-019", "topic": "TRANSFERS", "question": "What fees apply to international transfers?"}
+{"chunk_id": "transfers-019", "topic": "TRANSFERS", "question": "How much does a SWIFT transfer cost?"}
+{"chunk_id": "transfers-019", "topic": "TRANSFERS", "question": "Is there a fee for sending money to Europe?"}
+{"chunk_id": "transfers-020", "topic": "TRANSFERS", "question": "I can't send more than a certain amount - why?"}
+{"chunk_id": "transfers-020", "topic": "TRANSFERS", "question": "What are the transfer limits?"}
+{"chunk_id": "transfers-020", "topic": "TRANSFERS", "question": "My transfer was blocked because of a limit"}
+{"chunk_id": "transfers-020", "topic": "TRANSFERS", "question": "How do I raise my transfer limit?"}
+{"chunk_id": "transfers-021", "topic": "TRANSFERS", "question": "Can I stop a transfer I just made?"}
+{"chunk_id": "transfers-021", "topic": "TRANSFERS", "question": "How do I cancel a pending transfer in the app?"}
+{"chunk_id": "transfers-021", "topic": "TRANSFERS", "question": "I changed my mind about a transfer, is there a way to reverse it?"}
+{"chunk_id": "transfers-021", "topic": "TRANSFERS", "question": "My transfer is still pending - can I pull it back?"}
+{"chunk_id": "transfers-022", "topic": "TRANSFERS", "question": "Why is my transfer still pending?"}
+{"chunk_id": "transfers-022", "topic": "TRANSFERS", "question": "How long does a pending transfer take to go through?"}
+{"chunk_id": "transfers-022", "topic": "TRANSFERS", "question": "When will my UK transfer move from pending to completed?"}
+{"chunk_id": "transfers-022", "topic": "TRANSFERS", "question": "SEPA transfer still shows pending - what's the wait time?"}
+{"chunk_id": "transfers-023", "topic": "TRANSFERS", "question": "Will I be charged for a transfer that's still pending?"}
+{"chunk_id": "transfers-023", "topic": "TRANSFERS", "question": "Do pending SWIFT transfers have a fee?"}
+{"chunk_id": "transfers-023", "topic": "TRANSFERS", "question": "Is there any cost while my transfer is pending?"}
+{"chunk_id": "transfers-023", "topic": "TRANSFERS", "question": "Why was a fee taken when my transfer finally sent?"}
+{"chunk_id": "transfers-024", "topic": "TRANSFERS", "question": "My transfer is pending forever - what's wrong?"}
+{"chunk_id": "transfers-024", "topic": "TRANSFERS", "question": "Why did my transfer get stuck in pending?"}
+{"chunk_id": "transfers-024", "topic": "TRANSFERS", "question": "I think my pending transfer failed, how can I fix it?"}
+{"chunk_id": "transfers-024", "topic": "TRANSFERS", "question": "The app says pending but the money isn't moving, help!"}
+{"chunk_id": "transfers-025", "topic": "TRANSFERS", "question": "How do I get paid by a friend in the UK?"}
+{"chunk_id": "transfers-025", "topic": "TRANSFERS", "question": "What do I need to give someone to send me money?"}
+{"chunk_id": "transfers-025", "topic": "TRANSFERS", "question": "Can I receive a UK transfer instantly?"}
+{"chunk_id": "transfers-025", "topic": "TRANSFERS", "question": "Do I have to do anything when I get a local transfer?"}
+{"chunk_id": "transfers-026", "topic": "TRANSFERS", "question": "How long does it take to get a Euro transfer?"}
+{"chunk_id": "transfers-026", "topic": "TRANSFERS", "question": "When will a SWIFT payment show up in my account?"}
+{"chunk_id": "transfers-026", "topic": "TRANSFERS", "question": "What's the usual waiting time for an international transfer?"}
+{"chunk_id": "transfers-026", "topic": "TRANSFERS", "question": "Do I get notified when a cross-border transfer arrives?"}
+{"chunk_id": "transfers-027", "topic": "TRANSFERS", "question": "Will I be charged for receiving a transfer?"}
+{"chunk_id": "transfers-027", "topic": "TRANSFERS", "question": "Are there any fees for incoming SWIFT payments?"}
+{"chunk_id": "transfers-027", "topic": "TRANSFERS", "question": "Do I pay anything when someone sends me euros?"}
+{"chunk_id": "transfers-027", "topic": "TRANSFERS", "question": "What costs are involved when I get money from abroad?"}
+{"chunk_id": "transfers-028", "topic": "TRANSFERS", "question": "I was supposed to get money but it's not in my app yet."}
+{"chunk_id": "transfers-028", "topic": "TRANSFERS", "question": "My incoming transfer is taking longer than expected."}
+{"chunk_id": "transfers-028", "topic": "TRANSFERS", "question": "What can I do if a sender says they sent money but I don't see it?"}
+{"chunk_id": "transfers-028", "topic": "TRANSFERS", "question": "How do I trace a missing transfer?"}
+{"chunk_id": "transfers-029", "topic": "TRANSFERS", "question": "How do I send money to someone in the UK?"}
+{"chunk_id": "transfers-029", "topic": "TRANSFERS", "question": "Can I cancel a transfer before it goes through?"}
+{"chunk_id": "transfers-029", "topic": "TRANSFERS", "question": "What's the process for a SEPA transfer?"}
+{"chunk_id": "transfers-029", "topic": "TRANSFERS", "question": "Is there a limit on how much I can transfer at once?"}
+{"chunk_id": "transfers-030", "topic": "TRANSFERS", "question": "Why was I charged for a transfer?"}
+{"chunk_id": "transfers-030", "topic": "TRANSFERS", "question": "Do I pay anything to send money to Europe?"}
+{"chunk_id": "transfers-030", "topic": "TRANSFERS", "question": "Is there a fee for international SWIFT transfers?"}
+{"chunk_id": "transfers-030", "topic": "TRANSFERS", "question": "Are there extra costs when using a foreign card for a transfer?"}
+{"chunk_id": "transfers-031", "topic": "TRANSFERS", "question": "Why hasn't my UK transfer arrived yet?"}
+{"chunk_id": "transfers-031", "topic": "TRANSFERS", "question": "How long does a SEPA transfer take?"}
+{"chunk_id": "transfers-031", "topic": "TRANSFERS", "question": "My international transfer is taking days, is that normal?"}
+{"chunk_id": "transfers-031", "topic": "TRANSFERS", "question": "What does it mean when a transfer is still pending?"}
+{"chunk_id": "transfers-032", "topic": "TRANSFERS", "question": "My transfer keeps failing - what should I do?"}
+{"chunk_id": "transfers-032", "topic": "TRANSFERS", "question": "Why was my payment returned to my account?"}
+{"chunk_id": "transfers-032", "topic": "TRANSFERS", "question": "I think I entered the wrong account number, can I fix it?"}
+{"chunk_id": "transfers-032", "topic": "TRANSFERS", "question": "Is there a reason my transfer is blocked by the app?"}
+{"chunk_id": "transfers-033", "topic": "TRANSFERS", "question": "How do I put money into my Northwind account from another bank?"}
+{"chunk_id": "transfers-033", "topic": "TRANSFERS", "question": "What's the process for a bank transfer into my account?"}
+{"chunk_id": "transfers-033", "topic": "TRANSFERS", "question": "Can I use a regular bank transfer to add funds?"}
+{"chunk_id": "transfers-033", "topic": "TRANSFERS", "question": "Where do I find the details to receive a transfer?"}
+{"chunk_id": "transfers-034", "topic": "TRANSFERS", "question": "Why hasn't my transfer arrived yet?"}
+{"chunk_id": "transfers-034", "topic": "TRANSFERS", "question": "How long does a UK transfer take to show up?"}
+{"chunk_id": "transfers-034", "topic": "TRANSFERS", "question": "Do SEPA transfers take longer than local ones?"}
+{"chunk_id": "transfers-034", "topic": "TRANSFERS", "question": "What's the typical wait for an international transfer?"}
+{"chunk_id": "transfers-035", "topic": "TRANSFERS", "question": "Will I be charged for getting a transfer?"}
+{"chunk_id": "transfers-035", "topic": "TRANSFERS", "question": "Are there any fees when I receive money?"}
+{"chunk_id": "transfers-035", "topic": "TRANSFERS", "question": "Do SWIFT transfers cost anything?"}
+{"chunk_id": "transfers-035", "topic": "TRANSFERS", "question": "Is there a charge for inbound transfers?"}
+{"chunk_id": "transfers-036", "topic": "TRANSFERS", "question": "My transfer hasn't shown up, what do I do?"}
+{"chunk_id": "transfers-036", "topic": "TRANSFERS", "question": "Why is my incoming transfer still pending?"}
+{"chunk_id": "transfers-036", "topic": "TRANSFERS", "question": "I think I used the wrong reference code - can you help?"}
+{"chunk_id": "transfers-036", "topic": "TRANSFERS", "question": "Who can I talk to about a missing transfer?"}
+{"chunk_id": "transfers-037", "topic": "TRANSFERS", "question": "How do I send money to someone in the UK?"}
+{"chunk_id": "transfers-037", "topic": "TRANSFERS", "question": "What's the steps for a SEPA transfer?"}
+{"chunk_id": "transfers-037", "topic": "TRANSFERS", "question": "Can I add a new bank account to send money to?"}
+{"chunk_id": "transfers-037", "topic": "TRANSFERS", "question": "Where do I see if my transfer is still pending?"}
+{"chunk_id": "transfers-038", "topic": "TRANSFERS", "question": "Why is my UK transfer still not in my friend's account?"}
+{"chunk_id": "transfers-038", "topic": "TRANSFERS", "question": "How long does a SEPA transfer normally take?"}
+{"chunk_id": "transfers-038", "topic": "TRANSFERS", "question": "My transfer says completed but they haven't got it yet - what's up?"}
+{"chunk_id": "transfers-038", "topic": "TRANSFERS", "question": "Do weekends affect how fast money arrives?"}
+{"chunk_id": "transfers-039", "topic": "TRANSFERS", "question": "Are there any charges for sending money to another UK account?"}
+{"chunk_id": "transfers-039", "topic": "TRANSFERS", "question": "What's the fee for an overseas transfer?"}
+{"chunk_id": "transfers-039", "topic": "TRANSFERS", "question": "How much can I transfer in a day?"}
+{"chunk_id": "transfers-039", "topic": "TRANSFERS", "question": "Can I exceed my £50,000 account balance by sending money out?"}
+{"chunk_id": "transfers-040", "topic": "TRANSFERS", "question": "My transfer says completed but they still don't have the money - what do I do?"}
+{"chunk_id": "transfers-040", "topic": "TRANSFERS", "question": "Could a typo in the account number stop the payment?"}
+{"chunk_id": "transfers-040", "topic": "TRANSFERS", "question": "Why is my transfer stuck on pending and I can't cancel it?"}
+{"chunk_id": "transfers-040", "topic": "TRANSFERS", "question": "How can I get help tracing a missing transfer?"}
+{"chunk_id": "transfers-041", "topic": "TRANSFERS", "question": "How do I send money to someone in the UK?"}
+{"chunk_id": "transfers-041", "topic": "TRANSFERS", "question": "Can I set up a recurring transfer in the app?"}
+{"chunk_id": "transfers-041", "topic": "TRANSFERS", "question": "What do I need to enter for an international transfer?"}
+{"chunk_id": "transfers-041", "topic": "TRANSFERS", "question": "Is there a way to cancel a transfer before it goes out?"}
+{"chunk_id": "transfers-042", "topic": "TRANSFERS", "question": "Why hasn't my UK transfer arrived yet?"}
+{"chunk_id": "transfers-042", "topic": "TRANSFERS", "question": "How long do SEPA payments usually take?"}
+{"chunk_id": "transfers-042", "topic": "TRANSFERS", "question": "What's the delivery time for an overseas transfer?"}
+{"chunk_id": "transfers-042", "topic": "TRANSFERS", "question": "Do transfers take longer on weekends?"}
+{"chunk_id": "transfers-043", "topic": "TRANSFERS", "question": "What's the daily limit for sending money?"}
+{"chunk_id": "transfers-043", "topic": "TRANSFERS", "question": "Do I have to pay anything for international transfers?"}
+{"chunk_id": "transfers-043", "topic": "TRANSFERS", "question": "My transfer keeps failing - what can I do?"}
+{"chunk_id": "transfers-043", "topic": "TRANSFERS", "question": "Why is my transfer still pending after a day?"}
