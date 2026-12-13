@@ -1,5 +1,5 @@
 site_name: support-query-router
-site_description: Routes airline support questions to the right policy documents before RAG retrieval.
+site_description: Routes customer-support questions to the right help documents before RAG retrieval, with a confidence fallback.
 repo_name: support-query-router
 # site_url and repo_url are set once SPEC D1 (GitHub username) is resolved in T-002.
 
@@ -70,6 +70,9 @@ nav:
       - "0011 Topics per intent": adr/0011-taxonomy-per-intent.md
       - "0012 Dev splits for calibration": adr/0012-dev-splits-for-calibration.md
       - "0013 Static demo page": adr/0013-static-demo-page.md
+      - "0014 Switch to Banking77": adr/0014-switch-to-banking77.md
+      - "0015 OUT_OF_SCOPE class": adr/0015-explicit-out-of-scope-class.md
+      - "0016 Dedupe rules": adr/0016-dedupe-and-junk-row-rules.md
       - Template: adr/0000-template.md
   - Setup: setup.md
   - Costs: costs.md

@@ -1,6 +1,6 @@
 # support-query-router
 
-Routes airline support questions to the right policy documents before RAG retrieval.
+Routes customer-support questions to the right help documents before RAG retrieval, with a confidence fallback.
 
 A classifier assigns each question one of 11 topics. Vector search is filtered to that topic only when the classifier is confident; otherwise it searches everything. Three classifiers (logistic regression on embeddings, int8 ONNX DistilBERT, Groq LLM) sit behind one FastAPI service and are compared on accuracy, calibration, latency and cost.
 
@@ -9,7 +9,7 @@ A classifier assigns each question one of 11 topics. Vector search is filtered t
 
 ```mermaid
 flowchart LR
-    U[Traveller question] --> API[FastAPI /v1/classify]
+    U[Customer question] --> API[FastAPI /v1/classify]
     API --> C{Classifier}
     C -->|confidence >= threshold| F[Filtered search]
     C -->|confidence < threshold| N[Unfiltered search]

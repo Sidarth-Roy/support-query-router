@@ -1,6 +1,6 @@
 # 0004: Fictional-airline knowledge base
 
-- Status: accepted
+- Status: superseded by 0014
 - Date: 2026-12-12
 
 ## Context
