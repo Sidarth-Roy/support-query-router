@@ -68,3 +68,20 @@ def test_default_params_reject_missing_source_and_renamed_split() -> None:
     raw["split"]["b77"]["fractions"] = {"b77_train": 0.7, "b77_test": 0.15, "realworld_dev": 0.15}
     with pytest.raises(ValidationError, match="must name"):
         v11.Params.model_validate(raw)
+
+
+def test_default_params_hold_out_dev_intents() -> None:
+    from support_query_router.data import config as v11
+
+    params = v11.load_params(REPO / "params.yaml")
+    held = params.oos.dev_heldout
+    assert (held.seed, held.per_domain, held.share_tolerance) == (42, 1, 0.01)
+    for bad in ({"per_domain": 0}, {"share_tolerance": 0.0}, {"share_tolerance": 0.5}):
+        raw = params.model_dump()
+        raw["oos"]["dev_heldout"] |= bad
+        with pytest.raises(ValidationError):
+            v11.Params.model_validate(raw)
+    raw = params.model_dump()
+    del raw["oos"]["dev_heldout"]
+    with pytest.raises(ValidationError, match="dev_heldout"):
+        v11.Params.model_validate(raw)

@@ -66,6 +66,15 @@ oos:
   oos_label: oos
   # Train rows sampled per `included` CLINC intent for oos_train (ADR 0015 "capped sample").
   per_intent_cap: 20
+  # Held-out non-banking intents for oos_dev (SPEC R5.13, ADR 0017). `per_domain` whole intents
+  # are drawn per `included` domain with `seed`; all their rows leave oos_train. oos_dev gets
+  # CLINC `oos` val rows, then the held-out intents' val rows, then a seeded sample of their
+  # train rows until oos_dev / (realworld_dev + oos_dev) is within `share_tolerance` of
+  # oos_test / (realworld_test + oos_test) (row counts of the test sets only).
+  dev_heldout:
+    seed: 42
+    per_domain: 1
+    share_tolerance: 0.01
 
 eval_sets:
   min_topic_test_rows: 50

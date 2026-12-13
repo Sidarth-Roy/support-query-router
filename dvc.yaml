@@ -1,5 +1,5 @@
-# Default data pipeline, SPEC v1.1 section 5.2 (Banking77 + CLINC150):
-#   ingest -> map_taxonomy -> dedupe -> validate -> split -> build_eval_sets
+# Default data pipeline, SPEC v1.2 section 5.2 (Banking77 + CLINC150):
+#   ingest -> map_taxonomy -> dedupe -> validate -> split -> build_oos_test -> build_eval_sets
 # Run from the repo root: task repro (uv run --group pipeline dvc repro).
 # The legacy v1.0 airline pipeline is pipelines/airline_v1/dvc.yaml (not part of this one).
 vars:
@@ -85,6 +85,34 @@ stages:
       - reports/data/b77_split_report.md:
           cache: false
 
+  build_oos_test:
+    cmd: python -m support_query_router.data.cli build_oos_test
+    deps:
+      - ${mod}/cli.py
+      - data/raw/clinc_readme.md
+      - data/raw/clinc_test.parquet
+      - data/processed/b77_train.parquet
+      - data/processed/b77_val.parquet
+      - data/processed/realworld_dev.parquet
+      - data/processed/realworld_test.parquet
+      - configs/taxonomy.yaml
+      - ${mod}/oos.py
+      - ${mod}/realworld.py
+      - ${mod}/normalise.py
+      - ${mod}/dedupe.py
+      - ${mod}/schemas.py
+    params:
+      - seed
+      - text
+      - dedupe
+      - oos.clinc_config
+      - oos.oos_label
+    outs:
+      - data/processed/oos_test.parquet
+      - data/interim/oos_test_stats.json
+
+  # Reads realworld_test and oos_test only as row counts for the oos_dev size (SPEC R5.13),
+  # and oos_test text only to keep oos_dev / oos_train rows from duplicating it (R5.6).
   build_eval_sets:
     cmd: python -m support_query_router.data.cli build_eval_sets
     deps:
@@ -92,11 +120,12 @@ stages:
       - data/raw/clinc_readme.md
       - data/raw/clinc_train.parquet
       - data/raw/clinc_validation.parquet
-      - data/raw/clinc_test.parquet
       - data/processed/b77_train.parquet
       - data/processed/b77_val.parquet
       - data/processed/realworld_dev.parquet
       - data/processed/realworld_test.parquet
+      - data/processed/oos_test.parquet
+      - data/interim/oos_test_stats.json
       - configs/label_maps/clinc_oos.yaml
       - configs/taxonomy.yaml
       - ${mod}/oos.py
@@ -115,6 +144,5 @@ stages:
     outs:
       - data/processed/oos_train.parquet
       - data/processed/oos_dev.parquet
-      - data/processed/oos_test.parquet
       - reports/data/eval_sets_report.md:
           cache: false
