@@ -36,6 +36,23 @@ tasks:
     cmds:
       - uv run python scripts/check_env.py .env.example
 
+  repro:
+    desc: Rebuild the data splits with DVC (downloads pinned public datasets)
+    cmds:
+      - uv run --group pipeline dvc repro
+
+  train:
+    desc: Train the logreg classifier and register it (alias candidate)
+    cmds:
+      - uv run --group pipeline python -m support_query_router.training.train_logreg {{.CLI_ARGS}}
+
+  eval:
+    desc: "Evaluate a registered model, e.g. task eval MODEL=models:/support-router-logreg@candidate"
+    requires:
+      vars: [MODEL]
+    cmds:
+      - uv run --group pipeline python -m support_query_router.evaluation.run_eval --model {{.MODEL}} {{.CLI_ARGS}}
+
   all:
     desc: Lint, typecheck and test
     cmds:
