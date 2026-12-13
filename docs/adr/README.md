@@ -18,5 +18,6 @@
 | [0014](0014-switch-to-banking77.md) | Switch the domain from airline to retail banking (Banking77) | accepted |
 | [0015](0015-explicit-out-of-scope-class.md) | Train an explicit OUT_OF_SCOPE class | accepted |
 | [0016](0016-dedupe-and-junk-row-rules.md) | Dedupe, near-duplicate and junk-row rules | accepted |
+| [0017](0017-held-out-oos-dev-intents.md) | Hold out whole non-banking intents for the out-of-scope dev set | accepted |
 
 New ADRs copy [0000-template.md](0000-template.md).

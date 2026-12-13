@@ -19,6 +19,7 @@ Numbering: `T-<phase><nn>`, for example T-101 = phase P1, ticket 01. Branch: `ti
 | [T-204](T-204-knowledge-base.md) | Northwind Bank knowledge base | kb | agent | **T-002** | blocked |
 | [T-205](T-205-dataset-card-and-p2-note.md) | Dataset card and P2 learning note | docs | agent | T-206 | todo |
 | [T-206](T-206-banking77-data-pipeline.md) | Banking77 data pipeline (SPEC v1.1) | data | agent | SPEC v1.1 | done |
+| [T-207](T-207-held-out-oos-dev.md) | Held-out OOS dev intents; retrain and re-evaluate logreg v3 (SPEC v1.2) | data + models | agent | T-304 | todo |
 | [T-301](T-301-logreg-baseline.md) | Embeddings and logreg baseline | models | agent | T-201, T-202 | done (v1 baseline, fails real-world targets) |
 | [T-302](T-302-eval-harness-calibration-threshold.md) | Eval harness, calibration, threshold | models | agent | T-301 | done |
 | [T-303](T-303-model-card-and-p3-note.md) | logreg model card and P3 learning note | docs | agent | T-302 | todo |
