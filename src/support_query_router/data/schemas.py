@@ -1,5 +1,8 @@
 """Pandera schemas for every stage boundary (SPEC R5.7).
 
+`b77_schema` / `processed_schema` serve the default v1.1 pipeline; `bitext_schema` /
+`eval_set_schema` serve the legacy airline pipeline.
+
 `validate` raises SchemaViolation whose message names each broken rule and the ids of the
 offending rows, so a failing DVC stage says exactly what to fix.
 """
@@ -16,6 +19,20 @@ from support_query_router.data.taxonomy import Taxonomy
 
 BITEXT_SPLITS = ("bitext_train", "bitext_val", "bitext_test")
 EVAL_SPLITS = ("realworld_dev", "realworld_test", "oos_dev", "oos_test")
+B77_SPLITS = ("b77_train", "b77_val", "realworld_dev", "realworld_test")
+OOS_SPLITS = ("oos_train", "oos_dev", "oos_test")
+V11_SPLITS = B77_SPLITS + OOS_SPLITS
+PROCESSED_COLUMNS = [
+    "id",
+    "text",
+    "text_norm",
+    "intent",
+    "topic",
+    "source",
+    "label_source",
+    "split",
+    "cluster_id",
+]
 LABEL_SOURCES = ("dataset_map", "jury_consensus")
 MAX_IDS_IN_MESSAGE = 20
 
@@ -95,6 +112,67 @@ def eval_set_schema(
             )
         ],
         strict=True,
+    )
+
+
+def b77_schema(taxonomy: Taxonomy, max_chars: int, *, deduped: bool = False) -> pa.DataFrameSchema:
+    """Banking77 rows after map_taxonomy; `deduped` adds text_norm and cluster_id."""
+    columns: dict[str, pa.Column] = {
+        "id": _id_column(),
+        "text": _text_column(max_chars),
+        "intent": pa.Column(str, _isin(list(taxonomy.intents), "intent_in_taxonomy")),
+        "topic": pa.Column(str, _isin(list(taxonomy.topics), "topic_in_taxonomy")),
+        "source": pa.Column(str, pa.Check.eq("banking77", name="source_is_banking77")),
+        "b77_split": pa.Column(str, _isin(["train", "test"], "b77_split_valid")),
+    }
+    if deduped:
+        columns["text_norm"] = pa.Column(str, unique=True)
+        columns["cluster_id"] = pa.Column(str, pa.Check.str_length(min_value=1))
+    return pa.DataFrameSchema(columns, checks=[_topic_matches_intent(taxonomy)], strict=True)
+
+
+def processed_schema(
+    taxonomy: Taxonomy, max_chars: int, splits: Iterable[str] = V11_SPLITS
+) -> pa.DataFrameSchema:
+    """Every v1.1 output split (SPEC 5.3).
+
+    topic is the reserved OUT_OF_SCOPE label exactly on oos_* rows; Banking77 rows carry the
+    taxonomy topic of their intent; CLINC150 rows appear only in oos_* splits.
+    """
+    if taxonomy.out_of_scope is None:
+        raise ValueError("the v1.1 taxonomy must define the reserved out_of_scope label")
+    oos_label = taxonomy.out_of_scope
+    mapping = taxonomy.intent_to_topic
+
+    def _b77_topic_matches(df: pd.DataFrame) -> pd.Series:
+        b77 = df["source"] == "banking77"
+        return ~b77 | (df["intent"].map(mapping) == df["topic"])
+
+    return pa.DataFrameSchema(
+        {
+            "id": _id_column(),
+            "text": _text_column(max_chars),
+            "text_norm": pa.Column(str, pa.Check.str_length(min_value=1)),
+            "intent": pa.Column(str, pa.Check.str_length(min_value=1)),
+            "topic": pa.Column(str, _isin(list(taxonomy.labels), "label_in_taxonomy")),
+            "source": pa.Column(str, _isin(["banking77", "clinc150"], "source_known")),
+            "label_source": pa.Column(str, _isin(list(LABEL_SOURCES), "label_source_valid")),
+            "split": pa.Column(str, _isin(list(splits), "split_valid")),
+            "cluster_id": pa.Column(str, pa.Check.str_length(min_value=1)),
+        },
+        checks=[
+            pa.Check(
+                lambda df: (df["topic"] == oos_label) == df["split"].str.startswith("oos_"),
+                name="out_of_scope_iff_oos_split",
+            ),
+            pa.Check(_b77_topic_matches, name="banking77_topic_matches_intent"),
+            pa.Check(
+                lambda df: (df["source"] == "clinc150") <= df["split"].str.startswith("oos_"),
+                name="clinc150_only_in_oos_splits",
+            ),
+        ],
+        strict=True,
+        ordered=True,
     )
 
 

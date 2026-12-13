@@ -5,32 +5,53 @@ stages:
     deps:
     - path: src/support_query_router/data/cli.py
       hash: md5
-      md5: 2ffddbd6c4c19cb451871af500d99edd
-      size: 10981
+      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
+      size: 15540
     - path: src/support_query_router/data/config.py
       hash: md5
-      md5: eba32e7b80908e46c04e46f2609e497f
-      size: 3684
+      md5: ed9c3cc6abc1dbfc842436abea3cf025
+      size: 4744
     - path: src/support_query_router/data/sources.py
       hash: md5
-      md5: ce1a329d58d9a07bbe1071aff5c71672
-      size: 2124
+      md5: b45085e51fb8d652d56d7bf2a2a1a72b
+      size: 2130
     params:
       params.yaml:
         sources:
-          bitext:
-            repo: bitext/Bitext-travel-llm-chatbot-training-dataset
-            revision: acd6b7f0c81081ab6f2d2e284eba5c73f0342b08
-            file: bitext-travel-llm-chatbot-training-dataset.csv
+          b77_readme:
+            repo: PolyAI/banking77
+            revision: 1846984189f2bc0ac51c6fc3a600fa9e1714e0c6
+            file: README.md
             sha256: 
-              426a6c7041ef7f71a2e05f21aa09148bb2b83fca35cc8dd6e511029efc96c8ca
-            licence: CDLA-Sharing-1.0
+              f3786a5327fd6533c7c0ff3ff654e20ee3d1261d2fa41667381f59a2e42364e1
+            licence: CC-BY-4.0
+          b77_train:
+            repo: PolyAI/banking77
+            revision: 1846984189f2bc0ac51c6fc3a600fa9e1714e0c6
+            file: data/train-00000-of-00001.parquet
+            sha256: 
+              8dc89b87a188509c42cce5a086e8f7c1ff4a225bdd9ae3f23e6cdfa5806e363a
+            licence: CC-BY-4.0
+          b77_test:
+            repo: PolyAI/banking77
+            revision: 1846984189f2bc0ac51c6fc3a600fa9e1714e0c6
+            file: data/test-00000-of-00001.parquet
+            sha256: 
+              1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341
+            licence: CC-BY-4.0
           clinc_readme:
             repo: clinc/clinc_oos
             revision: 155b9c710419136e17307b80d0a13e68cd46b4ec
             file: README.md
             sha256: 
               e28704a3c04f6b05c286ca2a8891bbf32c69c000dedfc5825d6e1713369b7a89
+            licence: CC-BY-3.0
+          clinc_train:
+            repo: clinc/clinc_oos
+            revision: 155b9c710419136e17307b80d0a13e68cd46b4ec
+            file: plus/train-00000-of-00001.parquet
+            sha256: 
+              30188119cf9f86fc9db27e1c22442d091cb5cb0913c9496f945fe11e7a02a28f
             licence: CC-BY-3.0
           clinc_validation:
             repo: clinc/clinc_oos
@@ -46,167 +67,19 @@ stages:
             sha256: 
               3e60e45b25bf86543aa5df8ba4fcc674114164e6184f0197690648c2908d0102
             licence: CC-BY-3.0
-          tweets:
-            repo: osanseviero/twitter-airline-sentiment
-            revision: dec17e9391b767791e3808a655654467605a9d49
-            file: Tweets.csv
-            sha256: 
-              ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e
-            licence: CC-BY-NC-SA-4.0
     outs:
-    - path: data/raw
+    - path: data/raw/b77_readme.md
       hash: md5
-      md5: 37c7dd730825f38c4048010df19a522d.dir
-      size: 23338858
-      nfiles: 5
-  map_taxonomy:
-    cmd: python -m support_query_router.data.cli map_taxonomy
-    deps:
-    - path: configs/taxonomy.yaml
+      md5: 60a69f7a74f88aca584a4c7bcadef838
+      size: 13049
+    - path: data/raw/b77_test.parquet
       hash: md5
-      md5: 1d07ff057eb72bd9fbe0bb06168da4de
-      size: 1445
-    - path: data/raw/bitext.csv
+      md5: b658ba38d4367a8e16227dd8cc77e01c
+      size: 92409
+    - path: data/raw/b77_train.parquet
       hash: md5
-      md5: 342545b391e310aae0fa38456ce59eec
-      size: 19679834
-    - path: src/support_query_router/data/schemas.py
-      hash: md5
-      md5: f0a8d638a8c15b5304f3f62e375fedba
-      size: 5409
-    - path: src/support_query_router/data/taxonomy.py
-      hash: md5
-      md5: 3420b91dd45da1929517f662e2426de8
-      size: 3404
-    params:
-      params.yaml:
-        text:
-          max_chars: 512
-    outs:
-    - path: data/interim/bitext_mapped.parquet
-      hash: md5
-      md5: 43571074bfbbc5ecc5612e73b6cb29d0
-      size: 768991
-  dedupe:
-    cmd: python -m support_query_router.data.cli dedupe
-    deps:
-    - path: data/interim/bitext_mapped.parquet
-      hash: md5
-      md5: 43571074bfbbc5ecc5612e73b6cb29d0
-      size: 768991
-    - path: src/support_query_router/data/dedupe.py
-      hash: md5
-      md5: 423a3c271dce0bdf5de95fe53957d673
-      size: 3799
-    - path: src/support_query_router/data/normalise.py
-      hash: md5
-      md5: cfb8155948b1decb432eba14a3b022a6
-      size: 687
-    params:
-      params.yaml:
-        dedupe:
-          lsh_threshold: 0.9
-          num_perm: 128
-          shingle_size: 3
-        seed: 42
-    outs:
-    - path: data/interim/bitext_dedupe_stats.json
-      hash: md5
-      md5: 91f110894091120b7329895ce5ad6930
-      size: 320
-    - path: data/interim/bitext_deduped.parquet
-      hash: md5
-      md5: 2c7de02bb8e698b50df03d3b134554f1
-      size: 1420894
-  validate:
-    cmd: python -m support_query_router.data.cli validate
-    deps:
-    - path: configs/taxonomy.yaml
-      hash: md5
-      md5: 1d07ff057eb72bd9fbe0bb06168da4de
-      size: 1445
-    - path: data/interim/bitext_deduped.parquet
-      hash: md5
-      md5: 2c7de02bb8e698b50df03d3b134554f1
-      size: 1420894
-    - path: src/support_query_router/data/schemas.py
-      hash: md5
-      md5: f0a8d638a8c15b5304f3f62e375fedba
-      size: 5409
-    outs:
-    - path: data/interim/bitext_validated.parquet
-      hash: md5
-      md5: 2c7de02bb8e698b50df03d3b134554f1
-      size: 1420894
-  split:
-    cmd: python -m support_query_router.data.cli split
-    deps:
-    - path: data/interim/bitext_dedupe_stats.json
-      hash: md5
-      md5: 91f110894091120b7329895ce5ad6930
-      size: 320
-    - path: data/interim/bitext_validated.parquet
-      hash: md5
-      md5: 2c7de02bb8e698b50df03d3b134554f1
-      size: 1420894
-    - path: src/support_query_router/data/dedupe.py
-      hash: md5
-      md5: 423a3c271dce0bdf5de95fe53957d673
-      size: 3799
-    - path: src/support_query_router/data/reports.py
-      hash: md5
-      md5: 0488ef570172cf7775a072260f75c92d
-      size: 7639
-    - path: src/support_query_router/data/split.py
-      hash: md5
-      md5: 3437e44e1876e5db3c298778543d88fd
-      size: 2624
-    params:
-      params.yaml:
-        dedupe:
-          lsh_threshold: 0.9
-          num_perm: 128
-          shingle_size: 3
-        seed: 42
-        split.bitext:
-          n_folds: 20
-          fractions:
-            bitext_train: 0.7
-            bitext_val: 0.15
-            bitext_test: 0.15
-    outs:
-    - path: data/processed/bitext_test.parquet
-      hash: md5
-      md5: 33d38265bf75e60ef5fd103dd59b1561
-      size: 228984
-    - path: data/processed/bitext_train.parquet
-      hash: md5
-      md5: 84e67ec8a78a5f654c3a29af622467f1
-      size: 1021581
-    - path: data/processed/bitext_val.parquet
-      hash: md5
-      md5: 5fb70c3c6e74ff091c0e8f29d7449acf
-      size: 230149
-    - path: reports/data/bitext_split_report.md
-      hash: md5
-      md5: cb032a8b6510da5fc5bbeea6ccc19815
-      size: 2217
-  build_eval_sets:
-    cmd: python -m support_query_router.data.cli build_eval_sets
-    deps:
-    - path: configs/label_maps
-      hash: md5
-      md5: 36b5f1ef6fde5568723cb1beba719cc4.dir
-      size: 1468
-      nfiles: 2
-    - path: configs/taxonomy.yaml
-      hash: md5
-      md5: 1d07ff057eb72bd9fbe0bb06168da4de
-      size: 1445
-    - path: data/processed/bitext_train.parquet
-      hash: md5
-      md5: 84e67ec8a78a5f654c3a29af622467f1
-      size: 1021581
+      md5: 287ed727c512a5183d3a27792b654efd
+      size: 293553
     - path: data/raw/clinc_readme.md
       hash: md5
       md5: 0e2684058a3041b75cf5a08ce4b3a010
@@ -215,42 +88,257 @@ stages:
       hash: md5
       md5: e2845e7cdc7c6449f2d127ea42a7a63b
       size: 135844
+    - path: data/raw/clinc_train.parquet
+      hash: md5
+      md5: 64018f79e2f4c849446e5b14290ff9d9
+      size: 312096
     - path: data/raw/clinc_validation.parquet
       hash: md5
       md5: dd3bb1993cf1d4197ae48ae81d420ec3
       size: 77789
-    - path: data/raw/tweets.csv
+  map_taxonomy:
+    cmd: python -m support_query_router.data.cli map_taxonomy
+    deps:
+    - path: configs/taxonomy.yaml
       hash: md5
-      md5: 2fa808ea99b32814ccd64d7097d935f2
-      size: 3421431
+      md5: ace2577b31c30d699259447d43eb61a4
+      size: 3238
+    - path: data/raw/b77_readme.md
+      hash: md5
+      md5: 60a69f7a74f88aca584a4c7bcadef838
+      size: 13049
+    - path: data/raw/b77_test.parquet
+      hash: md5
+      md5: b658ba38d4367a8e16227dd8cc77e01c
+      size: 92409
+    - path: data/raw/b77_train.parquet
+      hash: md5
+      md5: 287ed727c512a5183d3a27792b654efd
+      size: 293553
+    - path: src/support_query_router/data/cli.py
+      hash: md5
+      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
+      size: 15540
+    - path: src/support_query_router/data/realworld.py
+      hash: md5
+      md5: c33f7f652c9090c6c82cd0cbdeb9b0ee
+      size: 8280
+    - path: src/support_query_router/data/schemas.py
+      hash: md5
+      md5: 3c350f1bce8264a1d777370e6bd7ef9d
+      size: 8912
+    - path: src/support_query_router/data/taxonomy.py
+      hash: md5
+      md5: b178e8efcab07d70cfb45b5b60fd2f3c
+      size: 4580
+    params:
+      params.yaml:
+        text:
+          max_chars: 512
+    outs:
+    - path: data/interim/b77_mapped.parquet
+      hash: md5
+      md5: 955581eccee265dafd95ead7d69598f9
+      size: 464690
+  dedupe:
+    cmd: python -m support_query_router.data.cli dedupe
+    deps:
+    - path: configs/taxonomy.yaml
+      hash: md5
+      md5: ace2577b31c30d699259447d43eb61a4
+      size: 3238
+    - path: data/interim/b77_mapped.parquet
+      hash: md5
+      md5: 955581eccee265dafd95ead7d69598f9
+      size: 464690
+    - path: src/support_query_router/data/cli.py
+      hash: md5
+      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
+      size: 15540
     - path: src/support_query_router/data/dedupe.py
       hash: md5
-      md5: 423a3c271dce0bdf5de95fe53957d673
-      size: 3799
+      md5: f4a5c197fc76f1b8bae4941bb89f0936
+      size: 3802
     - path: src/support_query_router/data/normalise.py
       hash: md5
       md5: cfb8155948b1decb432eba14a3b022a6
       size: 687
-    - path: src/support_query_router/data/realworld.py
+    params:
+      params.yaml:
+        dedupe:
+          lsh_threshold: 0.9
+          num_perm: 128
+          shingle_size: 3
+        seed: 42
+    outs:
+    - path: data/interim/b77_dedupe_stats.json
       hash: md5
-      md5: 1a015f583bffe0e351fcaa31b954d10e
-      size: 8050
-    - path: src/support_query_router/data/reports.py
+      md5: 8ab828084df2d65d74aed3cdcf19c1c9
+      size: 499
+    - path: data/interim/b77_deduped.parquet
       hash: md5
-      md5: 0488ef570172cf7775a072260f75c92d
-      size: 7639
+      md5: 806292e2952b144b2f3f4d08d3264996
+      size: 902700
+  validate:
+    cmd: python -m support_query_router.data.cli validate
+    deps:
+    - path: configs/taxonomy.yaml
+      hash: md5
+      md5: ace2577b31c30d699259447d43eb61a4
+      size: 3238
+    - path: data/interim/b77_deduped.parquet
+      hash: md5
+      md5: 806292e2952b144b2f3f4d08d3264996
+      size: 902700
+    - path: src/support_query_router/data/cli.py
+      hash: md5
+      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
+      size: 15540
     - path: src/support_query_router/data/schemas.py
       hash: md5
-      md5: f0a8d638a8c15b5304f3f62e375fedba
-      size: 5409
+      md5: 3c350f1bce8264a1d777370e6bd7ef9d
+      size: 8912
+    outs:
+    - path: data/interim/b77_validated.parquet
+      hash: md5
+      md5: 806292e2952b144b2f3f4d08d3264996
+      size: 902700
+  split:
+    cmd: python -m support_query_router.data.cli split
+    deps:
+    - path: data/interim/b77_dedupe_stats.json
+      hash: md5
+      md5: 8ab828084df2d65d74aed3cdcf19c1c9
+      size: 499
+    - path: data/interim/b77_validated.parquet
+      hash: md5
+      md5: 806292e2952b144b2f3f4d08d3264996
+      size: 902700
+    - path: src/support_query_router/data/cli.py
+      hash: md5
+      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
+      size: 15540
+    - path: src/support_query_router/data/dedupe.py
+      hash: md5
+      md5: f4a5c197fc76f1b8bae4941bb89f0936
+      size: 3802
+    - path: src/support_query_router/data/reports.py
+      hash: md5
+      md5: 2eb2046eb8edd7d46f2fd6629c432554
+      size: 9095
     - path: src/support_query_router/data/split.py
       hash: md5
-      md5: 3437e44e1876e5db3c298778543d88fd
-      size: 2624
-    - path: src/support_query_router/data/text_clean.py
+      md5: 28d67dea30df04d2235af7ce6aaa8c8a
+      size: 2630
+    params:
+      params.yaml:
+        dedupe:
+          lsh_threshold: 0.9
+          num_perm: 128
+          shingle_size: 3
+        seed: 42
+        split.b77:
+          n_folds: 20
+          fractions:
+            b77_train: 0.7
+            b77_val: 0.15
+            realworld_dev: 0.15
+    outs:
+    - path: data/processed/b77_train.parquet
       hash: md5
-      md5: 2cf890b79ec978acc210ad7855b9e736
-      size: 588
+      md5: daddbc9009270a49619925edb401fb38
+      size: 492264
+    - path: data/processed/b77_val.parquet
+      hash: md5
+      md5: 8d3d5f2b5f239272b7ff5d43c4069390
+      size: 119124
+    - path: data/processed/realworld_dev.parquet
+      hash: md5
+      md5: 4c9fe1cc8bf75c64df917b1edc227dd2
+      size: 120246
+    - path: data/processed/realworld_test.parquet
+      hash: md5
+      md5: e4ff4b449ed8ed5b7030b777a37c9015
+      size: 213804
+    - path: reports/data/b77_split_report.md
+      hash: md5
+      md5: d49b0eef926fd454fe495a1c8770c318
+      size: 3740
+  build_eval_sets:
+    cmd: python -m support_query_router.data.cli build_eval_sets
+    deps:
+    - path: configs/label_maps/clinc_oos.yaml
+      hash: md5
+      md5: 13caf7d30f26e33102edf3cb44a694c9
+      size: 3776
+    - path: configs/taxonomy.yaml
+      hash: md5
+      md5: ace2577b31c30d699259447d43eb61a4
+      size: 3238
+    - path: data/processed/b77_train.parquet
+      hash: md5
+      md5: daddbc9009270a49619925edb401fb38
+      size: 492264
+    - path: data/processed/b77_val.parquet
+      hash: md5
+      md5: 8d3d5f2b5f239272b7ff5d43c4069390
+      size: 119124
+    - path: data/processed/realworld_dev.parquet
+      hash: md5
+      md5: 4c9fe1cc8bf75c64df917b1edc227dd2
+      size: 120246
+    - path: data/processed/realworld_test.parquet
+      hash: md5
+      md5: e4ff4b449ed8ed5b7030b777a37c9015
+      size: 213804
+    - path: data/raw/clinc_readme.md
+      hash: md5
+      md5: 0e2684058a3041b75cf5a08ce4b3a010
+      size: 23960
+    - path: data/raw/clinc_test.parquet
+      hash: md5
+      md5: e2845e7cdc7c6449f2d127ea42a7a63b
+      size: 135844
+    - path: data/raw/clinc_train.parquet
+      hash: md5
+      md5: 64018f79e2f4c849446e5b14290ff9d9
+      size: 312096
+    - path: data/raw/clinc_validation.parquet
+      hash: md5
+      md5: dd3bb1993cf1d4197ae48ae81d420ec3
+      size: 77789
+    - path: src/support_query_router/data/cli.py
+      hash: md5
+      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
+      size: 15540
+    - path: src/support_query_router/data/dedupe.py
+      hash: md5
+      md5: f4a5c197fc76f1b8bae4941bb89f0936
+      size: 3802
+    - path: src/support_query_router/data/normalise.py
+      hash: md5
+      md5: cfb8155948b1decb432eba14a3b022a6
+      size: 687
+    - path: src/support_query_router/data/oos.py
+      hash: md5
+      md5: f9b92fe7e1da5cbdae48f8204b46f435
+      size: 4537
+    - path: src/support_query_router/data/realworld.py
+      hash: md5
+      md5: c33f7f652c9090c6c82cd0cbdeb9b0ee
+      size: 8280
+    - path: src/support_query_router/data/reports.py
+      hash: md5
+      md5: 2eb2046eb8edd7d46f2fd6629c432554
+      size: 9095
+    - path: src/support_query_router/data/schemas.py
+      hash: md5
+      md5: 3c350f1bce8264a1d777370e6bd7ef9d
+      size: 8912
+    - path: src/support_query_router/data/split.py
+      hash: md5
+      md5: 28d67dea30df04d2235af7ce6aaa8c8a
+      size: 2630
     params:
       params.yaml:
         dedupe:
@@ -258,41 +346,30 @@ stages:
           num_perm: 128
           shingle_size: 3
         eval_sets:
-          clinc_config: plus
-          tweet_min_words: 3
-          min_topic_test_rows: 10
+          min_topic_test_rows: 50
           realworld_test_min_rows: 300
           realworld_dev_min_rows: 200
+        oos:
+          clinc_config: plus
+          oos_label: oos
+          per_intent_cap: 20
         seed: 42
-        split.tweets:
-          n_folds: 5
-          fractions:
-            realworld_dev: 0.4
-            realworld_test: 0.6
         text:
           max_chars: 512
     outs:
-    - path: data/interim/jury_queue.parquet
-      hash: md5
-      md5: 8f3b7b6cfcc3754c506bce914c3818fa
-      size: 548488
     - path: data/processed/oos_dev.parquet
       hash: md5
-      md5: 67c8e16e94b5a438b921c5b8ae6298e4
-      size: 15552
+      md5: ab1966c48a412cfba6a2d7660e78bc03
+      size: 12646
     - path: data/processed/oos_test.parquet
       hash: md5
-      md5: 27898c266e3f7c073e08720eaadda722
-      size: 51910
-    - path: data/processed/realworld_dev.parquet
+      md5: 5422b634d4c92669dd5425dac4449db9
+      size: 77983
+    - path: data/processed/oos_train.parquet
       hash: md5
-      md5: c40bc55c7f9a052823d31174fce40c47
-      size: 53045
-    - path: data/processed/realworld_test.parquet
+      md5: ad8824cae7449a02a338ab073ac4918f
+      size: 152567
+    - path: reports/data/eval_sets_report.md
       hash: md5
-      md5: db3d5b95f3f48b595d9b310ffc4aa2f8
-      size: 76695
-    - path: reports/data/realworld_coverage.md
-      hash: md5
-      md5: 53feb46b5d58aa46ead4fc9adc97751e
-      size: 3429
+      md5: fa4c96c5e4d9bc0782ce131a1a2e828c
+      size: 3365

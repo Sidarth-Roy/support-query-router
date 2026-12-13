@@ -1,4 +1,8 @@
-"""Load and validate the routing taxonomy (SPEC section 4, R4.1, ADR 0011)."""
+"""Load and validate the routing taxonomy (SPEC section 4, R4.1, ADR 0011).
+
+The default pipeline expects 11 topics over the 77 Banking77 intents plus the reserved label
+`OUT_OF_SCOPE`; the legacy airline taxonomy passes its own counts (33 intents, no reserved label).
+"""
 
 from __future__ import annotations
 
@@ -11,7 +15,8 @@ from typing import Any
 from support_query_router.data.config import TAXONOMY_PATH, read_yaml
 
 EXPECTED_TOPICS = 11
-EXPECTED_INTENTS = 33
+EXPECTED_INTENTS = 77
+OUT_OF_SCOPE = "OUT_OF_SCOPE"
 
 
 class TaxonomyError(ValueError):
@@ -22,6 +27,12 @@ class TaxonomyError(ValueError):
 class Taxonomy:
     topics: tuple[str, ...]
     intent_to_topic: dict[str, str]
+    out_of_scope: str | None = None  # reserved non-topic label (SPEC R4.1, R4.2)
+
+    @property
+    def labels(self) -> tuple[str, ...]:
+        """Every label a classifier may output: the topics, then the reserved label if any."""
+        return self.topics + ((self.out_of_scope,) if self.out_of_scope else ())
 
     @property
     def intents(self) -> tuple[str, ...]:
@@ -52,6 +63,9 @@ def parse_taxonomy(
     """Build a Taxonomy from parsed YAML, failing loudly on any rule break."""
     if not isinstance(raw, dict) or not isinstance(raw.get("topics"), list):
         raise TaxonomyError("taxonomy must be a mapping with a 'topics' list")
+    reserved = raw.get("out_of_scope")
+    if reserved is not None and (not isinstance(reserved, str) or not reserved):
+        raise TaxonomyError(f"out_of_scope must be a non-empty string: {reserved!r}")
     topics: list[str] = []
     pairs: list[tuple[str, str]] = []
     for entry in raw["topics"]:
@@ -77,8 +91,14 @@ def parse_taxonomy(
         raise TaxonomyError(f"expected {expected_topics} topics, found {len(topics)}")
     if len(pairs) != expected_intents:
         raise TaxonomyError(f"expected {expected_intents} intents, found {len(pairs)}")
-    return Taxonomy(topics=tuple(topics), intent_to_topic=dict(pairs))
+    if reserved is not None and (reserved in topics or reserved in dict(pairs)):
+        raise TaxonomyError(f"reserved label {reserved!r} is also a topic or an intent")
+    return Taxonomy(topics=tuple(topics), intent_to_topic=dict(pairs), out_of_scope=reserved)
 
 
-def load_taxonomy(path: Path = TAXONOMY_PATH) -> Taxonomy:
-    return parse_taxonomy(read_yaml(path))
+def load_taxonomy(
+    path: Path = TAXONOMY_PATH,
+    expected_topics: int = EXPECTED_TOPICS,
+    expected_intents: int = EXPECTED_INTENTS,
+) -> Taxonomy:
+    return parse_taxonomy(read_yaml(path), expected_topics, expected_intents)

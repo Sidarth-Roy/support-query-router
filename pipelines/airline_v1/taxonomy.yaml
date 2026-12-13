@@ -1,0 +1,49 @@
+# Routing taxonomy (SPEC section 4, ADR 0011).
+# Topics are assigned per intent, never from the dataset's category column.
+# check_trip_prices appears under both PRICES and TRIP in Bitext; it maps to PRICES.
+# Validated by support_query_router.data.taxonomy: 11 topics, 33 intents, each intent once.
+version: 1
+topics:
+  - name: BAGGAGE
+    intents: [check_baggage_allowance]
+  - name: BOARDING_PASS
+    intents: [get_boarding_pass, print_boarding_pass]
+  - name: CANCELLATION_FEE
+    intents: [check_cancellation_fee]
+  - name: CHECK_IN
+    intents: [check_in]
+  - name: CONTACT
+    intents: [human_agent]
+  - name: FLIGHT
+    intents:
+      - book_flight
+      - cancel_flight
+      - change_flight
+      - check_flight_insurance_coverage
+      - check_flight_offers
+      - check_flight_prices
+      - check_flight_reservation
+      - check_flight_status
+      - purchase_flight_insurance
+      - search_flight
+      - search_flight_insurance
+  - name: PRICES
+    intents: [check_trip_prices]
+  - name: REFUND
+    intents: [get_refund]
+  - name: SEAT
+    intents: [change_seat, choose_seat]
+  - name: TIME
+    intents: [check_arrival_time, check_departure_time]
+  - name: TRIP
+    intents:
+      - book_trip
+      - cancel_trip
+      - change_trip
+      - check_trip_details
+      - check_trip_insurance_coverage
+      - check_trip_offers
+      - check_trip_plan
+      - purchase_trip_insurance
+      - search_trip
+      - search_trip_insurance

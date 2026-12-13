@@ -1,4 +1,8 @@
-"""End-to-end run of every pipeline stage on small synthetic fixtures (no network)."""
+"""End-to-end run of every legacy airline pipeline stage on small synthetic fixtures (no network).
+
+The airline pipeline moved to pipelines/airline_v1/ in SPEC v1.1 (ADR 0014); these tests keep
+it runnable. The default Banking77 pipeline is tested in test_data_cli_b77.py.
+"""
 
 import hashlib
 import shutil
@@ -9,13 +13,16 @@ import pandas as pd
 import pytest
 import yaml
 
-from support_query_router.data import cli, sources
+from support_query_router.data import sources
+from support_query_router.data.airline_v1 import cli
 from support_query_router.data.normalise import normalise_text
 from support_query_router.data.schemas import SchemaViolation
 from support_query_router.data.taxonomy import load_taxonomy
 
 REPO = Path(__file__).resolve().parents[2]
 FIXTURES = REPO / "tests" / "fixtures" / "data"
+AIRLINE = REPO / "pipelines" / "airline_v1"
+AIRLINE_INTENTS = 33
 WORDS = [
     "alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india",
     "juliet", "kilo", "lima", "mike", "november", "oscar", "papa", "quebec", "romeo",
@@ -29,7 +36,7 @@ def _code(k: int) -> str:
 
 
 def _bitext() -> pd.DataFrame:
-    taxonomy = load_taxonomy(REPO / "configs" / "taxonomy.yaml")
+    taxonomy = load_taxonomy(AIRLINE / "taxonomy.yaml", expected_intents=AIRLINE_INTENTS)
     rows: list[dict[str, str]] = []
     for intent in taxonomy.intents:
         words = intent.replace("_", " ")
@@ -95,7 +102,7 @@ def _write_sources(raw: Path) -> dict[str, Path]:
 
 
 def _params(paths: dict[str, Path]) -> dict[str, Any]:
-    params: dict[str, Any] = yaml.safe_load((REPO / "params.yaml").read_text(encoding="utf-8"))
+    params: dict[str, Any] = yaml.safe_load((AIRLINE / "params.yaml").read_text(encoding="utf-8"))
     files = {
         "bitext": "b.csv",
         "clinc_readme": "README.md",
@@ -119,9 +126,10 @@ def _params(paths: dict[str, Path]) -> dict[str, Any]:
 
 @pytest.fixture
 def workdir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    shutil.copytree(REPO / "configs", tmp_path / "configs")
-    paths = _write_sources(tmp_path / "data" / "raw")
-    (tmp_path / "params.yaml").write_text(yaml.safe_dump(_params(paths)), encoding="utf-8")
+    shutil.copytree(AIRLINE, tmp_path / "pipelines" / "airline_v1")
+    paths = _write_sources(tmp_path / "data" / "airline_v1" / "raw")
+    params_path = tmp_path / "pipelines" / "airline_v1" / "params.yaml"
+    params_path.write_text(yaml.safe_dump(_params(paths)), encoding="utf-8")
     monkeypatch.chdir(tmp_path)
 
     def no_network(*args: Any, **kwargs: Any) -> None:
@@ -141,26 +149,27 @@ def test_pipeline_end_to_end(workdir: Path, capsys: pytest.CaptureFixture[str]) 
     out = capsys.readouterr().out
     assert "leakage check passed" in out
 
-    stats = pd.read_json(workdir / "data/interim/bitext_dedupe_stats.json", typ="series")
+    stats = pd.read_json(workdir / "data/airline_v1/interim/bitext_dedupe_stats.json", typ="series")
     assert stats["exact_duplicates_dropped"] == 33
     assert stats["label_conflict_rows_dropped"] == 2
     assert stats["intent_name_texts_dropped"] == 1
 
     parts = {
-        name: pd.read_parquet(workdir / f"data/processed/{name}.parquet")
+        name: pd.read_parquet(workdir / f"data/airline_v1/processed/{name}.parquet")
         for name in ("bitext_train", "bitext_val", "bitext_test")
     }
     every = pd.concat(parts.values())
     assert every["id"].is_unique
-    assert set(every["topic"]) == set(load_taxonomy().topics)
+    airline = load_taxonomy(AIRLINE / "taxonomy.yaml", expected_intents=AIRLINE_INTENTS)
+    assert set(every["topic"]) == set(airline.topics)
     assert every.groupby("cluster_id")["split"].nunique().max() == 1
     near_dup = every[every["text"].str.endswith("ok")]
     assert all(c in set(every["id"]) for c in near_dup["cluster_id"])  # clustered with a kept row
 
-    rw_test = pd.read_parquet(workdir / "data/processed/realworld_test.parquet")
-    rw_dev = pd.read_parquet(workdir / "data/processed/realworld_dev.parquet")
-    oos_dev = pd.read_parquet(workdir / "data/processed/oos_dev.parquet")
-    jury = pd.read_parquet(workdir / "data/interim/jury_queue.parquet")
+    rw_test = pd.read_parquet(workdir / "data/airline_v1/processed/realworld_test.parquet")
+    rw_dev = pd.read_parquet(workdir / "data/airline_v1/processed/realworld_dev.parquet")
+    oos_dev = pd.read_parquet(workdir / "data/airline_v1/processed/oos_dev.parquet")
+    jury = pd.read_parquet(workdir / "data/airline_v1/interim/jury_queue.parquet")
     assert list(rw_test.columns) == cli.EVAL_COLUMNS
     assert set(rw_test["source"]) == {"clinc150", "tweets"}
     assert set(rw_dev["topic"]) == {"BAGGAGE", "FLIGHT"}
@@ -170,9 +179,13 @@ def test_pipeline_end_to_end(workdir: Path, capsys: pytest.CaptureFixture[str]) 
     all_eval = pd.concat([rw_test, rw_dev, oos_dev])
     assert not set(all_eval["text"].map(normalise_text)) & set(parts["bitext_train"]["text_norm"])
 
-    split_report = (workdir / "reports/data/bitext_split_report.md").read_text(encoding="utf-8")
+    split_report = (workdir / "reports/data/airline_v1/bitext_split_report.md").read_text(
+        encoding="utf-8"
+    )
     assert "leakage check passed" in split_report
-    coverage = (workdir / "reports/data/realworld_coverage.md").read_text(encoding="utf-8")
+    coverage = (workdir / "reports/data/airline_v1/realworld_coverage.md").read_text(
+        encoding="utf-8"
+    )
     assert "| realworld_test |" in coverage and "FAIL" in coverage and "PASS" in coverage
     assert "CONTACT (0)" in coverage  # topic listed as not measured
     dropped = next(line for line in coverage.splitlines() if "clinc rows equal to bitext" in line)
@@ -190,16 +203,16 @@ def test_pipeline_is_deterministic(workdir: Path) -> None:
 
 
 def test_map_taxonomy_fails_on_unknown_intent(workdir: Path) -> None:
-    raw = pd.read_csv(workdir / "data/raw/bitext.csv")
+    raw = pd.read_csv(workdir / "data/airline_v1/raw/bitext.csv")
     raw.loc[0, "intent"] = "teleport"
-    raw.to_csv(workdir / "data/raw/bitext.csv", index=False)
+    raw.to_csv(workdir / "data/airline_v1/raw/bitext.csv", index=False)
     with pytest.raises(ValueError, match="only in dataset \\['teleport'\\]"):
         cli.main(["map_taxonomy"])
 
 
 def test_map_taxonomy_fails_with_row_ids_on_long_text(workdir: Path) -> None:
-    raw = pd.read_csv(workdir / "data/raw/bitext.csv")
+    raw = pd.read_csv(workdir / "data/airline_v1/raw/bitext.csv")
     raw.loc[3, "instruction"] = "x" * 600
-    raw.to_csv(workdir / "data/raw/bitext.csv", index=False)
+    raw.to_csv(workdir / "data/airline_v1/raw/bitext.csv", index=False)
     with pytest.raises(SchemaViolation, match=r"text_max_512_chars.*bitext-00003"):
         cli.main(["map_taxonomy"])
