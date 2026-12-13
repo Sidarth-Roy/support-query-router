@@ -25,6 +25,8 @@ Hard constraints:
 - Data: task repro   Train: task train   Eval: task eval MODEL=models:/support-router-logreg@candidate  [P3]
 
 ## Rules for the agent
+0. Do not over-engineer. Build the bare minimum that meets SPEC. Keep code,
+   comments, docstrings, README and docs short but human readable.
 1. Read SPEC.md and the ticket before starting. If they conflict, stop and ask.
 2. Plan before big changes (more than one module, a new dependency, a schema
    or API change). Write the plan and wait for my approval.
@@ -55,6 +57,8 @@ Hard constraints:
 14. Commit messages follow Conventional Commits (feat:, fix:, docs:, test:,
     chore:, ci:, refactor:). PR descriptions have: What changed, What was
     tested, Risks, and a short "Concept" paragraph linking the docs page used.
+    Commits and PRs never mention Claude, AI or agents: no Co-Authored-By or
+    "Generated with" lines.
 15. Every number in a PR, README, model card or report cites an MLflow run ID
     or a file produced by a command shown in the PR.
 16. Use the subagents in .claude/agents/: `reviewer` on every PR, `ml-auditor`
