@@ -12,17 +12,17 @@ The project compares three classifiers behind one FastAPI service (logistic regr
 
 ## Results so far
 
-Baseline: logistic regression on embeddings, with an `OUT_OF_SCOPE` class, on Banking77 + CLINC150 out-of-scope. Source: [reports/eval/logreg-v2.md](reports/eval/logreg-v2.md), eval run `02974d30b6ac4acb9b6a9896d0f3c10e` (local MLflow store until DagsHub is set up). Train and test come from the same distribution (ADR 0014), so these numbers are optimistic for real traffic.
+logreg on embeddings, with an `OUT_OF_SCOPE` class, on Banking77 + CLINC150 out-of-scope. Source: [reports/eval/logreg-v3.md](reports/eval/logreg-v3.md), eval run `b8717f4d0117470fa72f19455a5bd0d3` (local MLflow). Train and test come from the same distribution, so real traffic will likely score lower.
 
-| SPEC 10.1 target | Result [95% CI] | |
+| SPEC 10.1 target | v3 [95% CI] | |
 |---|---|---|
-| Macro F1, realworld_test >= 0.80 | 0.947 [0.938, 0.955] | met |
-| ECE after calibration <= 0.05 | 0.012 [0.008, 0.019] | met |
-| Routed precision >= 0.97 | 0.967 | **not met** |
-| Fallback rate <= 20% | 8.5% | met |
-| Out-of-scope sent to fallback >= 80% | 97.1% | met |
+| Macro F1 >= 0.80 | 0.948 [0.940, 0.956] | met |
+| ECE after calibration <= 0.05 | 0.008 [0.006, 0.017] | met |
+| Routed precision >= 0.97 | 0.967 [0.960, 0.974] | **not met** |
+| Fallback rate <= 20% | 8.2% | met |
+| Out-of-scope sent to fallback >= 80% | 96.9% | met |
 
-The encoder, int8 and retrieval targets are measured in P4-P7.
+v3 tuned its threshold on a dev set with a realistic out-of-scope share (ADR 0017, decided after seeing v2's test result). Precision did not move; v2 is kept in [reports/eval/logreg-v2.md](reports/eval/logreg-v2.md). Encoder, LLM and retrieval results come later.
 
 ## Architecture
 

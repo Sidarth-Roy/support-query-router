@@ -95,12 +95,21 @@ class SplitParams(_Strict):
         return value
 
 
+class DevHeldoutParams(_Strict):
+    """Held-out CLINC intents for oos_dev (SPEC R5.13, ADR 0017)."""
+
+    seed: int
+    per_domain: int = Field(ge=1)
+    share_tolerance: float = Field(gt=0.0, le=0.01)  # SPEC R5.13: within +-1 point
+
+
 class OosParams(_Strict):
-    """How the CLINC150 out-of-scope sets are built (SPEC 5.3, ADR 0015)."""
+    """How the CLINC150 out-of-scope sets are built (SPEC 5.3, ADR 0015, ADR 0017)."""
 
     clinc_config: str
     oos_label: str
     per_intent_cap: int = Field(ge=1)
+    dev_heldout: DevHeldoutParams
 
 
 class EvalSetParams(_Strict):

@@ -5,7 +5,15 @@ import pandas as pd
 import pytest
 import yaml
 
-from support_query_router.data.oos import ClincOosMap, capped_sample, clinc_named_rows
+from support_query_router.data.oos import (
+    ClincOosMap,
+    capped_sample,
+    clinc_named_rows,
+    dev_candidates,
+    dev_oos_target,
+    draw_heldout_intents,
+    oos_share,
+)
 from support_query_router.data.realworld import LabelMapError
 
 REPO = Path(__file__).resolve().parents[2]
@@ -88,3 +96,104 @@ def test_clinc_named_rows_and_capped_sample() -> None:
     assert sample["id"].is_monotonic_increasing
     assert sample.equals(capped_sample(rows, "intent", 2, seed=42))
     assert capped_sample(rows.iloc[0:0], "intent", 2, seed=42).empty
+
+
+def test_heldout_draw_is_seeded_whole_intents_per_domain() -> None:
+    included = ClincOosMap.parse(_repo_raw(), _names(_repo_raw()), "oos").included
+    one = draw_heldout_intents(included, per_domain=1, seed=42)
+    assert one == draw_heldout_intents(included, per_domain=1, seed=42)
+    assert list(one) == sorted(included)  # every domain, in a fixed order
+    for domain, intents in one.items():
+        assert len(intents) == 1 and set(intents) <= set(included[domain])
+    two = draw_heldout_intents(included, per_domain=2, seed=42)
+    assert all(two[d][:1] == one[d] and len(set(two[d])) == 2 for d in included)  # nested
+    draws = {tuple(draw_heldout_intents(included, 1, seed).values()) for seed in range(20)}
+    assert len(draws) > 1  # the seed matters
+    reordered = {d: tuple(reversed(v)) for d, v in reversed(list(included.items()))}
+    assert draw_heldout_intents(reordered, 1, 42) == one  # independent of YAML order
+    with pytest.raises(ValueError, match="work"):
+        draw_heldout_intents(included, per_domain=len(included["work"]) + 1, seed=42)
+    with pytest.raises(ValueError, match="at least 1"):
+        draw_heldout_intents(included, per_domain=0, seed=42)
+
+
+def test_dev_oos_target_matches_the_test_share_within_tolerance() -> None:
+    target = dev_oos_target(
+        realworld_dev_rows=1491, realworld_test_rows=3076, oos_test_rows=998, tolerance=0.01
+    )
+    assert target.test_share == pytest.approx(998 / 4074)
+    assert target.low <= target.target <= target.high
+
+    def within(n: int) -> bool:
+        return abs(oos_share(n, 1491) - target.test_share) <= 0.01
+
+    assert within(target.low) and within(target.high)
+    assert not within(target.low - 1) and not within(target.high + 1)
+    best = min(
+        range(target.low, target.high + 1), key=lambda n: abs(oos_share(n, 1491) - 998 / 4074)
+    )
+    assert target.target == best
+    assert oos_share(0, 0) == 0.0
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"realworld_test_rows": pd.DataFrame({"text": ["x"]})},
+        {"oos_test_rows": pd.Series(["x"])},
+        {"oos_test_rows": 998.0},
+        {"oos_test_rows": True},
+        {"realworld_test_rows": "3076"},
+    ],
+)
+def test_dev_oos_target_takes_only_integer_row_counts(bad: dict[str, Any]) -> None:
+    """SPEC R5.13: the test sets enter the share only as row counts, never as data."""
+    kwargs: dict[str, Any] = {
+        "realworld_dev_rows": 1491,
+        "realworld_test_rows": 3076,
+        "oos_test_rows": 998,
+        "tolerance": 0.01,
+    }
+    with pytest.raises(TypeError, match="row count"):
+        dev_oos_target(**(kwargs | bad))
+
+
+def test_dev_oos_target_rejects_impossible_inputs() -> None:
+    with pytest.raises(ValueError, match="non-negative"):
+        dev_oos_target(
+            realworld_dev_rows=10, realworld_test_rows=-1, oos_test_rows=1, tolerance=0.01
+        )
+    with pytest.raises(ValueError, match="no rows"):
+        dev_oos_target(
+            realworld_dev_rows=10, realworld_test_rows=0, oos_test_rows=0, tolerance=0.01
+        )
+    with pytest.raises(ValueError, match="no oos_dev size"):
+        dev_oos_target(
+            realworld_dev_rows=10, realworld_test_rows=0, oos_test_rows=5, tolerance=0.01
+        )
+
+
+def test_dev_candidates_order_val_oos_then_heldout_val_then_seeded_heldout_train() -> None:
+    names = ["oos", "yes", "no", "play_music"]
+    val = clinc_named_rows(
+        pd.DataFrame({"text": ["v0", "v1", "v2", "v3", "v4"], "intent": [1, 0, 3, 2, 0]}),
+        names,
+        "validation",
+    )
+    train = clinc_named_rows(
+        pd.DataFrame({"text": [f"t{i}" for i in range(12)], "intent": [1, 3, 0, 1] * 3}),
+        names,
+        "train",
+    )
+    out = dev_candidates(val, train, "oos", frozenset({"yes", "play_music"}), seed=42)
+    assert out["dev_source"].tolist()[:4] == ["oos_val", "oos_val", "heldout_val", "heldout_val"]
+    assert out["id"].tolist()[:4] == [
+        "clinc-validation-00001", "clinc-validation-00004",
+        "clinc-validation-00000", "clinc-validation-00002",
+    ]  # fmt: skip
+    tail = out[out["dev_source"] == "heldout_train"]
+    assert sorted(tail["id"]) == sorted(train.loc[train["intent"] != "oos", "id"])
+    assert not tail["id"].is_monotonic_increasing  # shuffled ...
+    assert out.equals(dev_candidates(val, train, "oos", frozenset({"yes", "play_music"}), 42))
+    assert not set(out["intent"]) - {"oos", "yes", "play_music"}  # "no" is not held out
+    assert not (out["id"].str.startswith("clinc-train-") & (out["intent"] == "oos")).any()

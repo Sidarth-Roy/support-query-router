@@ -3,9 +3,12 @@
 # revision) must appear exactly once below: as `oos_label`, under `excluded` or under
 # `included`. The build fails on a missing, unknown or repeated name.
 #
-# oos_dev / oos_test: only `oos_label` rows of CLINC's validation / test splits.
+# oos_test: only `oos_label` rows of CLINC's test split.
+# oos_dev (SPEC v1.2 R5.13, ADR 0017): `oos_label` rows of CLINC's validation split, plus rows
+#   of whole `included` intents held out by a seeded draw (params.yaml oos.dev_heldout).
 # oos_train: `oos_label` rows of CLINC's train split, plus a capped, seeded sample
-#   (params.yaml oos.per_intent_cap per intent) of train rows of the `included` intents.
+#   (params.yaml oos.per_intent_cap per intent) of train rows of the `included` intents,
+#   except the held-out ones.
 # `excluded` intents are never used as out-of-scope examples, because they overlap the
 #   Banking77 topics: the whole banking and credit_cards domains, plus finance- or
 #   phone-related intents of other domains (reason per intent below).

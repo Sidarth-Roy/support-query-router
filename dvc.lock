@@ -5,12 +5,12 @@ stages:
     deps:
     - path: src/support_query_router/data/cli.py
       hash: md5
-      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
-      size: 15540
+      md5: bf3c224285aae4a9a354b347d4c241e0
+      size: 21349
     - path: src/support_query_router/data/config.py
       hash: md5
-      md5: 5c2d90209b7b2ebe787eae706d04ea63
-      size: 4583
+      md5: e25ecacf67e4cca2664ed18c3f7d6354
+      size: 4864
     - path: src/support_query_router/data/sources.py
       hash: md5
       md5: b45085e51fb8d652d56d7bf2a2a1a72b
@@ -117,8 +117,8 @@ stages:
       size: 293553
     - path: src/support_query_router/data/cli.py
       hash: md5
-      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
-      size: 15540
+      md5: bf3c224285aae4a9a354b347d4c241e0
+      size: 21349
     - path: src/support_query_router/data/realworld.py
       hash: md5
       md5: c33f7f652c9090c6c82cd0cbdeb9b0ee
@@ -153,8 +153,8 @@ stages:
       size: 464690
     - path: src/support_query_router/data/cli.py
       hash: md5
-      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
-      size: 15540
+      md5: bf3c224285aae4a9a354b347d4c241e0
+      size: 21349
     - path: src/support_query_router/data/dedupe.py
       hash: md5
       md5: f4a5c197fc76f1b8bae4941bb89f0936
@@ -192,8 +192,8 @@ stages:
       size: 902700
     - path: src/support_query_router/data/cli.py
       hash: md5
-      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
-      size: 15540
+      md5: bf3c224285aae4a9a354b347d4c241e0
+      size: 21349
     - path: src/support_query_router/data/schemas.py
       hash: md5
       md5: 161e68e6b34215294e2395d09d282c2b
@@ -216,16 +216,16 @@ stages:
       size: 902700
     - path: src/support_query_router/data/cli.py
       hash: md5
-      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
-      size: 15540
+      md5: bf3c224285aae4a9a354b347d4c241e0
+      size: 21349
     - path: src/support_query_router/data/dedupe.py
       hash: md5
       md5: f4a5c197fc76f1b8bae4941bb89f0936
       size: 3802
     - path: src/support_query_router/data/reports.py
       hash: md5
-      md5: 74227ae529fd385d8bac09cd04b54f2c
-      size: 8896
+      md5: cc2e1ad45de7bcb5e13176cff81d00e8
+      size: 12555
     - path: src/support_query_router/data/split.py
       hash: md5
       md5: 28d67dea30df04d2235af7ce6aaa8c8a
@@ -269,8 +269,117 @@ stages:
     deps:
     - path: configs/label_maps/clinc_oos.yaml
       hash: md5
-      md5: 330ac144e7d0f787d57c183f7ebd2db0
-      size: 3725
+      md5: 7b2d6aa6110cab76b6e5e92995d1c494
+      size: 3915
+    - path: configs/taxonomy.yaml
+      hash: md5
+      md5: ace2577b31c30d699259447d43eb61a4
+      size: 3238
+    - path: data/interim/oos_test_stats.json
+      hash: md5
+      md5: f2b943b8fedb369962aa159e2f71ca56
+      size: 211
+    - path: data/processed/b77_train.parquet
+      hash: md5
+      md5: daddbc9009270a49619925edb401fb38
+      size: 492264
+    - path: data/processed/b77_val.parquet
+      hash: md5
+      md5: 8d3d5f2b5f239272b7ff5d43c4069390
+      size: 119124
+    - path: data/processed/oos_test.parquet
+      hash: md5
+      md5: 5422b634d4c92669dd5425dac4449db9
+      size: 77983
+    - path: data/processed/realworld_dev.parquet
+      hash: md5
+      md5: 4c9fe1cc8bf75c64df917b1edc227dd2
+      size: 120246
+    - path: data/processed/realworld_test.parquet
+      hash: md5
+      md5: e4ff4b449ed8ed5b7030b777a37c9015
+      size: 213804
+    - path: data/raw/clinc_readme.md
+      hash: md5
+      md5: 0e2684058a3041b75cf5a08ce4b3a010
+      size: 23960
+    - path: data/raw/clinc_train.parquet
+      hash: md5
+      md5: 64018f79e2f4c849446e5b14290ff9d9
+      size: 312096
+    - path: data/raw/clinc_validation.parquet
+      hash: md5
+      md5: dd3bb1993cf1d4197ae48ae81d420ec3
+      size: 77789
+    - path: src/support_query_router/data/cli.py
+      hash: md5
+      md5: bf3c224285aae4a9a354b347d4c241e0
+      size: 21349
+    - path: src/support_query_router/data/dedupe.py
+      hash: md5
+      md5: f4a5c197fc76f1b8bae4941bb89f0936
+      size: 3802
+    - path: src/support_query_router/data/normalise.py
+      hash: md5
+      md5: cfb8155948b1decb432eba14a3b022a6
+      size: 687
+    - path: src/support_query_router/data/oos.py
+      hash: md5
+      md5: b776a7027c2610493ad4fdf66524f665
+      size: 10269
+    - path: src/support_query_router/data/realworld.py
+      hash: md5
+      md5: c33f7f652c9090c6c82cd0cbdeb9b0ee
+      size: 8280
+    - path: src/support_query_router/data/reports.py
+      hash: md5
+      md5: cc2e1ad45de7bcb5e13176cff81d00e8
+      size: 12555
+    - path: src/support_query_router/data/schemas.py
+      hash: md5
+      md5: 161e68e6b34215294e2395d09d282c2b
+      size: 8697
+    - path: src/support_query_router/data/split.py
+      hash: md5
+      md5: 28d67dea30df04d2235af7ce6aaa8c8a
+      size: 2630
+    params:
+      params.yaml:
+        dedupe:
+          lsh_threshold: 0.9
+          num_perm: 128
+          shingle_size: 3
+        eval_sets:
+          min_topic_test_rows: 50
+          realworld_test_min_rows: 300
+          realworld_dev_min_rows: 200
+        oos:
+          clinc_config: plus
+          oos_label: oos
+          per_intent_cap: 20
+          dev_heldout:
+            seed: 42
+            per_domain: 1
+            share_tolerance: 0.01
+        seed: 42
+        text:
+          max_chars: 512
+    outs:
+    - path: data/processed/oos_dev.parquet
+      hash: md5
+      md5: 4fb132c36591bbb35afe5d904dc9e42a
+      size: 33385
+    - path: data/processed/oos_train.parquet
+      hash: md5
+      md5: 13b86933a2b00615d1b9164f3b1a2c3a
+      size: 143715
+    - path: reports/data/eval_sets_report.md
+      hash: md5
+      md5: 360c8f70daa44e2857f682cb95e92330
+      size: 5581
+  build_oos_test:
+    cmd: python -m support_query_router.data.cli build_oos_test
+    deps:
     - path: configs/taxonomy.yaml
       hash: md5
       md5: ace2577b31c30d699259447d43eb61a4
@@ -299,18 +408,10 @@ stages:
       hash: md5
       md5: e2845e7cdc7c6449f2d127ea42a7a63b
       size: 135844
-    - path: data/raw/clinc_train.parquet
-      hash: md5
-      md5: 64018f79e2f4c849446e5b14290ff9d9
-      size: 312096
-    - path: data/raw/clinc_validation.parquet
-      hash: md5
-      md5: dd3bb1993cf1d4197ae48ae81d420ec3
-      size: 77789
     - path: src/support_query_router/data/cli.py
       hash: md5
-      md5: 1f1cc1b18022bb7edecfe696a3ebcf35
-      size: 15540
+      md5: bf3c224285aae4a9a354b347d4c241e0
+      size: 21349
     - path: src/support_query_router/data/dedupe.py
       hash: md5
       md5: f4a5c197fc76f1b8bae4941bb89f0936
@@ -321,55 +422,33 @@ stages:
       size: 687
     - path: src/support_query_router/data/oos.py
       hash: md5
-      md5: f9b92fe7e1da5cbdae48f8204b46f435
-      size: 4537
+      md5: b776a7027c2610493ad4fdf66524f665
+      size: 10269
     - path: src/support_query_router/data/realworld.py
       hash: md5
       md5: c33f7f652c9090c6c82cd0cbdeb9b0ee
       size: 8280
-    - path: src/support_query_router/data/reports.py
-      hash: md5
-      md5: 74227ae529fd385d8bac09cd04b54f2c
-      size: 8896
     - path: src/support_query_router/data/schemas.py
       hash: md5
       md5: 161e68e6b34215294e2395d09d282c2b
       size: 8697
-    - path: src/support_query_router/data/split.py
-      hash: md5
-      md5: 28d67dea30df04d2235af7ce6aaa8c8a
-      size: 2630
     params:
       params.yaml:
         dedupe:
           lsh_threshold: 0.9
           num_perm: 128
           shingle_size: 3
-        eval_sets:
-          min_topic_test_rows: 50
-          realworld_test_min_rows: 300
-          realworld_dev_min_rows: 200
-        oos:
-          clinc_config: plus
-          oos_label: oos
-          per_intent_cap: 20
+        oos.clinc_config: plus
+        oos.oos_label: oos
         seed: 42
         text:
           max_chars: 512
     outs:
-    - path: data/processed/oos_dev.parquet
+    - path: data/interim/oos_test_stats.json
       hash: md5
-      md5: ab1966c48a412cfba6a2d7660e78bc03
-      size: 12646
+      md5: f2b943b8fedb369962aa159e2f71ca56
+      size: 211
     - path: data/processed/oos_test.parquet
       hash: md5
       md5: 5422b634d4c92669dd5425dac4449db9
       size: 77983
-    - path: data/processed/oos_train.parquet
-      hash: md5
-      md5: ad8824cae7449a02a338ab073ac4918f
-      size: 152567
-    - path: reports/data/eval_sets_report.md
-      hash: md5
-      md5: fa4c96c5e4d9bc0782ce131a1a2e828c
-      size: 3365

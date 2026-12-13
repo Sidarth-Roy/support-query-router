@@ -4,6 +4,7 @@ Fixtures follow the SPEC v1.1 split names: b77_* + oos_train for training, realw
 oos_dev for calibration and thresholds, realworld_test + oos_test for the report.
 """
 
+import dataclasses
 import hashlib
 import json
 from collections.abc import Iterator, Sequence
@@ -17,7 +18,13 @@ import pytest
 from mlflow.tracking import MlflowClient
 
 from support_query_router.evaluation import run_eval
-from support_query_router.evaluation.report import fmt, render_report
+from support_query_router.evaluation.report import (
+    ComparisonError,
+    comparison,
+    comparison_section,
+    fmt,
+    render_report,
+)
 from support_query_router.evaluation.thresholds import load_threshold_entry
 from support_query_router.models.types import OUT_OF_SCOPE, TOPICS
 from support_query_router.training import train_logreg
@@ -155,6 +162,10 @@ def test_evaluate_writes_report_thresholds_and_mlflow(trained: tuple[Path, str])
     entry = load_threshold_entry("logreg", tmp / "thresholds.yaml")
     assert entry["threshold"] == res["threshold"]["value"]
     assert entry["eval_run_id"] == res["meta"]["eval_run_id"]
+    assert entry["train_run_id"] == train_run == res["meta"]["train_run_id"]
+    assert set(res["meta"]["train_data_md5"]) == {
+        "data.b77_train.md5", "data.oos_train.md5", "data.b77_val.md5"
+    }  # fmt: skip
     assert set(entry["data_md5"]) == {"data.realworld_dev.md5", "data.oos_dev.md5"}
 
     md = (tmp / "eval" / "logreg-v1.md").read_text(encoding="utf-8")
@@ -206,6 +217,9 @@ def test_main_wires_arguments(monkeypatch: pytest.MonkeyPatch) -> None:
     assert seen["uri"] == "models:/m@a" and seen["t"] == "sqlite:///mlruns.db"
     assert seen["opts"].latency is False and seen["opts"].n_bootstrap == 5
     assert seen["opts"].report_name == "logreg-v2" and seen["opts"].promote is False
+    assert seen["opts"].compare_to is None
+    assert run_eval.main([*args, "--compare-to", "reports/eval/logreg-v2.json"]) == 0
+    assert seen["opts"].compare_to == Path("reports/eval/logreg-v2.json")
 
 
 def test_train_main_wires_arguments(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -268,3 +282,72 @@ def test_targets_cover_spec_10_1_and_gate_on_measurable_ones() -> None:
     assert not run_eval.all_measurable_met(run_eval.targets(res))
     assert not run_eval.all_measurable_met([])
     assert run_eval.truth_labels(pd.DataFrame({"topic": [None]}), "oos_dev") == [OUT_OF_SCOPE]
+
+
+def test_evaluate_compares_with_an_earlier_report(trained: tuple[Path, str]) -> None:
+    tmp, _ = trained
+    opts = run_eval.EvalOptions(
+        data_dir=tmp / "processed",
+        out_dir=tmp / "eval",
+        thresholds_path=tmp / "thresholds.yaml",
+        cache_dir=tmp / "cache",
+        n_bootstrap=30,
+        latency=False,
+        artifact_root=tmp / "art",
+        report_name="first",
+        promote=False,
+    )
+    first = run_eval.evaluate("models:/support-router-logreg@candidate", opts, KeywordEmbedder)
+    assert "comparison" not in first
+    prev = json.loads((tmp / "eval" / "first.json").read_text(encoding="utf-8"))
+    prev["meta"]["data_md5"]["data.oos_dev.md5"] = "0" * 32  # as if oos_dev was rebuilt
+    prev["realworld_test"]["ci95"]["macro_f1"] = {"estimate": 0.5, "lower": 0.4, "upper": 0.6}
+    prev["meta"]["train_data_md5"]["data.oos_train.md5"] = "1" * 32  # as if oos_train changed
+    (tmp / "eval" / "older.json").write_text(json.dumps(prev), encoding="utf-8")
+    opts = dataclasses.replace(opts, report_name="second", compare_to=tmp / "eval" / "older.json")
+    res = run_eval.evaluate("models:/support-router-logreg@candidate", opts, KeywordEmbedder)
+
+    cmp = res["comparison"]
+    assert cmp["name"] == "older" and cmp["eval_run_id"] == first["meta"]["eval_run_id"]
+    assert cmp["changed_eval_data"] == ["`data.oos_dev.md5`"] and cmp["oos_dev_changed"]
+    assert cmp["changed_train_data"] == ["`data.oos_train.md5`"]
+    assert set(cmp["routed_precision_met"]) == {"previous", "current"}
+    rows = {r["metric"]: r for r in cmp["rows"]}
+    assert rows["Macro F1, realworld_test"]["previous"]["estimate"] == 0.5
+    assert rows["Macro F1, realworld_test"]["current"] == res["realworld_test"]["ci95"]["macro_f1"]
+    assert rows["Threshold t (fitted on dev)"]["current"] == res["threshold"]["value"]
+    md = (tmp / "eval" / "second.md").read_text(encoding="utf-8")
+    assert "## Comparison with older" in md and "0.500 [0.400, 0.600]" in md
+    assert first["meta"]["eval_run_id"] in md and "after the `older` test result" in md
+    assert "cannot be put down to the dev-set change alone" in md
+    assert "Training data (training-run tags) changed since `older`: `data.oos_train.md5`." in md
+    assert "Routed-precision target on realworld_test + oos_test: older " in md
+    assert json.loads((tmp / "eval" / "second.json").read_text(encoding="utf-8"))["comparison"]
+
+    same = dict(prev, meta=dict(prev["meta"], data_md5=res["meta"]["data_md5"]))
+    plain = comparison_section(comparison(res, same, "x"), "(tag)")
+    assert not any("Disclosure" in line for line in plain)
+    assert "Evaluation data changed since `x`: none." in plain
+    legacy = dict(same, meta={k: v for k, v in same["meta"].items() if k != "train_data_md5"})
+    assert comparison(res, legacy, "v")["changed_train_data"][0].endswith("(not recorded in `v`)")
+
+
+def test_compare_to_fails_before_scoring_on_an_incomplete_report(
+    trained: tuple[Path, str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    tmp, _ = trained
+    (tmp / "bad.json").write_text(json.dumps({"meta": {"eval_run_id": "r"}}), encoding="utf-8")
+    monkeypatch.setattr(run_eval, "score_split", lambda *a, **k: pytest.fail("scored"))
+    opts = run_eval.EvalOptions(
+        data_dir=tmp / "processed",
+        out_dir=tmp / "eval",
+        thresholds_path=tmp / "thresholds.yaml",
+        cache_dir=tmp / "cache",
+        latency=False,
+        artifact_root=tmp / "art",
+        compare_to=tmp / "bad.json",
+    )
+    with pytest.raises(
+        ComparisonError, match=r"bad: cannot compare, missing \[.*meta.train_run_id"
+    ):
+        run_eval.evaluate("models:/support-router-logreg@candidate", opts, KeywordEmbedder)

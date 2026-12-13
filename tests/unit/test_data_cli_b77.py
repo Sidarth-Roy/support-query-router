@@ -2,7 +2,8 @@
 
 Fixtures mimic Banking77 (77 intents, train/test parquet with integer labels and a dataset card)
 and CLINC150 `plus` (151 intents, train/validation/test). Planted rows check the dedupe and
-leakage rules of SPEC R5.5 / R5.6 and ADR 0016, and the oos_* rules of SPEC 5.3 / ADR 0015.
+leakage rules of SPEC R5.5 / R5.6 and ADR 0016, and the oos_* rules of SPEC 5.3 / ADR 0015,
+including the held-out dev intents of SPEC R5.13 / ADR 0017.
 """
 
 import hashlib
@@ -17,7 +18,7 @@ import yaml
 from support_query_router.data import cli, sources
 from support_query_router.data.config import load_params
 from support_query_router.data.dedupe import build_index, cross_group_pairs
-from support_query_router.data.oos import ClincOosMap
+from support_query_router.data.oos import ClincOosMap, draw_heldout_intents, oos_share
 from support_query_router.data.schemas import PROCESSED_COLUMNS, V11_SPLITS, SchemaViolation
 from support_query_router.data.taxonomy import TaxonomyError, load_taxonomy
 
@@ -39,6 +40,7 @@ CLINC_NAMES = sorted(
 )
 OOS_MAP = ClincOosMap.parse(OOS_RAW, CLINC_NAMES, "oos")
 INCLUDED = sorted(OOS_MAP.included_intents)[:6]
+N_OOS = {"train": 12, "validation": 6, "test": 60}
 EXCLUDED = sorted(OOS_MAP.excluded_intents)[:3]
 
 
@@ -90,13 +92,12 @@ def _b77(split: str) -> pd.DataFrame:
 
 def _clinc(split: str) -> pd.DataFrame:
     idx = {n: i for i, n in enumerate(CLINC_NAMES)}
-    n_oos = {"train": 12, "validation": 6, "test": 10}[split]
     rows = [
         {"text": f"{split} unrelated oos request {_code(k)} about the moon", "intent": idx["oos"]}
-        for k in range(n_oos)
+        for k in range(N_OOS[split])
     ]
     if split == "train":
-        for name in INCLUDED:
+        for name in sorted(OOS_MAP.included_intents):  # every intent, so any can be held out
             rows += [
                 {"text": f"train {name.replace('_', ' ')} {_code(k)} item", "intent": idx[name]}
                 for k in range(CAP + 2)
@@ -106,10 +107,11 @@ def _clinc(split: str) -> pd.DataFrame:
         rows.append({"text": _b77_test_text(B77_NAMES[5], 0), "intent": idx["oos"]})  # == b77
         rows.append({"text": "test unrelated oos request " + _code(0) + " about the moon",
                      "intent": idx["oos"]})  # fmt: skip  # == an oos_test row
-    else:
-        rows.append(
-            {"text": f"{split} {INCLUDED[0]} in domain {_code(2)}", "intent": idx[INCLUDED[0]]}
-        )
+    else:  # one validation / test row per included intent (test rows are never used)
+        rows += [
+            {"text": f"{split} {name} in domain {_code(2)}", "intent": idx[name]}
+            for name in sorted(OOS_MAP.included_intents)
+        ]
     return pd.DataFrame(rows)
 
 
@@ -213,22 +215,50 @@ def test_pipeline_end_to_end(workdir: Path, capsys: pytest.CaptureFixture[str]) 
     assert set(oos_train["intent"]) <= OOS_MAP.included_intents | {"oos"}
     assert oos_train.groupby("intent").size().drop("oos").max() == CAP
     assert oos_train["id"].str.startswith("clinc-train-").all()
-    assert (oos_dev["intent"] == "oos").all() and oos_dev["id"].str.startswith(
-        "clinc-validation-"
-    ).all()
     assert (oos_test["intent"] == "oos").all() and oos_test["id"].str.startswith(
         "clinc-test-"
     ).all()
-    assert len(oos_dev) == 6 and len(oos_test) == 10
+    assert len(oos_test) == N_OOS["test"]
     assert (oos_train["intent"] == "oos").sum() == 12  # the copies of b77 / oos_test rows are gone
     banking_norms = set(every.loc[every["source"] == "banking77", "text_norm"])
     assert not set(oos_train["text_norm"]) & (banking_norms | set(oos_test["text_norm"]))
+
+    # Held-out dev intents (SPEC R5.13, ADR 0017).
+    held = draw_heldout_intents(OOS_MAP.included, 1, params.oos.dev_heldout.seed)
+    heldout = {i for intents in held.values() for i in intents}
+    assert len(heldout) == len(OOS_MAP.included) == 8  # one per domain
+    assert not set(oos_train["intent"]) & heldout
+    assert set(oos_dev["intent"]) == heldout | {"oos"}
+    assert not oos_dev["id"].str.startswith("clinc-test-").any()
+    val_oos = oos_dev[
+        oos_dev["id"].str.startswith("clinc-validation-") & (oos_dev["intent"] == "oos")
+    ]
+    assert len(val_oos) == N_OOS["validation"]  # every CLINC oos val row comes first
+    val_held = oos_dev[
+        oos_dev["id"].str.startswith("clinc-validation-") & (oos_dev["intent"] != "oos")
+    ]
+    assert set(val_held["intent"]) == heldout  # then the held-out intents' val rows
+    assert (oos_dev.loc[oos_dev["id"].str.startswith("clinc-train-"), "intent"] != "oos").all()
+    test_share = oos_share(len(oos_test), len(out["realworld_test"]))
+    dev_share = oos_share(len(oos_dev), len(out["realworld_dev"]))
+    assert abs(dev_share - test_share) <= 0.01
+    assert not set(oos_dev["text_norm"]) & (
+        banking_norms | set(oos_test["text_norm"]) | set(oos_train["text_norm"])
+    )
 
     split_report = (workdir / "reports/data/b77_split_report.md").read_text(encoding="utf-8")
     assert "leakage check passed" in split_report and "| **all** |" in split_report
     eval_report = (workdir / "reports/data/eval_sets_report.md").read_text(encoding="utf-8")
     assert "ADR 0014" in eval_report and "FAIL" not in eval_report
     assert "| OUT_OF_SCOPE | 0 | 0 | 0 | 0 |" in eval_report
+    assert "## Held-out out-of-scope dev intents (SPEC R5.13, ADR 0017)" in eval_report
+    assert all(f"| {d} | {i} |" in eval_report for d, (i,) in held.items())
+    assert (
+        f"| realworld_dev + oos_dev | {len(out['realworld_dev'])} | {len(oos_dev)} |" in eval_report
+    )
+    assert f"{test_share:.4f}" in eval_report and "after the logreg v2 test result" in eval_report
+    assert "no extra intents were drawn" in eval_report
+    assert "| oos dev heldout train rows unused |" in eval_report and "Limitation:" in eval_report
 
 
 def test_pipeline_is_deterministic(workdir: Path) -> None:
@@ -257,7 +287,7 @@ def test_map_taxonomy_fails_with_row_ids_on_long_text(workdir: Path) -> None:
 
 
 def test_build_eval_sets_enforces_r511_minimums(workdir: Path) -> None:
-    for stage in ("map_taxonomy", "dedupe", "validate", "split"):
+    for stage in ("map_taxonomy", "dedupe", "validate", "split", "build_oos_test"):
         cli.main([stage])
     params = yaml.safe_load((workdir / "params.yaml").read_text(encoding="utf-8"))
     params["eval_sets"]["min_topic_test_rows"] = 50
@@ -272,3 +302,67 @@ def test_default_taxonomy_must_reserve_out_of_scope(workdir: Path) -> None:
     (workdir / "configs/taxonomy.yaml").write_text(yaml.safe_dump(raw), encoding="utf-8")
     with pytest.raises(TaxonomyError, match="out_of_scope must be 'OUT_OF_SCOPE'"):
         cli.main(["map_taxonomy"])
+
+
+def test_dev_share_reads_only_test_row_counts(
+    workdir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """SPEC R5.13: the frozen test sets reach the oos_dev size only as integer row counts."""
+    calls: list[dict[str, Any]] = []
+    real = cli.dev_oos_target
+
+    def spy(**kwargs: Any) -> Any:
+        calls.append(kwargs)
+        return real(**kwargs)
+
+    monkeypatch.setattr(cli, "dev_oos_target", spy)
+    _run_all()
+    out = _outputs(workdir)
+    assert len(calls) == 1
+    assert all(type(v) is int for k, v in calls[0].items() if k.endswith("_rows"))
+    assert calls[0]["realworld_test_rows"] == len(out["realworld_test"])
+    assert calls[0]["oos_test_rows"] == len(out["oos_test"])
+    assert calls[0]["realworld_dev_rows"] == len(out["realworld_dev"])
+
+
+def test_dev_heldout_draws_more_intents_when_the_test_share_needs_them(workdir: Path) -> None:
+    """More oos_test rows -> a larger dev share -> two intents per domain, recorded why."""
+    raw = pd.read_parquet(workdir / "data/raw/clinc_test.parquet")
+    oos = CLINC_NAMES.index("oos")
+    extra = pd.DataFrame(
+        {"text": [f"extra moon question {_code(k)} number {k}" for k in range(60)], "intent": oos}
+    )
+    pd.concat([raw, extra], ignore_index=True).to_parquet(
+        workdir / "data/raw/clinc_test.parquet", index=False
+    )
+    params = yaml.safe_load((workdir / "params.yaml").read_text(encoding="utf-8"))
+    path = workdir / "data/raw/clinc_test.parquet"
+    params["sources"]["clinc_test"]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    (workdir / "params.yaml").write_text(yaml.safe_dump(params), encoding="utf-8")
+    _run_all()
+    out = _outputs(workdir)
+    two = draw_heldout_intents(OOS_MAP.included, 2, 42)
+    heldout = {i for intents in two.values() for i in intents}
+    assert set(out["oos_dev"]["intent"]) <= heldout | {"oos"}
+    assert not set(out["oos_train"]["intent"]) & heldout
+    test_share = oos_share(len(out["oos_test"]), len(out["realworld_test"]))
+    assert abs(oos_share(len(out["oos_dev"]), len(out["realworld_dev"])) - test_share) <= 0.01
+    report = (workdir / "reports/data/eval_sets_report.md").read_text(encoding="utf-8")
+    assert "1 per domain configured, 2 used" in report
+    assert "per_domain=1 gave" in report
+
+
+def test_dev_heldout_fails_when_no_draw_can_reach_the_test_share(workdir: Path) -> None:
+    """Held-out intents without CLINC val / train rows cannot fill oos_dev: once every domain's
+    intents are used up (work has 10), the stage stops with a SPEC R5.13 error."""
+    params = yaml.safe_load((workdir / "params.yaml").read_text(encoding="utf-8"))
+    params["oos"]["dev_heldout"]["per_domain"] = 10
+    (workdir / "params.yaml").write_text(yaml.safe_dump(params), encoding="utf-8")
+    for stage in ("map_taxonomy", "dedupe", "validate", "split", "build_oos_test"):
+        cli.main([stage])
+    for split in ("train", "validation"):  # keep only CLINC's own oos rows
+        path = workdir / f"data/raw/clinc_{split}.parquet"
+        raw = pd.read_parquet(path)
+        raw[raw["intent"] == CLINC_NAMES.index("oos")].to_parquet(path, index=False)
+    with pytest.raises(ValueError, match=r"SPEC R5.13: oos_dev cannot reach \d+ rows.*'work'"):
+        cli.main(["build_eval_sets"])

@@ -67,6 +67,131 @@ def _targets_table(rows: Sequence[dict[str, Any]]) -> str:
     )
 
 
+COMPARED_METRICS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("Training run", ("meta", "train_run_id")),
+    ("C (chosen on b77_val)", ("meta", "logreg_C")),
+    ("Macro F1, realworld_test", ("realworld_test", "ci95", "macro_f1")),
+    ("ECE, realworld_test, after calibration", ("realworld_test", "ci95", "ece_calibrated")),
+    (
+        "Routed precision at threshold, realworld_test + oos_test",
+        ("routing_test", "realworld_plus_oos_precision_ci95"),
+    ),
+    ("Routed precision, realworld_test only", ("realworld_test", "routing", "precision")),
+    ("Fallback rate, realworld_test", ("realworld_test", "ci95", "fallback_rate")),
+    ("oos_test routed to fallback", ("routing_test", "oos_fallback_rate_ci95")),
+    ("oos_test rows routed (share)", ("routing_test", "oos", "coverage")),
+    ("Threshold t (fitted on dev)", ("threshold", "value")),
+    ("Dev rows (realworld_dev + oos_dev)", ("threshold", "dev", "n")),
+    ("Routed precision on dev (fit)", ("threshold", "dev", "precision")),
+    ("oos_dev rows routed (share)", ("threshold", "dev_oos", "coverage")),
+)
+ROUTED_PRECISION = "Routed precision at threshold, realworld_test + oos_test"
+
+
+class ComparisonError(ValueError):
+    """The earlier report's JSON lacks a value the comparison needs."""
+
+
+def _dig(res: dict[str, Any], path: Sequence[str]) -> Any:
+    value: Any = res
+    for key in path:
+        value = value[key]
+    return value
+
+
+def check_comparable(prev: dict[str, Any], name: str) -> None:
+    """Fail early (before any scoring) if `prev` misses a compared value."""
+    paths = [p for _, p in COMPARED_METRICS] + [("meta", "eval_run_id"), ("meta", "data_md5")]
+    paths += [("targets",)]
+    missing = []
+    for path in paths:
+        try:
+            _dig(prev, path)
+        except (KeyError, TypeError):
+            missing.append(".".join(path))
+    if missing:
+        raise ComparisonError(f"{name}: cannot compare, missing {missing}")
+
+
+def _changed(cur: dict[str, str], prev: dict[str, str] | None, name: str) -> list[str]:
+    if prev is None:
+        return [f"`{k}` (not recorded in `{name}`)" for k in sorted(cur)]
+    return [f"`{k}`" for k in sorted(cur) if prev.get(k) != cur[k]]
+
+
+def comparison(res: dict[str, Any], prev: dict[str, Any], prev_name: str) -> dict[str, Any]:
+    """Side-by-side numbers of this eval and an earlier report's JSON (no recomputation)."""
+    check_comparable(prev, prev_name)
+    meta, prev_meta = res["meta"], prev["meta"]
+
+    def met(r: dict[str, Any]) -> bool | None:
+        rows = [t for t in r["targets"] if t["metric"] == ROUTED_PRECISION]
+        return rows[0]["met"] if rows else None
+
+    return {
+        "name": prev_name,
+        "eval_run_id": prev_meta["eval_run_id"],
+        "rows": [
+            {"metric": m, "previous": _dig(prev, p), "current": _dig(res, p)}
+            for m, p in COMPARED_METRICS
+        ],
+        "changed_eval_data": _changed(meta["data_md5"], prev_meta["data_md5"], prev_name),
+        "changed_train_data": _changed(
+            meta.get("train_data_md5", {}), prev_meta.get("train_data_md5"), prev_name
+        ),
+        "oos_dev_changed": prev_meta["data_md5"].get("data.oos_dev.md5")
+        != meta["data_md5"].get("data.oos_dev.md5"),
+        "routed_precision_met": {"previous": met(prev), "current": met(res)},
+    }
+
+
+def _cell(value: Any) -> str:
+    return _ci(value) if isinstance(value, dict) else fmt(value, 4)
+
+
+def _met_word(value: bool | None) -> str:
+    return {True: "met", False: "NOT met", None: "not measured"}[value]
+
+
+def comparison_section(cmp: dict[str, Any], tag: str) -> list[str]:
+    name, prev_run = cmp["name"], cmp["eval_run_id"]
+    rp = cmp["routed_precision_met"]
+    out = [
+        f"## Comparison with {name} {tag}",
+        "",
+        f"`{name}` numbers are copied from `reports/eval/{name}.json` (MLflow eval run "
+        f"`{prev_run}`); this run's numbers from this report's JSON. 95% bootstrap CIs in "
+        "brackets.",
+        "",
+        table(
+            ["metric", f"{name} [95% CI]", "this run [95% CI]"],
+            [[r["metric"], _cell(r["previous"]), _cell(r["current"])] for r in cmp["rows"]],
+        ),
+        "",
+        f"Routed-precision target on realworld_test + oos_test: {name} "
+        f"{_met_word(rp['previous'])}, this run {_met_word(rp['current'])}.",
+        "",
+    ]
+    for label, changed in (
+        ("Evaluation data", cmp["changed_eval_data"]),
+        ("Training data (training-run tags)", cmp["changed_train_data"]),
+    ):
+        out += [f"{label} changed since `{name}`: {', '.join(changed) or 'none'}.", ""]
+    if cmp["oos_dev_changed"]:
+        out += [
+            f"**Disclosure:** `oos_dev` differs from `{name}`'s. If it was rebuilt under SPEC "
+            f"v1.2 R5.13 (ADR 0017), that decision was made after the `{name}` test result had "
+            "been seen. R5.13 changes both `oos_dev` and `oos_train` (the held-out intents leave "
+            "it), and the model was retrained (see the training run and C above), so a test "
+            "difference cannot be put down to the dev-set change alone. Only the row counts of "
+            "`realworld_test` and `oos_test` set the `oos_dev` size; the threshold rule (R6.5) "
+            "and the 0.97 target are unchanged. Test numbers are not independent of that "
+            "decision, so read them with that in mind.",
+            "",
+        ]
+    return out
+
+
 def render_report(res: dict[str, Any], stem: str) -> str:
     meta = res["meta"]
     run = meta["eval_run_id"]
@@ -237,6 +362,8 @@ def render_report(res: dict[str, Any], stem: str) -> str:
             "in CI, not here.",
             "",
         ]
+    if res.get("comparison"):
+        out += comparison_section(res["comparison"], tag)
     out += [
         "## Data",
         "",
