@@ -37,7 +37,7 @@ from support_query_router.evaluation import metrics as m
 from support_query_router.evaluation.calibration_select import CalibrationChoice, choose_calibrator
 from support_query_router.evaluation.latency import LatencyResult, bench
 from support_query_router.evaluation.plots import confusion_png, reliability_png
-from support_query_router.evaluation.report import render_report
+from support_query_router.evaluation.report import comparison, render_report
 from support_query_router.evaluation.thresholds import THRESHOLDS_PATH, write_threshold_entry
 from support_query_router.features.embeddings import Embedder, FastEmbedEmbedder, cached_embed
 from support_query_router.models.calibration import Calibrator, raw_confidence
@@ -80,6 +80,7 @@ class EvalOptions:
     report_name: str | None = None
     force: bool = False
     promote: bool = True
+    compare_to: Path | None = None
     command: str = field(default="")
 
 
@@ -547,6 +548,9 @@ def evaluate(
             "command": opts.command,
             "data_md5": data_hashes({n: opts.data_dir / f"{n}.parquet" for n in SPLITS}),
         }
+        if opts.compare_to is not None:
+            prev = json.loads(opts.compare_to.read_text(encoding="utf-8"))
+            res["comparison"] = comparison(res, prev, opts.compare_to.stem)
         res["alias"] = apply_alias_rule(
             client, resolved, all_measurable_met(res["targets"]), opts.promote
         )
@@ -616,6 +620,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--no-promote", action="store_true", help="never move @challenger, even on a pass"
     )
+    parser.add_argument(
+        "--compare-to",
+        type=Path,
+        default=None,
+        help="an earlier report's JSON, e.g. reports/eval/logreg-v2.json, shown side by side",
+    )
     args = parser.parse_args(argv)
     mlflow.set_tracking_uri(resolve_tracking_uri())
     opts = EvalOptions(
@@ -624,6 +634,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         report_name=args.report_name,
         force=args.force,
         promote=not args.no_promote,
+        compare_to=args.compare_to,
         command="python -m support_query_router.evaluation.run_eval "
         + " ".join(argv if argv is not None else sys.argv[1:]),
     )

@@ -67,6 +67,81 @@ def _targets_table(rows: Sequence[dict[str, Any]]) -> str:
     )
 
 
+COMPARED_METRICS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("Macro F1, realworld_test", ("realworld_test", "ci95", "macro_f1")),
+    ("ECE, realworld_test, after calibration", ("realworld_test", "ci95", "ece_calibrated")),
+    (
+        "Routed precision at threshold, realworld_test + oos_test",
+        ("routing_test", "realworld_plus_oos_precision_ci95"),
+    ),
+    ("Fallback rate, realworld_test", ("realworld_test", "ci95", "fallback_rate")),
+    ("oos_test routed to fallback", ("routing_test", "oos_fallback_rate_ci95")),
+    ("Threshold t (fitted on dev)", ("threshold", "value")),
+    ("Dev rows (realworld_dev + oos_dev)", ("threshold", "dev", "n")),
+    ("Routed precision on dev (fit)", ("threshold", "dev", "precision")),
+)
+
+
+def _dig(res: dict[str, Any], path: Sequence[str]) -> Any:
+    value: Any = res
+    for key in path:
+        value = value[key]
+    return value
+
+
+def comparison(res: dict[str, Any], prev: dict[str, Any], prev_name: str) -> dict[str, Any]:
+    """Side-by-side numbers of this eval and an earlier report's JSON (no recomputation)."""
+    prev_md5 = prev["meta"]["data_md5"]
+    cur_md5 = res["meta"]["data_md5"]
+    return {
+        "name": prev_name,
+        "eval_run_id": prev["meta"]["eval_run_id"],
+        "rows": [
+            {"metric": m, "previous": _dig(prev, p), "current": _dig(res, p)}
+            for m, p in COMPARED_METRICS
+        ],
+        "changed_data": sorted(k for k in cur_md5 if prev_md5.get(k) != cur_md5[k]),
+    }
+
+
+def _cell(value: Any) -> str:
+    return _ci(value) if isinstance(value, dict) else fmt(value, 4)
+
+
+def comparison_section(cmp: dict[str, Any], tag: str) -> list[str]:
+    name, prev_run = cmp["name"], cmp["eval_run_id"]
+    changed = cmp["changed_data"]
+    out = [
+        f"## Comparison with {name} {tag}",
+        "",
+        f"`{name}` numbers are copied from `reports/eval/{name}.json` (MLflow eval run "
+        f"`{prev_run}`); this run's numbers from this report's JSON. 95% bootstrap CIs in "
+        "brackets.",
+        "",
+        table(
+            ["metric", f"{name} [95% CI]", "this run [95% CI]"],
+            [[r["metric"], _cell(r["previous"]), _cell(r["current"])] for r in cmp["rows"]],
+        ),
+        "",
+    ]
+    if changed:
+        out += [
+            f"Data that changed since `{name}`: {', '.join(f'`{c}`' for c in changed)}.",
+            "",
+        ]
+    if "data.oos_dev.md5" in changed:
+        out += [
+            f"**Disclosure:** `oos_dev` was rebuilt under SPEC v1.2 R5.13 (ADR 0017). That "
+            f"decision was made after the `{name}` test result had been seen. It changes the "
+            "dev set's design only: the size of `oos_dev` is set from the row counts of "
+            "`realworld_test` and `oos_test`, never their text, labels or predictions, and the "
+            "threshold rule (R6.5) and the 0.97 target are unchanged. Test numbers are not "
+            "independent of that decision, so read them with that in mind.",
+            "",
+        ]
+    return out
+
+
 def render_report(res: dict[str, Any], stem: str) -> str:
     meta = res["meta"]
     run = meta["eval_run_id"]
@@ -237,6 +312,8 @@ def render_report(res: dict[str, Any], stem: str) -> str:
             "in CI, not here.",
             "",
         ]
+    if res.get("comparison"):
+        out += comparison_section(res["comparison"], tag)
     out += [
         "## Data",
         "",
