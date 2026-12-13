@@ -1,9 +1,13 @@
-"""Typed access to params.yaml (SPEC section 5) and the data directory layout."""
+"""Typed access to params.yaml (SPEC section 5) and the data directory layout.
+
+Shared building blocks (Source, DedupeParams, SplitSpec, ...) are reused by the legacy
+airline pipeline in `support_query_router.data.airline_v1`.
+"""
 
 from __future__ import annotations
 
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Protocol
 
 import yaml  # type: ignore[import-untyped]
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -77,32 +81,62 @@ class SplitSpec(_Strict):
         return counts
 
 
+B77_SPLITS = ("b77_train", "b77_val", "realworld_dev")
+
+
 class SplitParams(_Strict):
-    bitext: SplitSpec
-    tweets: SplitSpec
+    b77: SplitSpec
+
+    @field_validator("b77")
+    @classmethod
+    def _b77_split_names(cls, value: SplitSpec) -> SplitSpec:
+        if tuple(value.fractions) != B77_SPLITS:
+            raise ValueError(f"split.b77.fractions must name {list(B77_SPLITS)} in that order")
+        return value
+
+
+class OosParams(_Strict):
+    """How the CLINC150 out-of-scope sets are built (SPEC 5.3, ADR 0015)."""
+
+    clinc_config: str
+    oos_label: str
+    per_intent_cap: int = Field(ge=1)
 
 
 class EvalSetParams(_Strict):
-    clinc_config: str
-    tweet_min_words: int = Field(ge=1)
     min_topic_test_rows: int = Field(ge=1)
     realworld_test_min_rows: int = Field(ge=0)
     realworld_dev_min_rows: int = Field(ge=0)
 
 
+REQUIRED_SOURCES = frozenset(
+    {
+        "b77_readme",
+        "b77_train",
+        "b77_test",
+        "clinc_readme",
+        "clinc_train",
+        "clinc_validation",
+        "clinc_test",
+    }
+)
+
+
 class Params(_Strict):
+    """params.yaml of the default (Banking77, SPEC v1.1) pipeline."""
+
     seed: int
     sources: dict[str, Source]
     text: TextParams
     dedupe: DedupeParams
     split: SplitParams
+    oos: OosParams
     eval_sets: EvalSetParams
 
     @field_validator("sources")
     @classmethod
     def _required_sources(cls, value: dict[str, Source]) -> dict[str, Source]:
-        required = {"bitext", "clinc_readme", "clinc_validation", "clinc_test", "tweets"}
-        missing = sorted(required - value.keys())
+        missing = sorted(REQUIRED_SOURCES - value.keys())
         if missing:
             raise ValueError(f"params.yaml sources is missing {missing}")
         return value
@@ -118,5 +152,10 @@ def load_params(path: Path = PARAMS_PATH) -> Params:
     return Params.model_validate(read_yaml(path))
 
 
-def raw_path(params: Params, key: str, raw_dir: Path = RAW_DIR) -> Path:
+class HasSources(Protocol):
+    @property
+    def sources(self) -> dict[str, Source]: ...
+
+
+def raw_path(params: HasSources, key: str, raw_dir: Path = RAW_DIR) -> Path:
     return raw_dir / params.sources[key].local_name(key)

@@ -1,0 +1,51 @@
+# CLINC150 (`plus` config) intents for the out-of-scope sets (SPEC v1.1 section 5.3, ADR 0015).
+# Every one of the 151 CLINC intent names (resolved from the dataset card at the pinned
+# revision) must appear exactly once below: as `oos_label`, under `excluded` or under
+# `included`. The build fails on a missing, unknown or repeated name.
+#
+# oos_dev / oos_test: only `oos_label` rows of CLINC's validation / test splits.
+# oos_train: `oos_label` rows of CLINC's train split, plus a capped, seeded sample
+#   (params.yaml oos.per_intent_cap per intent) of train rows of the `included` intents.
+# `excluded` intents are never used as out-of-scope examples, because they overlap the
+#   Banking77 topics: the whole banking and credit_cards domains, plus finance- or
+#   phone-related intents of other domains (reason per intent below).
+source: clinc150
+config: plus
+oos_label: oos
+excluded:
+  banking: [account_blocked, balance, bill_balance, bill_due, freeze_account, interest_rate,
+    min_payment, order_checks, pay_bill, pin_change, report_fraud, routing, spending_history,
+    transactions, transfer]
+  credit_cards: [apr, application_status, card_declined, credit_limit, credit_limit_change,
+    credit_score, damaged_card, expiration_date, improve_credit_score, international_fees,
+    new_card, redeem_rewards, replacement_card_duration, report_lost_card, rewards_balance]
+  adjacent:
+    - exchange_rate   # travel; same name and meaning as Banking77 exchange_rate (FEES_EXCHANGE)
+    - direct_deposit  # work; money arriving in the account (TRANSFERS receiving_money)
+    - payday          # work; when money arrives (TRANSFERS)
+    - income          # work; account money questions
+    - taxes           # work; money owed or refunded (REFUNDS-like phrasing)
+    - rollover_401k   # work; moving money between accounts (TRANSFERS)
+    - find_phone      # utility; "I lost my phone" overlaps SECURITY lost_or_stolen_phone
+included:
+  kitchen_and_dining: [accept_reservations, calories, cancel_reservation, confirm_reservation,
+    cook_time, food_last, how_busy, ingredient_substitution, ingredients_list, meal_suggestion,
+    nutrition_info, recipe, restaurant_reservation, restaurant_reviews, restaurant_suggestion]
+  home: [calendar, calendar_update, next_song, order, order_status, play_music, reminder,
+    reminder_update, shopping_list, shopping_list_update, smart_home, todo_list,
+    todo_list_update, update_playlist, what_song]
+  auto_and_commute: [current_location, directions, distance, gas, gas_type, jump_start,
+    last_maintenance, mpg, oil_change_how, oil_change_when, schedule_maintenance, tire_change,
+    tire_pressure, traffic, uber]
+  travel: [book_flight, book_hotel, car_rental, carry_on, flight_status, international_visa,
+    lost_luggage, plug_type, timezone, translate, travel_alert, travel_notification,
+    travel_suggestion, vaccines]
+  utility: [alarm, calculator, date, definition, flip_coin, make_call, measurement_conversion,
+    roll_dice, share_location, spelling, text, time, timer, weather]
+  work: [insurance, insurance_change, meeting_schedule, next_holiday, pto_balance, pto_request,
+    pto_request_status, pto_used, schedule_meeting, w2]
+  small_talk: [are_you_a_bot, do_you_have_pets, fun_fact, goodbye, greeting, how_old_are_you,
+    meaning_of_life, tell_joke, thank_you, what_are_your_hobbies, what_can_i_ask_you,
+    what_is_your_name, where_are_you_from, who_do_you_work_for, who_made_you]
+  meta: [cancel, change_accent, change_ai_name, change_language, change_speed, change_user_name,
+    change_volume, maybe, 'no', repeat, reset_settings, sync_device, user_name, whisper_mode, 'yes']

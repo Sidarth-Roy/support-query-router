@@ -10,7 +10,10 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 def test_topic_enum_matches_taxonomy_file() -> None:
-    taxonomy = load_taxonomy(REPO / "configs" / "taxonomy.yaml")
+    # Until T-304 retrains on Banking77, the models lane still implements the v1.0 airline
+    # taxonomy, which T-206 moved to pipelines/airline_v1/. T-304 points this back at
+    # configs/taxonomy.yaml together with the new Topic enum.
+    taxonomy = load_taxonomy(REPO / "pipelines/airline_v1/taxonomy.yaml", expected_intents=33)
     assert taxonomy.topics == TOPICS
     assert len(Topic) == 11
 
