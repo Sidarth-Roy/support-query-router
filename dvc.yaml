@@ -1,7 +1,6 @@
 # Default data pipeline, SPEC v1.2 section 5.2 (Banking77 + CLINC150):
 #   ingest -> map_taxonomy -> dedupe -> validate -> split -> build_oos_test -> build_eval_sets
 # Run from the repo root: task repro (uv run --group pipeline dvc repro).
-# The legacy v1.0 airline pipeline is pipelines/airline_v1/dvc.yaml (not part of this one).
 vars:
   - mod: src/support_query_router/data
 

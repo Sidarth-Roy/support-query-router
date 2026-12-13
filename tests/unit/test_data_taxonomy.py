@@ -21,15 +21,6 @@ def _small() -> dict[str, Any]:
     }
 
 
-def test_repo_taxonomy_has_11_topics_and_33_intents() -> None:
-    """The legacy airline taxonomy (moved to pipelines/airline_v1/ in SPEC v1.1)."""
-    taxonomy = load_taxonomy(REPO / "pipelines/airline_v1/taxonomy.yaml", expected_intents=33)
-    assert len(taxonomy.topics) == 11
-    assert len(taxonomy.intents) == 33
-    assert taxonomy.topic_of("check_trip_prices") == "PRICES"
-    assert taxonomy.topic_of("human_agent") == "CONTACT"
-
-
 def test_small_taxonomy_parses_with_custom_counts() -> None:
     taxonomy = parse_taxonomy(_small(), expected_topics=2, expected_intents=3)
     assert taxonomy.topics == ("A", "B")

@@ -1,8 +1,4 @@
-"""Load and validate the routing taxonomy (SPEC section 4, R4.1, ADR 0011).
-
-The default pipeline expects 11 topics over the 77 Banking77 intents plus the reserved label
-`OUT_OF_SCOPE`; the legacy airline taxonomy passes its own counts (33 intents, no reserved label).
-"""
+"""Load and validate the routing taxonomy: 11 topics, 77 intents, `OUT_OF_SCOPE` (SPEC 4, R4.1)."""
 
 from __future__ import annotations
 

@@ -1,10 +1,6 @@
 """Pandera schemas for every stage boundary (SPEC R5.7).
 
-`b77_schema` / `processed_schema` serve the default v1.1 pipeline; `bitext_schema` /
-`eval_set_schema` serve the legacy airline pipeline.
-
-`validate` raises SchemaViolation whose message names each broken rule and the ids of the
-offending rows, so a failing DVC stage says exactly what to fix.
+`validate` raises SchemaViolation naming each broken rule and the offending row ids.
 """
 
 from __future__ import annotations
@@ -17,8 +13,6 @@ import pandera.pandas as pa
 
 from support_query_router.data.taxonomy import Taxonomy
 
-BITEXT_SPLITS = ("bitext_train", "bitext_val", "bitext_test")
-EVAL_SPLITS = ("realworld_dev", "realworld_test", "oos_dev", "oos_test")
 B77_SPLITS = ("b77_train", "b77_val", "realworld_dev", "realworld_test")
 OOS_SPLITS = ("oos_train", "oos_dev", "oos_test")
 V11_SPLITS = B77_SPLITS + OOS_SPLITS
@@ -65,53 +59,6 @@ def _topic_matches_intent(taxonomy: Taxonomy) -> pa.Check:
     mapping = taxonomy.intent_to_topic
     return pa.Check(
         lambda df: df["intent"].map(mapping) == df["topic"], name="topic_matches_intent"
-    )
-
-
-def bitext_schema(
-    taxonomy: Taxonomy, max_chars: int, *, deduped: bool = False, split: bool = False
-) -> pa.DataFrameSchema:
-    """Bitext rows after map_taxonomy; `deduped` adds text_norm/cluster_id, `split` adds split."""
-    columns: dict[str, pa.Column] = {
-        "id": _id_column(),
-        "text": _text_column(max_chars),
-        "intent": pa.Column(str, _isin(list(taxonomy.intents), "intent_in_taxonomy")),
-        "topic": pa.Column(str, _isin(list(taxonomy.topics), "topic_in_taxonomy")),
-        "source": pa.Column(str, pa.Check.eq("bitext", name="source_is_bitext")),
-    }
-    if deduped:
-        columns["text_norm"] = pa.Column(str, unique=True)
-        columns["cluster_id"] = pa.Column(str, pa.Check.str_length(min_value=1))
-    if split:
-        columns["split"] = pa.Column(str, _isin(list(BITEXT_SPLITS), "split_valid"))
-    return pa.DataFrameSchema(columns, checks=[_topic_matches_intent(taxonomy)], strict=False)
-
-
-def eval_set_schema(
-    taxonomy: Taxonomy, max_chars: int, splits: Iterable[str] = EVAL_SPLITS
-) -> pa.DataFrameSchema:
-    """Real-world and out-of-scope rows. topic is null exactly when the split is oos_*."""
-    return pa.DataFrameSchema(
-        {
-            "id": _id_column(),
-            "text": _text_column(max_chars),
-            "topic": pa.Column(
-                str,
-                _isin(list(taxonomy.topics), "topic_in_taxonomy"),
-                nullable=True,
-            ),
-            "source": pa.Column(str, _isin(["clinc150", "tweets"], "source_known")),
-            "label_source": pa.Column(str, _isin(list(LABEL_SOURCES), "label_source_valid")),
-            "split": pa.Column(str, _isin(list(splits), "split_valid")),
-            "original_label": pa.Column(str, nullable=True),
-        },
-        checks=[
-            pa.Check(
-                lambda df: df["topic"].isna() == df["split"].str.startswith("oos_"),
-                name="topic_null_iff_oos",
-            )
-        ],
-        strict=True,
     )
 
 

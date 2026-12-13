@@ -1,7 +1,6 @@
 import pytest
 
 from support_query_router.data.normalise import normalise_text
-from support_query_router.data.text_clean import clean_tweet, word_count
 
 
 @pytest.mark.parametrize(
@@ -23,18 +22,3 @@ def test_normalise_text(raw: str, expected: str) -> None:
 def test_normalise_is_idempotent() -> None:
     once = normalise_text("Where's MY bag -- now?!")
     assert normalise_text(once) == once
-
-
-def test_clean_tweet_removes_handles_urls_and_entities() -> None:
-    raw = "@united my bag &amp; coat are lost http://t.co/abc   www.example.com @SouthwestAir"
-    assert clean_tweet(raw, 512) == "my bag & coat are lost"
-
-
-def test_clean_tweet_truncates() -> None:
-    assert clean_tweet("abcdef ghi", 5) == "abcde"
-    assert clean_tweet("abcd efgh", 5) == "abcd"
-
-
-def test_word_count() -> None:
-    assert word_count(" one  two three ") == 3
-    assert word_count("") == 0

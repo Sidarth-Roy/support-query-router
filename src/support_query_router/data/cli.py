@@ -1,13 +1,8 @@
-"""Default (SPEC v1.1) pipeline stages, run by dvc.yaml as
-`python -m support_query_router.data.cli <stage>`.
+"""Pipeline stages (SPEC 5.2), run by dvc.yaml as `python -m support_query_router.data.cli <stage>`.
 
-Stages (SPEC 5.2): ingest -> map_taxonomy -> dedupe -> validate -> split -> build_eval_sets,
-where build_eval_sets runs as two DVC stages: build_oos_test (oos_test), then build_eval_sets
-(oos_dev, oos_train, report), which declares the test sets it counts as dependencies (R5.13).
-Banking77 gives b77_train / b77_val / realworld_dev (its train split) and realworld_test (its
-test split); CLINC150 gives oos_train / oos_dev / oos_test. Paths are relative to the
-repository root, where DVC runs the commands. The legacy airline pipeline is
-`support_query_router.data.airline_v1.cli`.
+build_eval_sets runs as two DVC stages: build_oos_test, then build_eval_sets (oos_dev,
+oos_train, report), which reads the test sets only as row counts (R5.13). Paths are relative
+to the repo root.
 """
 
 from __future__ import annotations
@@ -216,10 +211,8 @@ def _has_neighbour_in(index: NearDupIndex, rows: Sequence[int], targets: set[int
 class _OosDeduper:
     """Drops CLINC candidates that equal or nearly equal a kept row (SPEC R5.6).
 
-    `pool` holds every row the sets are built from (column `text_norm`); positions in it are
-    the `_row` values of candidate frames. Kept rows start as `kept` (Banking77 and, for the
-    dev / train build, oos_test) and grow as each set is accepted, so a later set never has a
-    row that equals or nearly equals a row of an earlier one."""
+    `pool` rows (column `text_norm`) are indexed by the candidates' `_row`. The kept set grows
+    as each set is accepted, so later sets never duplicate earlier ones."""
 
     def __init__(self, pool: pd.DataFrame, kept: np.ndarray, params: Params) -> None:
         self.index = build_index(pool["text_norm"].tolist(), params.dedupe, params.seed)

@@ -2,11 +2,8 @@
 
 Usage: uv run --group pipeline python -m support_query_router.training.train_logreg [--config PATH]
 
-Trains on b77_train + oos_train (11 topics plus the OUT_OF_SCOPE class, ADR 0015), tunes C on
-b77_val (macro F1 over the 11 topics), logs to MLflow, registers `support-router-logreg` and
-points the configured alias (`candidate`, SPEC R6.2) at the new version. Only the eval harness
-moves `@challenger`, and only after an eval that meets every SPEC 10.1 target. No *_test split
-is read here (`load_split` refuses one); test metrics are logged back by the eval harness.
+Trains on b77_train + oos_train (ADR 0015), tunes C on b77_val, logs to MLflow and points the
+`candidate` alias at the new version. No *_test split is read (`load_split` refuses one).
 """
 
 from __future__ import annotations

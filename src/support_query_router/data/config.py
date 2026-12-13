@@ -1,13 +1,9 @@
-"""Typed access to params.yaml (SPEC section 5) and the data directory layout.
-
-Shared building blocks (Source, DedupeParams, SplitSpec, ...) are reused by the legacy
-airline pipeline in `support_query_router.data.airline_v1`.
-"""
+"""Typed access to params.yaml (SPEC section 5) and the data directory layout."""
 
 from __future__ import annotations
 
 from pathlib import Path, PurePosixPath
-from typing import Any, Protocol
+from typing import Any
 
 import yaml  # type: ignore[import-untyped]
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -161,10 +157,5 @@ def load_params(path: Path = PARAMS_PATH) -> Params:
     return Params.model_validate(read_yaml(path))
 
 
-class HasSources(Protocol):
-    @property
-    def sources(self) -> dict[str, Source]: ...
-
-
-def raw_path(params: HasSources, key: str, raw_dir: Path = RAW_DIR) -> Path:
+def raw_path(params: Params, key: str, raw_dir: Path = RAW_DIR) -> Path:
     return raw_dir / params.sources[key].local_name(key)
