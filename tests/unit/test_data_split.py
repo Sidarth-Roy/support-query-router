@@ -2,9 +2,9 @@ from collections import Counter
 
 import pytest
 
-from travel_rag_router.data.config import DedupeParams, SplitSpec
-from travel_rag_router.data.dedupe import build_index
-from travel_rag_router.data.split import LeakageError, assign_splits, check_no_leakage
+from support_query_router.data.config import DedupeParams, SplitSpec
+from support_query_router.data.dedupe import build_index
+from support_query_router.data.split import LeakageError, assign_splits, check_no_leakage
 
 SPEC = SplitSpec(n_folds=20, fractions={"train": 0.70, "val": 0.15, "test": 0.15})
 DEDUPE = DedupeParams(lsh_threshold=0.9, num_perm=128, shingle_size=3)

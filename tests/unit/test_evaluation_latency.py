@@ -2,7 +2,7 @@ from collections.abc import Sequence
 
 import pytest
 
-from travel_rag_router.evaluation.latency import bench
+from support_query_router.evaluation.latency import bench
 
 
 def test_bench_counts_calls_and_orders_percentiles() -> None:

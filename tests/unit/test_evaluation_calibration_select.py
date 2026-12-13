@@ -1,6 +1,6 @@
 import numpy as np
 
-from travel_rag_router.evaluation.calibration_select import choose_calibrator, cv_ece
+from support_query_router.evaluation.calibration_select import choose_calibrator, cv_ece
 
 
 def test_choose_calibrator_beats_uncalibrated_on_overconfident_scores() -> None:

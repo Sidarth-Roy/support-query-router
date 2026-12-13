@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from travel_rag_router.data.taxonomy import load_taxonomy
-from travel_rag_router.models.types import TOPICS, Prediction, Topic
+from support_query_router.data.taxonomy import load_taxonomy
+from support_query_router.models.types import TOPICS, Prediction, Topic
 
 REPO = Path(__file__).resolve().parents[2]
 

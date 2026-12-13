@@ -1,4 +1,4 @@
-# SPEC: travel-rag-router
+# SPEC: support-query-router
 
 | | |
 |---|---|
@@ -127,7 +127,7 @@ class Classifier(Protocol):
 **Calibration (all three models):** fitted on `realworld_dev` + `oos_dev`, never on a test set. For `logreg` and `encoder`, choose between temperature scaling, sigmoid and isotonic by 5-fold cross-validated ECE within the dev set. For `llm`, map its self-reported confidence through isotonic regression fitted the same way. Calibration needs no extra LLM calls beyond scoring the dev set (about 500 rows; cached, R5.9).
 
 - **R6.1** Every training run MUST log to MLflow (DagsHub): git SHA, DVC data hash, config, metrics on val and all three test sets, and artifacts.
-- **R6.2** Models are registered as `travel-router-<name>` and addressed by alias: `@challenger` after a passing eval, `@champion` after promotion. Serving resolves aliases at image build time.
+- **R6.2** Models are registered as `support-router-<name>` and addressed by alias: `@challenger` after a passing eval, `@champion` after promotion. Serving resolves aliases at image build time.
 - **R6.3** Every registered version MUST have a model card in `docs/model-cards/` (data, config, metrics vs champion and baseline, limits, intended use).
 
 ### 6.3 Out-of-scope behaviour
@@ -205,7 +205,7 @@ All metrics on `realworld_test` are reported with 95% bootstrap confidence inter
 ## 11. Deployment and operations
 
 - **R11.1** Images: built once per merge, pushed to GHCR, tagged with the git SHA, and promoted unchanged from staging to prod.
-- **R11.2** Hosting: Render free web services `travel-rag-router-staging` and `travel-rag-router-prod`, defined in Terraform; Terraform state in Terraform Cloud free.
+- **R11.2** Hosting: Render free web services `support-query-router-staging` and `support-query-router-prod`, defined in Terraform; Terraform state in Terraform Cloud free.
 - **R11.3** Secrets live only in GitHub secrets, Render env vars and the local `.env`. `.env.example` lists every variable with a placeholder.
 - **R11.4** Rollback is a `workflow_dispatch` workflow that redeploys a given previous SHA.
 - **R11.5** Runbooks in `docs/runbooks/` for every alert and for rollback.

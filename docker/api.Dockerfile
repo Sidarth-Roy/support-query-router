@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Build from the repo root:  docker build -f docker/api.Dockerfile -t travel-rag-router-api .
+# Build from the repo root:  docker build -f docker/api.Dockerfile -t support-query-router-api .
 
 ARG PYTHON_IMAGE=python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 
@@ -42,4 +42,4 @@ HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
     CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/healthz' % os.environ.get('PORT', '8000'), timeout=2)"]
 
 # Shell form via sh -c so $PORT (set by Render) is honoured; exec keeps uvicorn as PID 1.
-CMD ["sh", "-c", "exec uvicorn travel_rag_router.serving.app:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]
+CMD ["sh", "-c", "exec uvicorn support_query_router.serving.app:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

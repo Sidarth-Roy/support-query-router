@@ -9,10 +9,10 @@ import pandas as pd
 import pytest
 import yaml
 
-from travel_rag_router.data import cli, sources
-from travel_rag_router.data.normalise import normalise_text
-from travel_rag_router.data.schemas import SchemaViolation
-from travel_rag_router.data.taxonomy import load_taxonomy
+from support_query_router.data import cli, sources
+from support_query_router.data.normalise import normalise_text
+from support_query_router.data.schemas import SchemaViolation
+from support_query_router.data.taxonomy import load_taxonomy
 
 REPO = Path(__file__).resolve().parents[2]
 FIXTURES = REPO / "tests" / "fixtures" / "data"
