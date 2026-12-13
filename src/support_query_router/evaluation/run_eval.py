@@ -37,7 +37,11 @@ from support_query_router.evaluation import metrics as m
 from support_query_router.evaluation.calibration_select import CalibrationChoice, choose_calibrator
 from support_query_router.evaluation.latency import LatencyResult, bench
 from support_query_router.evaluation.plots import confusion_png, reliability_png
-from support_query_router.evaluation.report import comparison, render_report
+from support_query_router.evaluation.report import (
+    check_comparable,
+    comparison,
+    render_report,
+)
 from support_query_router.evaluation.thresholds import THRESHOLDS_PATH, write_threshold_entry
 from support_query_router.features.embeddings import Embedder, FastEmbedEmbedder, cached_embed
 from support_query_router.models.calibration import Calibrator, raw_confidence
@@ -518,6 +522,10 @@ def evaluate(
     json_path = opts.out_dir / f"{stem}.json"
     md_path = opts.out_dir / f"{stem}.md"
     _guard_report(json_path, resolved.run_id, opts.force)
+    prev: dict[str, Any] | None = None
+    if opts.compare_to is not None:  # checked before any scoring
+        prev = json.loads(opts.compare_to.read_text(encoding="utf-8"))
+        check_comparable(prev, opts.compare_to.stem)
 
     frames = load_splits(opts.data_dir)
     scored = {n: score_split(model, embedder, df, n, opts.cache_dir) for n, df in frames.items()}
@@ -547,15 +555,20 @@ def evaluate(
             "n_bootstrap": opts.n_bootstrap,
             "command": opts.command,
             "data_md5": data_hashes({n: opts.data_dir / f"{n}.parquet" for n in SPLITS}),
+            "train_data_md5": {
+                k: v
+                for k, v in sorted(client.get_run(resolved.run_id).data.tags.items())
+                if k.startswith("data.")
+            },
         }
-        if opts.compare_to is not None:
-            prev = json.loads(opts.compare_to.read_text(encoding="utf-8"))
+        if prev is not None and opts.compare_to is not None:
             res["comparison"] = comparison(res, prev, opts.compare_to.stem)
         res["alias"] = apply_alias_rule(
             client, resolved, all_measurable_met(res["targets"]), opts.promote
         )
         entry |= {
             "model_uri": f"models:/{resolved.name}/{resolved.version}",
+            "train_run_id": resolved.run_id,
             "eval_run_id": run_id,
             "data_md5": {
                 k: v
