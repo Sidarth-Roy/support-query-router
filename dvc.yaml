@@ -26,6 +26,7 @@ stages:
   map_taxonomy:
     cmd: python -m support_query_router.data.cli map_taxonomy
     deps:
+      - ${mod}/cli.py
       - data/raw/b77_readme.md
       - data/raw/b77_train.parquet
       - data/raw/b77_test.parquet
@@ -41,7 +42,9 @@ stages:
   dedupe:
     cmd: python -m support_query_router.data.cli dedupe
     deps:
+      - ${mod}/cli.py
       - data/interim/b77_mapped.parquet
+      - configs/taxonomy.yaml
       - ${mod}/normalise.py
       - ${mod}/dedupe.py
     params:
@@ -54,6 +57,7 @@ stages:
   validate:
     cmd: python -m support_query_router.data.cli validate
     deps:
+      - ${mod}/cli.py
       - data/interim/b77_deduped.parquet
       - configs/taxonomy.yaml
       - ${mod}/schemas.py
@@ -63,6 +67,7 @@ stages:
   split:
     cmd: python -m support_query_router.data.cli split
     deps:
+      - ${mod}/cli.py
       - data/interim/b77_validated.parquet
       - data/interim/b77_dedupe_stats.json
       - ${mod}/split.py
@@ -83,6 +88,7 @@ stages:
   build_eval_sets:
     cmd: python -m support_query_router.data.cli build_eval_sets
     deps:
+      - ${mod}/cli.py
       - data/raw/clinc_readme.md
       - data/raw/clinc_train.parquet
       - data/raw/clinc_validation.parquet

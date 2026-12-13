@@ -29,6 +29,7 @@ stages:
     wdir: ../..
     cmd: python -m support_query_router.data.airline_v1.cli map_taxonomy
     deps:
+      - ${air}/cli.py
       - ${d}/raw/bitext.csv
       - ${cfg}/taxonomy.yaml
       - ${mod}/taxonomy.py
@@ -43,7 +44,9 @@ stages:
     wdir: ../..
     cmd: python -m support_query_router.data.airline_v1.cli dedupe
     deps:
+      - ${air}/cli.py
       - ${d}/interim/bitext_mapped.parquet
+      - ${cfg}/taxonomy.yaml
       - ${mod}/normalise.py
       - ${mod}/dedupe.py
     params:
@@ -58,6 +61,7 @@ stages:
     wdir: ../..
     cmd: python -m support_query_router.data.airline_v1.cli validate
     deps:
+      - ${air}/cli.py
       - ${d}/interim/bitext_deduped.parquet
       - ${cfg}/taxonomy.yaml
       - ${mod}/schemas.py
@@ -68,6 +72,7 @@ stages:
     wdir: ../..
     cmd: python -m support_query_router.data.airline_v1.cli split
     deps:
+      - ${air}/cli.py
       - ${d}/interim/bitext_validated.parquet
       - ${d}/interim/bitext_dedupe_stats.json
       - ${mod}/split.py
@@ -90,6 +95,7 @@ stages:
     wdir: ../..
     cmd: python -m support_query_router.data.airline_v1.cli build_eval_sets
     deps:
+      - ${air}/cli.py
       - ${d}/raw/clinc_readme.md
       - ${d}/raw/clinc_validation.parquet
       - ${d}/raw/clinc_test.parquet
