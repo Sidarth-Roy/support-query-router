@@ -9,7 +9,7 @@ services:
       dockerfile: docker/api.Dockerfile
     image: travel-rag-router-api:local
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${API_PORT:-8000}:8000"
     environment:
       ENVIRONMENT: local
       LOG_LEVEL: INFO
@@ -33,8 +33,7 @@ services:
 
   redis:
     image: redis:8.12.2-alpine
-    ports:
-      - "127.0.0.1:6379:6379"
+    # No host port: the api reaches redis on the compose network (avoids clashing with other local stacks).
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -43,8 +42,7 @@ services:
 
   qdrant:
     image: qdrant/qdrant:v1.20.3
-    ports:
-      - "127.0.0.1:6333:6333"
+    # No host port: the api reaches qdrant on the compose network.
     volumes:
       - qdrant_data:/qdrant/storage
 
@@ -52,13 +50,13 @@ services:
     image: prom/prometheus:v3.17.0
     profiles: [observability]
     ports:
-      - "127.0.0.1:9090:9090"
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
 
   grafana:
     image: grafana/grafana:13.4.0
     profiles: [observability]
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
 
 volumes:
   qdrant_data:
