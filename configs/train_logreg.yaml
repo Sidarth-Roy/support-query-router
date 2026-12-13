@@ -1,0 +1,20 @@
+# Training config for the `logreg` classifier (SPEC 6.2, ticket T-301).
+# Run: uv run --group pipeline python -m travel_rag_router.training.train_logreg
+seed: 42
+registered_name: travel-router-logreg
+alias: challenger
+experiment: travel-router
+
+embedding:
+  model_name: BAAI/bge-small-en-v1.5
+  batch_size: 64
+
+logreg:
+  # C is chosen by macro F1 on bitext_val; ties go to the smaller C (stronger regularisation).
+  c_grid: [0.01, 0.1, 1.0, 10.0, 100.0]
+  class_weight: balanced
+  max_iter: 3000
+
+data:
+  train: data/processed/bitext_train.parquet
+  val: data/processed/bitext_val.parquet
