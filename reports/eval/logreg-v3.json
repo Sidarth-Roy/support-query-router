@@ -115,7 +115,7 @@
       "fallback_rate": 0.7422784810126583,
       "threshold": 1.0
     },
-    "sha256": "1b729b4dee504d8b4b3c29e0562a8a0981b7baba8e052b789fe77e1b36934f42"
+    "sha256": "9f209824a6b6daa6170a827a6dd4cbc535dab25b23083726227180a40c18d110"
   },
   "b77_val": {
     "n": 1492,
@@ -484,14 +484,14 @@
     "ece_realworld_plus_oos_calibrated": 0.015344483247250289
   },
   "latency": {
-    "single_p50_ms": 12.848049999774958,
-    "single_p95_ms": 22.77839999994739,
+    "single_p50_ms": 18.13525000034133,
+    "single_p95_ms": 30.29524500020668,
     "batch_size": 32,
-    "batch_p50_ms": 917.3731500000031,
-    "batch_p95_ms": 1910.199765000084,
+    "batch_p50_ms": 1145.4397500001505,
+    "batch_p95_ms": 2169.7152450001327,
     "n_single": 200,
     "n_batches": 30,
-    "batch_p50_per_query_ms": 28.667910937500096
+    "batch_p50_per_query_ms": 35.794992187504704
   },
   "targets": [
     {
@@ -564,8 +564,8 @@
     "registered_name": "support-router-logreg",
     "registered_version": "1",
     "train_run_id": "f3d7e1f186f441a98b53c6c770114edc",
-    "eval_run_id": "1d541e44fbcf41ef99c5eb2280ca1da2",
-    "git_sha": "ca7e299faaf5ea44528ab95ba7a1e700a9cf04f4",
+    "eval_run_id": "b8717f4d0117470fa72f19455a5bd0d3",
+    "git_sha": "990542048b89f5f585aecf101384537facba89ce",
     "embedding_model": "BAAI/bge-small-en-v1.5",
     "logreg_C": "100.0",
     "classes": [
@@ -591,12 +591,27 @@
       "data.realworld_test.md5": "e4ff4b449ed8ed5b7030b777a37c9015",
       "data.oos_dev.md5": "4fb132c36591bbb35afe5d904dc9e42a",
       "data.oos_test.md5": "5422b634d4c92669dd5425dac4449db9"
+    },
+    "train_data_md5": {
+      "data.b77_train.md5": "daddbc9009270a49619925edb401fb38",
+      "data.b77_val.md5": "8d3d5f2b5f239272b7ff5d43c4069390",
+      "data.oos_train.md5": "13b86933a2b00615d1b9164f3b1a2c3a"
     }
   },
   "comparison": {
     "name": "logreg-v2",
     "eval_run_id": "02974d30b6ac4acb9b6a9896d0f3c10e",
     "rows": [
+      {
+        "metric": "Training run",
+        "previous": "cc4f4ac7bb2b421c8f82699f4ee0b709",
+        "current": "f3d7e1f186f441a98b53c6c770114edc"
+      },
+      {
+        "metric": "C (chosen on b77_val)",
+        "previous": "10.0",
+        "current": "100.0"
+      },
       {
         "metric": "Macro F1, realworld_test",
         "previous": {
@@ -637,6 +652,11 @@
         }
       },
       {
+        "metric": "Routed precision, realworld_test only",
+        "previous": 0.9769094138543517,
+        "current": 0.9776833156216791
+      },
+      {
         "metric": "Fallback rate, realworld_test",
         "previous": {
           "estimate": 0.08485045513654099,
@@ -663,6 +683,11 @@
         }
       },
       {
+        "metric": "oos_test rows routed (share)",
+        "previous": 0.02905811623246493,
+        "current": 0.031062124248496994
+      },
+      {
         "metric": "Threshold t (fitted on dev)",
         "previous": 0.7142857142857143,
         "current": 0.7547169811320755
@@ -676,11 +701,26 @@
         "metric": "Routed precision on dev (fit)",
         "previous": 0.9767947788252357,
         "current": 0.9790007241129616
+      },
+      {
+        "metric": "oos_dev rows routed (share)",
+        "previous": 0.03,
+        "current": 0.010330578512396695
       }
     ],
-    "changed_data": [
-      "data.oos_dev.md5"
-    ]
+    "changed_eval_data": [
+      "`data.oos_dev.md5`"
+    ],
+    "changed_train_data": [
+      "`data.b77_train.md5` (not recorded in `logreg-v2`)",
+      "`data.b77_val.md5` (not recorded in `logreg-v2`)",
+      "`data.oos_train.md5` (not recorded in `logreg-v2`)"
+    ],
+    "oos_dev_changed": true,
+    "routed_precision_met": {
+      "previous": false,
+      "current": false
+    }
   },
   "alias": {
     "alias": "challenger",
