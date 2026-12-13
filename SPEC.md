@@ -219,19 +219,19 @@ All metrics on `realworld_test` are reported with 95% bootstrap confidence inter
 - **R12.3** SLOs (prod, 7-day window): error rate < 1%; p95 latency within N1 × 3 (free-tier CPU allowance).
 - **R12.4** No hosted alerting (ADR 0018). The weekly job (R12.5) fails, linking the runbook, when an SLO is missed or the fallback rate exceeds 2× its 7-day baseline.
 - **R12.5** Weekly drift job (GitHub Actions + Evidently) on logged queries vs the training reference: query length, embedding distribution, predicted-topic mix. Report committed under `reports/drift/`.
-- **R12.6** Retraining loop: low-confidence queries → jury consensus labels → `ml-auditor` sample check → appended as a new data version → retrain → E2 → `@challenger` → promotion through E4.
+- **R12.6** Retraining loop: low-confidence queries → jury consensus labels → manual sample audit → appended as a new data version → retrain → E2 → `@challenger` → promotion through E4.
 
 ## 13. Delivery process
 
-Built in small tickets following [CLAUDE.md](CLAUDE.md), with five owner gates:
+Built in small GitHub Issues and PRs following [CONTRIBUTING.md](CONTRIBUTING.md), with five owner gates:
 
 1. Approve this SPEC and each phase's ticket list.
-2. Create accounts and add keys (agents never handle credentials).
-3. Merge PRs (agents never merge).
+2. Create accounts and add keys.
+3. Merge PRs.
 4. Approve production deploys.
 5. Read each phase's learning note in `docs/learning/`.
 
-Phases (each ticket lists its own "done when" checks in `tickets/`):
+Phases (each GitHub Issue lists its own "done when" checks):
 
 | Phase | What | Done when |
 |---|---|---|

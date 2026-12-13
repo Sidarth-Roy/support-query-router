@@ -31,14 +31,9 @@ build/
 *.egg-info/
 
 # Tools and editors
-.claude/settings.local.json
-CLAUDE.local.md
 .vscode/
 .idea/
 .DS_Store
-
-# Claude Code agent worktrees
-.claude/worktrees/
 
 # Local MLflow store
 mlruns.db

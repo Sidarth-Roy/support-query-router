@@ -35,6 +35,6 @@ curl http://127.0.0.1:8000/healthz    # 5. {"status":"ok"}
 
 ## Links
 
-[SPEC.md](SPEC.md) (requirements) · [ADRs](docs/adr/README.md) · [tickets](tickets/README.md) · [costs](docs/costs.md) · [owner setup](docs/setup.md) · [CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md)
+[SPEC.md](SPEC.md) (requirements) · [ADRs](docs/adr/README.md) · [issues](https://github.com/Sidarth-Roy/support-query-router/issues) · [costs](docs/costs.md) · [owner setup](docs/setup.md) · [CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md)
 
 MIT licence. Datasets keep their own licences and are never committed.

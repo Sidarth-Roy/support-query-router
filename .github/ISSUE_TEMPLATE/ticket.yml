@@ -1,58 +1,12 @@
-name: Ticket
-description: A unit of work, mirroring tickets/TEMPLATE.md
+name: Task
+description: A unit of work
 title: "T-XXX: "
-labels: [ticket]
 body:
-  - type: dropdown
-    id: phase
-    attributes:
-      label: Phase
-      options: [P0, P1, P2, P3, P4, P5, P6, P7, P8]
-    validations:
-      required: true
-  - type: dropdown
-    id: lane
-    attributes:
-      label: Lane
-      options: [data, kb, models, serving, infra, obs, ci, agent, docs, shared]
-    validations:
-      required: true
-  - type: dropdown
-    id: owner
-    attributes:
-      label: Owner
-      options: [agent, owner]
-    validations:
-      required: true
-  - type: input
-    id: depends
-    attributes:
-      label: Depends on
-      placeholder: T-...
-  - type: dropdown
-    id: model
-    attributes:
-      label: Model
-      options: [sonnet, opus, haiku]
   - type: textarea
     id: goal
     attributes:
       label: Goal
-      description: One or two sentences on what exists after this ticket that did not before.
-    validations:
-      required: true
-  - type: textarea
-    id: files
-    attributes:
-      label: Files
-      description: Files created or changed. Stay inside the lane (CLAUDE.md).
-    validations:
-      required: true
-  - type: textarea
-    id: acceptance
-    attributes:
-      label: Acceptance tests
-      description: Tests or commands that prove it works. Write them first.
+      description: What exists after this that did not before.
     validations:
       required: true
   - type: textarea
@@ -66,4 +20,4 @@ body:
     id: notes
     attributes:
       label: Notes
-      description: SPEC requirements, ADRs and docs pages to read first.
+      description: Depends on, SPEC requirements and ADRs to read first.
