@@ -12,7 +12,7 @@ def _raw(**data: object) -> dict[str, object]:
     raw: dict[str, object] = {
         "seed": 1,
         "registered_name": "m",
-        "alias": "challenger",
+        "alias": "candidate",
         "experiment": "e",
         "embedding": {"model_name": "x", "batch_size": 8},
         "logreg": {"c_grid": [10.0, 0.1], "class_weight": "balanced", "max_iter": 10},
@@ -63,3 +63,9 @@ def test_train_accepts_one_or_many_files() -> None:
     assert [p.name for p in one.data.train] == ["bitext_train.parquet"]
     many = TrainConfig.model_validate(_raw(data={"train": ["a.parquet", "b.parquet"], "val": "v"}))
     assert [p.name for p in many.data.train] == ["a.parquet", "b.parquet"]
+
+
+def test_training_cannot_set_challenger() -> None:
+    """R6.2: only a passing eval moves @challenger."""
+    with pytest.raises(ValidationError):
+        TrainConfig.model_validate(_raw(alias="challenger"))

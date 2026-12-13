@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -76,7 +77,8 @@ class DataConfig(_Strict):
 class TrainConfig(_Strict):
     seed: int
     registered_name: str
-    alias: str
+    # R6.2: training registers @candidate only; @challenger is set by a passing eval.
+    alias: Literal["candidate"]
     experiment: str
     embedding: EmbeddingConfig
     logreg: LogregConfig
