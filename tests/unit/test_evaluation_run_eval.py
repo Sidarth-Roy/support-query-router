@@ -1,4 +1,8 @@
-"""End to end: train on synthetic data, then run the eval harness (fake embedder, temp MLflow)."""
+"""End to end: train on synthetic data, then run the eval harness (fake embedder, temp MLflow).
+
+Fixtures follow the SPEC v1.1 split names: b77_* + oos_train for training, realworld_dev +
+oos_dev for calibration and thresholds, realworld_test + oos_test for the report.
+"""
 
 import hashlib
 import json
@@ -15,9 +19,9 @@ from mlflow.tracking import MlflowClient
 from support_query_router.evaluation import run_eval
 from support_query_router.evaluation.report import fmt, render_report
 from support_query_router.evaluation.thresholds import load_threshold_entry
-from support_query_router.models.types import TOPICS
+from support_query_router.models.types import OUT_OF_SCOPE, TOPICS
 from support_query_router.training import train_logreg
-from support_query_router.training.config import TrainConfig
+from support_query_router.training.config import FrozenSplitError, TrainConfig
 from support_query_router.training.registry import ResolvedModel
 
 
@@ -29,15 +33,17 @@ class KeywordEmbedder:
         rows = []
         for text in texts:
             seed = int.from_bytes(hashlib.sha256(text.encode()).digest()[:4], "little")
-            v = np.random.default_rng(seed).normal(0, 0.5, len(TOPICS))
+            v = np.random.default_rng(seed).normal(0, 0.5, len(TOPICS) + 1)
             for i, topic in enumerate(TOPICS):
                 if topic.lower() in text.lower():
                     v[i] += 3.0
+            if "weather" in text:  # the out-of-scope direction
+                v[-1] += 3.0
             rows.append(v)
         return np.asarray(rows, dtype=np.float32)
 
 
-def _bitext(n: int, tag: str) -> pd.DataFrame:
+def _b77(n: int, tag: str) -> pd.DataFrame:
     return pd.DataFrame(
         [
             {"id": f"{tag}-{t}-{k}", "text": f"{t.lower()} {tag} {k}", "topic": t}
@@ -53,12 +59,12 @@ def _realworld(n: int, split: str, jury: int = 0) -> pd.DataFrame:
             "id": f"{split}-{t}-{k}",
             "text": f"real {t.lower()} question {split} {k}",
             "topic": t,
-            "source": "clinc150" if k % 2 else "tweets",
+            "source": "banking77",
             "label_source": "jury_consensus" if k < jury else "dataset_map",
             "split": split,
             "original_label": "x",
         }
-        for t in ("BAGGAGE", "FLIGHT")
+        for t in ("CARD_ORDER", "TOP_UP")
         for k in range(n)
     ]
     return pd.DataFrame(rows)
@@ -70,7 +76,7 @@ def _oos(n: int, split: str) -> pd.DataFrame:
             {
                 "id": f"{split}-{k}",
                 "text": f"what is the weather like {k} {split}",
-                "topic": None,
+                "topic": OUT_OF_SCOPE,
                 "source": "clinc150",
                 "label_source": "dataset_map",
                 "split": split,
@@ -87,9 +93,9 @@ def trained(tmp_path: Path) -> Iterator[tuple[Path, str]]:
     mlflow.set_tracking_uri(f"sqlite:///{(tmp_path / 'mlruns.db').as_posix()}")
     data = tmp_path / "processed"
     data.mkdir()
-    _bitext(10, "train").to_parquet(data / "bitext_train.parquet")
-    _bitext(3, "val").to_parquet(data / "bitext_val.parquet")
-    _bitext(3, "test").to_parquet(data / "bitext_test.parquet")
+    _b77(10, "train").to_parquet(data / "b77_train.parquet")
+    _oos(60, "oos_train").to_parquet(data / "oos_train.parquet")
+    _b77(3, "val").to_parquet(data / "b77_val.parquet")
     _realworld(60, "realworld_dev").to_parquet(data / "realworld_dev.parquet")
     _realworld(30, "realworld_test", jury=3).to_parquet(data / "realworld_test.parquet")
     _oos(40, "oos_dev").to_parquet(data / "oos_dev.parquet")
@@ -98,13 +104,13 @@ def trained(tmp_path: Path) -> Iterator[tuple[Path, str]]:
         {
             "seed": 42,
             "registered_name": "support-router-logreg",
-            "alias": "challenger",
+            "alias": "candidate",
             "experiment": "support-router",
             "embedding": {"model_name": "fake/keyword", "batch_size": 8},
             "logreg": {"c_grid": [1.0], "class_weight": "balanced", "max_iter": 500},
             "data": {
-                "train": str(data / "bitext_train.parquet"),
-                "val": str(data / "bitext_val.parquet"),
+                "train": [str(data / "b77_train.parquet"), str(data / "oos_train.parquet")],
+                "val": str(data / "b77_val.parquet"),
             },
         }
     )
@@ -129,17 +135,22 @@ def test_evaluate_writes_report_thresholds_and_mlflow(trained: tuple[Path, str])
         latency_batches=2,
         artifact_root=tmp / "art",
     )
-    res = run_eval.evaluate("models:/support-router-logreg@challenger", opts, KeywordEmbedder)
+    res = run_eval.evaluate("models:/support-router-logreg@candidate", opts, KeywordEmbedder)
 
     rw = res["realworld_test"]
-    assert rw["topics_measured"] == "2/11" and rw["macro_f1_labels"] == ["BAGGAGE", "FLIGHT"]
+    assert rw["topics_measured"] == "2/11" and rw["macro_f1_labels"] == ["CARD_ORDER", "TOP_UP"]
     assert rw["n"] == 54  # 6 jury rows excluded from the primary table (R5.12)
     assert res["realworld_test_jury"]["n"] == 6
     assert res["calibration"]["fitted_on"] == ["realworld_dev", "oos_dev"]
     assert res["threshold"]["qualified"]
     assert res["threshold"]["dev"]["precision"] >= 0.97
     assert res["routing_test"]["oos_fallback_rate"] > 0.5
-    assert {t["metric"] for t in res["targets"]} >= {"Macro F1, bitext_test"}
+    assert {t["metric"] for t in res["targets"]} >= {"Macro F1, realworld_test"}
+    assert res["routing_test"]["oos_predicted_out_of_scope"] > 0.5  # the OUT_OF_SCOPE class
+    assert set(res["splits"]) == set(run_eval.SPLITS)  # oos_train is never scored
+    alias = res["alias"]
+    assert alias["all_measurable_targets_met"] == run_eval.all_measurable_met(res["targets"])
+    assert alias["after"] == ("1" if alias["all_measurable_targets_met"] else alias["before"])
 
     entry = load_threshold_entry("logreg", tmp / "thresholds.yaml")
     assert entry["threshold"] == res["threshold"]["value"]
@@ -147,16 +158,18 @@ def test_evaluate_writes_report_thresholds_and_mlflow(trained: tuple[Path, str])
     assert set(entry["data_md5"]) == {"data.realworld_dev.md5", "data.oos_dev.md5"}
 
     md = (tmp / "eval" / "logreg-v1.md").read_text(encoding="utf-8")
-    assert res["meta"]["eval_run_id"] in md and "measured topics only (2/11)" in md
+    assert res["meta"]["eval_run_id"] in md and "Topics measured: 2/11" in md
+    assert "ADR 0014" in md and "Registry alias rule (R6.2)" in md
     assert json.loads((tmp / "eval" / "logreg-v1.json").read_text(encoding="utf-8"))["meta"]
-    assert len(list((tmp / "eval" / "logreg-v1").glob("*.png"))) == 4
+    assert len(list((tmp / "eval" / "logreg-v1").glob("*.png"))) == 3  # no bitext confusion
 
     client = MlflowClient()
     run = client.get_run(res["meta"]["eval_run_id"])
     assert run.data.tags["train_run_id"] == train_run
-    assert "realworld_test_macro_f1_measured" in run.data.metrics
+    assert "realworld_test_macro_f1" in run.data.metrics
+    assert "realworld_test_f1_TOP_UP" in run.data.metrics
     train = client.get_run(train_run)
-    assert "eval.bitext_test_macro_f1" in train.data.metrics
+    assert "eval.b77_val_macro_f1" in train.data.metrics
     assert train.data.tags["last_eval_run_id"] == res["meta"]["eval_run_id"]
 
 
@@ -188,9 +201,11 @@ def test_main_wires_arguments(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(run_eval, "evaluate", lambda uri, opts: seen.update(uri=uri, opts=opts))
     monkeypatch.setattr(run_eval.mlflow, "set_tracking_uri", lambda uri: seen.update(t=uri))
     monkeypatch.delenv("MLFLOW_TRACKING_URI", raising=False)
-    assert run_eval.main(["--model", "models:/m@a", "--no-latency", "--bootstrap", "5"]) == 0
+    args = ["--model", "models:/m@a", "--no-latency", "--bootstrap", "5"]
+    assert run_eval.main([*args, "--report-name", "logreg-v2", "--no-promote"]) == 0
     assert seen["uri"] == "models:/m@a" and seen["t"] == "sqlite:///mlruns.db"
     assert seen["opts"].latency is False and seen["opts"].n_bootstrap == 5
+    assert seen["opts"].report_name == "logreg-v2" and seen["opts"].promote is False
 
 
 def test_train_main_wires_arguments(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -200,3 +215,56 @@ def test_train_main_wires_arguments(monkeypatch: pytest.MonkeyPatch) -> None:
     repo = Path(__file__).resolve().parents[2]
     assert train_logreg.main(["--config", str(repo / "configs" / "train_logreg.yaml")]) == 0
     assert seen["c"].registered_name == "support-router-logreg"
+
+
+def test_alias_rule_and_report_guard(trained: tuple[Path, str]) -> None:
+    tmp, train_run = trained
+    client = MlflowClient()
+    resolved = run_eval.resolve_model("models:/support-router-logreg@candidate", client)
+    failed = run_eval.apply_alias_rule(client, resolved, passed=False, promote=True)
+    assert failed["before"] is None and failed["after"] is None  # @challenger left unchanged
+    assert "unchanged" in failed["action"]
+    held = run_eval.apply_alias_rule(client, resolved, passed=True, promote=False)
+    assert held["after"] is None
+    passed = run_eval.apply_alias_rule(client, resolved, passed=True, promote=True)
+    assert passed["after"] == resolved.version
+    again = run_eval.apply_alias_rule(client, resolved, passed=False, promote=True)
+    assert again["before"] == again["after"] == resolved.version  # a fail never moves it
+
+    report = tmp / "logreg-v1.json"
+    report.write_text(json.dumps({"meta": {"train_run_id": "someone-else"}}), encoding="utf-8")
+    with pytest.raises(run_eval.ReportExists, match="--report-name"):
+        run_eval._guard_report(report, train_run, force=False)
+    run_eval._guard_report(report, train_run, force=True)
+    report.write_text(json.dumps({"meta": {"train_run_id": train_run}}), encoding="utf-8")
+    run_eval._guard_report(report, train_run, force=False)
+
+
+def test_fit_routing_refuses_test_splits() -> None:
+    logits = np.zeros((2, 3))
+    s = run_eval.Scored(pd.DataFrame({"x": [1, 2]}), logits, ["A", "B"], ["A", "A"],
+                        np.array([True, False]))  # fmt: skip
+    with pytest.raises(FrozenSplitError, match="realworld_test"):
+        run_eval.fit_routing({"realworld_dev": s, "realworld_test": s}, folds=2, seed=0)
+    with pytest.raises(FrozenSplitError, match="oos_test"):
+        run_eval.fit_routing({"oos_test": s}, folds=2, seed=0)
+
+
+def test_targets_cover_spec_10_1_and_gate_on_measurable_ones() -> None:
+    res: dict[str, Any] = {
+        "realworld_test": {"macro_f1": 0.9, "ece_calibrated": 0.02, "topics_measured": "11/11"},
+        "routing_test": {
+            "realworld_plus_oos": {"precision": 0.98},
+            "realworld_fallback_rate": 0.1,
+            "oos_fallback_rate": 0.95,
+        },
+    }
+    rows = run_eval.targets(res)
+    assert len(rows) == 8 and sum(r["met"] is None for r in rows) == 3
+    assert run_eval.all_measurable_met(rows)
+    res["routing_test"]["realworld_plus_oos"]["precision"] = 0.96
+    assert not run_eval.all_measurable_met(run_eval.targets(res))
+    res["routing_test"]["realworld_plus_oos"]["precision"] = float("nan")
+    assert not run_eval.all_measurable_met(run_eval.targets(res))
+    assert not run_eval.all_measurable_met([])
+    assert run_eval.truth_labels(pd.DataFrame({"topic": [None]}), "oos_dev") == [OUT_OF_SCOPE]

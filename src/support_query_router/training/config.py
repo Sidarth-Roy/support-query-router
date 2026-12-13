@@ -33,17 +33,44 @@ class LogregConfig(_Strict):
         return sorted(value)
 
 
+class FrozenSplitError(ValueError):
+    """A frozen *_test split was about to feed training, tuning or calibration (SPEC R5.5)."""
+
+
+def is_test_split(path: Path) -> bool:
+    return "_test" in Path(path).name
+
+
+def refuse_test_split(path: Path) -> Path:
+    if is_test_split(path):
+        raise FrozenSplitError(f"{path} is a frozen test split and cannot be used for training")
+    return path
+
+
 class DataConfig(_Strict):
-    train: Path
+    """Training data (SPEC 6.2): `train` files are concatenated (b77_train + oos_train);
+    `val` (b77_val) is used only to choose C."""
+
+    train: list[Path] = Field(min_length=1)
     val: Path
 
-    @field_validator("train", "val")
+    @field_validator("train", mode="before")
     @classmethod
-    def _never_a_test_split(cls, value: Path) -> Path:
+    def _one_or_many(cls, value: object) -> object:
+        return [value] if isinstance(value, str | Path) else value
+
+    @field_validator("train")
+    @classmethod
+    def _train_never_a_test_split(cls, value: list[Path]) -> list[Path]:
         """SPEC R5.5: a frozen *_test split can never feed training or tuning."""
-        if "_test" in value.name:
-            raise ValueError(f"{value} is a frozen test split and cannot be used for training")
+        for path in value:
+            refuse_test_split(path)
         return value
+
+    @field_validator("val")
+    @classmethod
+    def _val_never_a_test_split(cls, value: Path) -> Path:
+        return refuse_test_split(value)
 
 
 class TrainConfig(_Strict):

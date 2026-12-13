@@ -10,7 +10,7 @@ import numpy.typing as npt
 
 from support_query_router.features.embeddings import Embedder
 from support_query_router.models.calibration import Calibrator, IdentityCalibrator
-from support_query_router.models.types import Prediction, Topic
+from support_query_router.models.types import Label, Prediction
 
 NAME = "logreg"
 REGISTERED_NAME = "support-router-logreg"
@@ -19,7 +19,8 @@ REGISTERED_NAME = "support-router-logreg"
 class LogregClassifier:
     """Implements the Classifier protocol around a fitted LogisticRegression.
 
-    `clf.classes_` holds topic names; `calibrator` maps logits to the top-label confidence.
+    `clf.classes_` holds label names (the topics, plus OUT_OF_SCOPE when the model was trained
+    with out-of-scope examples, ADR 0015); `calibrator` maps logits to the top-label confidence.
     """
 
     def __init__(
@@ -33,7 +34,7 @@ class LogregClassifier:
         self.clf = clf
         self.version = version
         self.calibrator: Calibrator = calibrator or IdentityCalibrator()
-        self.classes = [Topic(str(c)) for c in clf.classes_]
+        self.classes = [Label(str(c)) for c in clf.classes_]
 
     def logits_from_embeddings(self, vectors: npt.ArrayLike) -> npt.NDArray[np.float64]:
         out: npt.NDArray[np.float64] = np.asarray(

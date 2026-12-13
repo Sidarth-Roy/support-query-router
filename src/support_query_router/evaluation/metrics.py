@@ -129,13 +129,27 @@ class RoutingStats:
         return self.routed_correct / self.routed if self.routed else float("nan")
 
 
+def _routable_mask(n: int, routable: npt.ArrayLike | None) -> BoolArray:
+    if routable is None:
+        return np.ones(n, dtype=bool)
+    mask = np.asarray(routable, dtype=bool)
+    if mask.shape != (n,):
+        raise ValueError("routable must have one entry per row")
+    return mask
+
+
 def routing_stats(
-    confidence: npt.ArrayLike, correct: npt.ArrayLike, threshold: float
+    confidence: npt.ArrayLike,
+    correct: npt.ArrayLike,
+    threshold: float,
+    routable: npt.ArrayLike | None = None,
 ) -> RoutingStats:
-    """`routed = confidence >= threshold` (R6.6); out-of-scope rows must arrive as incorrect."""
+    """R6.6: `routed = routable and confidence >= threshold`, where `routable` is False for
+    rows predicted OUT_OF_SCOPE (R4.2). Out-of-scope rows must arrive as incorrect, so they
+    count as wrong whenever they are routed (R6.5)."""
     conf = np.asarray(confidence, dtype=np.float64)
     corr = np.asarray(correct, dtype=bool)
-    routed = conf >= threshold
+    routed = _routable_mask(conf.size, routable) & (conf >= threshold)
     return RoutingStats(
         threshold=float(threshold),
         n=int(conf.size),
@@ -145,15 +159,19 @@ def routing_stats(
 
 
 def best_supported(
-    confidence: npt.ArrayLike, correct: npt.ArrayLike, min_routed: int = MIN_ROUTED
+    confidence: npt.ArrayLike,
+    correct: npt.ArrayLike,
+    min_routed: int = MIN_ROUTED,
+    routable: npt.ArrayLike | None = None,
 ) -> RoutingStats | None:
     """Diagnostic: the threshold with the highest routed precision among those routing at
     least `min_routed` rows (ties: more rows routed). None when no threshold has that support."""
     conf = np.asarray(confidence, dtype=np.float64)
     corr = np.asarray(correct, dtype=bool)
+    mask = _routable_mask(conf.size, routable)
     best: RoutingStats | None = None
-    for t in np.unique(conf):
-        stats = routing_stats(conf, corr, float(t))
+    for t in np.unique(conf[mask]):
+        stats = routing_stats(conf, corr, float(t), mask)
         if stats.routed < min_routed:
             continue
         if best is None or (stats.precision, stats.routed) > (best.precision, best.routed):
@@ -174,19 +192,25 @@ def select_threshold(
     correct: npt.ArrayLike,
     target_precision: float = TARGET_PRECISION,
     min_routed: int = MIN_ROUTED,
+    routable: npt.ArrayLike | None = None,
 ) -> ThresholdChoice:
     """SPEC R6.5 on dev data.
 
     t is the smallest candidate such that every t' >= t routing at least `min_routed` rows has
-    routed precision >= target. Candidates are the observed confidences: the routed set only
+    routed precision >= target. Rows with `routable` False (predicted OUT_OF_SCOPE) are never
+    routed, whatever t is. Candidates are the confidences of routable rows: the routed set only
     changes at those values, so checking them covers every real t'. The chosen t must itself
     route at least `min_routed` rows (minimum support), otherwise no t qualifies and t = 1.0.
     """
-    conf = np.asarray(confidence, dtype=np.float64)
-    corr = np.asarray(correct, dtype=bool)
+    conf_all = np.asarray(confidence, dtype=np.float64)
+    corr_all = np.asarray(correct, dtype=bool)
+    mask = _routable_mask(conf_all.size, routable)
+    conf, corr = conf_all[mask], corr_all[mask]
     candidates = np.unique(conf)  # ascending
     if candidates.size == 0:
-        return ThresholdChoice(1.0, False, routing_stats(conf, corr, 1.0), "no dev rows")
+        return ThresholdChoice(
+            1.0, False, routing_stats(conf_all, corr_all, 1.0, mask), "no routable dev rows"
+        )
     # Rows routed at candidate c are the first n_routed(c) rows in descending confidence order.
     cum_correct = np.cumsum(corr[np.argsort(-conf, kind="stable")])
     n_routed = conf.size - np.searchsorted(np.sort(conf), candidates, side="left")
@@ -198,11 +222,13 @@ def select_threshold(
         return ThresholdChoice(
             1.0,
             False,
-            routing_stats(conf, corr, 1.0),
+            routing_stats(conf_all, corr_all, 1.0, mask),
             f"no threshold routes >= {min_routed} dev rows at precision >= {target_precision}",
         )
     t = float(candidates[start])
-    return ThresholdChoice(t, True, routing_stats(conf, corr, t), "R6.5 rule satisfied")
+    return ThresholdChoice(
+        t, True, routing_stats(conf_all, corr_all, t, mask), "R6.5 rule satisfied"
+    )
 
 
 # --- bootstrap ------------------------------------------------------------------------------
