@@ -6,7 +6,7 @@
 
 > Badge URLs use the placeholder `<github-user>` until the repo owner's GitHub username is set (SPEC D1, resolved in T-002). The CI workflow arrives with T-102.
 
-Routes airline support questions to the right policy documents before RAG retrieval. A classifier labels each question with one of 11 topics (baggage, refund, check-in and so on). Vector search is filtered to that topic only when the classifier is confident; otherwise it searches everything, so a wrong guess cannot hide the right document.
+Routes customer-support questions for a retail bank (Banking77, real customer queries) to the right help documents before RAG retrieval. A classifier labels each question with one of 11 topics (card payments, transfers, top-ups and so on) or OUT_OF_SCOPE. Vector search is filtered to that topic only when the classifier is confident; otherwise it searches everything, so a wrong guess cannot hide the right document.
 
 The project compares three classifiers behind one FastAPI service (logistic regression on embeddings, an int8 ONNX DistilBERT, and a Groq LLM) on accuracy, calibration, latency and cost, and measures whether routing improves retrieval. It is built by Claude Code agents under owner-approved gates, and runs on free tiers only (no credit card).
 
@@ -16,7 +16,7 @@ The project compares three classifiers behind one FastAPI service (logistic regr
 
 ```mermaid
 flowchart LR
-    U[Traveller question] --> API[FastAPI /v1/classify]
+    U[Customer question] --> API[FastAPI /v1/classify]
     API --> C{Classifier<br/>LR / ONNX encoder / LLM}
     C -->|confidence >= threshold| F[Filtered vector search<br/>topic = predicted]
     C -->|confidence < threshold| N[Unfiltered vector search]
