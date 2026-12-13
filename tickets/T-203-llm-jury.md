@@ -7,6 +7,8 @@
 - Model: opus
 - Status: blocked
 
+> **SPEC v1.1 (ADR 0014):** the domain is now retail banking (Banking77). Re-scope this ticket against SPEC v1.1 before starting: the jury audits a sample of Banking77 labels and labels low-confidence production queries (R5.8).
+
 ## Goal
 Ambiguous rows get `jury_consensus` labels from two model families, cached on disk (SPEC R5.8–R5.10, D2).
 

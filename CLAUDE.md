@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Project
-support-query-router: classifies airline support questions into 11 topics before
+support-query-router: classifies bank customer-support questions (Banking77) into 11 topics before
 RAG retrieval, with a confidence fallback to unfiltered search. Three classifiers
 (logreg on embeddings, ONNX int8 DistilBERT, Groq LLM) behind one FastAPI service.
 SPEC.md is the source of truth. PLAN.md is background. Tickets live in tickets/.

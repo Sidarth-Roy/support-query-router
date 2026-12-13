@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Version | 1.0 |
-| Date | 2026-12-12 |
+| Version | 1.1 |
+| Date | 2026-12-13 |
 | Owner | Sidarth Roy |
-| Status | Approved (gate 1, 2026-12-13) |
+| Status | Approved (gate 1, 2026-12-13); v1.1 domain switch approved by owner 2026-12-13 (ADR 0014) |
 | Background and rationale | [PLAN.md](PLAN.md) and [docs/adr/](docs/adr/) |
 
 This file is the **source of truth** for requirements. If PLAN.md, a ticket or an ADR disagrees with it, this file wins until it is changed in a reviewed PR. Words in **MUST / SHOULD / MAY** follow RFC 2119.
@@ -14,7 +14,7 @@ This file is the **source of truth** for requirements. If PLAN.md, a ticket or a
 
 ## 1. Purpose
 
-Airline support questions are routed to the right policy documents before retrieval. A classifier assigns each query one of 11 topics. Vector search is filtered to that topic only when the classifier is confident; otherwise it searches everything. The project shows the full ML lifecycle on free infrastructure and is built by Claude Code agents.
+Customer-support questions to a retail bank are routed to the right help documents before retrieval. A classifier assigns each query one of 11 topics, or `OUT_OF_SCOPE`. Vector search is filtered to that topic only when the classifier is confident; otherwise it searches everything. The project shows the full ML lifecycle on free infrastructure and is built by Claude Code agents.
 
 ## 2. Scope
 
@@ -36,32 +36,32 @@ Airline support questions are routed to the right policy documents before retrie
 
 | Actor | Use case |
 |---|---|
-| Traveller (via a RAG app) | Asks a question; gets an answer grounded in the right policy chunks |
+| Bank customer (via a RAG app) | Asks a question; gets an answer grounded in the right help-centre chunks |
 | RAG service | Calls `/v1/search` (or `/v1/classify` then its own search) |
 | Reviewer / interviewer | Opens the demo UI, reads the README results, clones and runs it |
 | Owner | Approves gates; promotes models; reads dashboards and learning notes |
 
 ## 4. Topic taxonomy
 
-The routing label is one of 11 topics, taken from the Bitext travel categories. Topics are assigned **per intent** in `configs/taxonomy.yaml`, never from the dataset's category column, so every intent has exactly one topic (ADR 0011).
+The routing label is one of 11 topics grouping the 77 Banking77 intents. Topics are assigned **per intent** in `configs/taxonomy.yaml`, so every intent has exactly one topic (ADR 0011, ADR 0014). Intent names are written exactly as in the dataset (including `Refund_not_showing_up` and `reverted_card_payment?`).
 
-| Topic | Bitext intents |
+| Topic | Banking77 intents |
 |---|---|
-| BAGGAGE | check_baggage_allowance |
-| BOARDING_PASS | get_boarding_pass, print_boarding_pass |
-| CANCELLATION_FEE | check_cancellation_fee |
-| CHECK_IN | check_in |
-| CONTACT | human_agent |
-| FLIGHT | book_flight, cancel_flight, change_flight, check_flight_insurance_coverage, check_flight_offers, check_flight_prices, check_flight_reservation, check_flight_status, purchase_flight_insurance, search_flight, search_flight_insurance |
-| PRICES | check_trip_prices |
-| REFUND | get_refund |
-| SEAT | change_seat, choose_seat |
-| TIME | check_arrival_time, check_departure_time |
-| TRIP | book_trip, cancel_trip, change_trip, check_trip_details, check_trip_insurance_coverage, check_trip_offers, check_trip_plan, purchase_trip_insurance, search_trip, search_trip_insurance |
+| ACCOUNT | balance_not_updated_after_cheque_or_cash_deposit, country_support, edit_personal_details, terminate_account |
+| CARD_ORDER | activate_my_card, card_about_to_expire, card_arrival, card_delivery_estimate, card_linking, disposable_card_limits, get_disposable_virtual_card, get_physical_card, getting_spare_card, getting_virtual_card, order_physical_card, visa_or_mastercard |
+| CARD_PAYMENTS | apple_pay_or_google_pay, card_payment_not_recognised, declined_card_payment, direct_debit_payment_not_recognised, pending_card_payment, reverted_card_payment?, transaction_charged_twice |
+| CARD_PROBLEMS | card_acceptance, card_not_working, card_swallowed, contactless_not_working, virtual_card_not_working |
+| CASH_ATM | atm_support, cash_withdrawal_charge, cash_withdrawal_not_recognised, declined_cash_withdrawal, pending_cash_withdrawal, wrong_amount_of_cash_received, wrong_exchange_rate_for_cash_withdrawal |
+| FEES_EXCHANGE | card_payment_fee_charged, card_payment_wrong_exchange_rate, exchange_charge, exchange_rate, exchange_via_app, extra_charge_on_statement, fiat_currency_support, supported_cards_and_currencies |
+| IDENTITY | age_limit, unable_to_verify_identity, verify_my_identity, verify_source_of_funds, why_verify_identity |
+| REFUNDS | Refund_not_showing_up, request_refund |
+| SECURITY | change_pin, compromised_card, lost_or_stolen_card, lost_or_stolen_phone, passcode_forgotten, pin_blocked |
+| TOP_UP | automatic_top_up, pending_top_up, top_up_by_bank_transfer_charge, top_up_by_card_charge, top_up_by_cash_or_cheque, top_up_failed, top_up_limits, top_up_reverted, topping_up_by_card, verify_top_up |
+| TRANSFERS | balance_not_updated_after_bank_transfer, beneficiary_not_allowed, cancel_transfer, declined_transfer, failed_transfer, pending_transfer, receiving_money, transfer_fee_charged, transfer_into_account, transfer_not_received_by_recipient, transfer_timing |
 
-- **R4.1** The taxonomy file MUST be validated in CI: 33 intents, 11 topics, every intent mapped exactly once.
-- **R4.2** There is no out-of-scope class at training time. Out-of-scope handling is done by the confidence threshold (section 6.4).
-- **R4.3** The intent lists above MUST be checked against the downloaded dataset in T-201 (P2). If they differ, the dataset wins and this table is updated in the same PR.
+- **R4.1** The taxonomy file MUST be validated in CI: 77 intents, 11 topics, every intent mapped exactly once, plus the reserved label `OUT_OF_SCOPE`.
+- **R4.2** Classifiers MAY have an explicit `OUT_OF_SCOPE` class trained on out-of-scope examples (R6.4). A prediction of `OUT_OF_SCOPE` always falls back, whatever its confidence. The confidence threshold (section 6.4) still applies to the 11 topics.
+- **R4.3** The intent lists above MUST be checked against the downloaded dataset in the data ticket. If they differ, the dataset wins and this table is updated in the same PR.
 
 ## 5. Data
 
@@ -69,10 +69,11 @@ The routing label is one of 11 topics, taken from the Bitext travel categories. 
 
 | Source | Use | Licence | In git? |
 |---|---|---|---|
-| [Bitext travel](https://huggingface.co/datasets/bitext/Bitext-travel-llm-chatbot-training-dataset) (31,658 rows, synthetic) | Train / val / test | CDLA-Sharing 1.0 | No, pulled by DVC |
-| [CLINC150](https://archive.ics.uci.edu/dataset/570/clinc150) travel domain + `oos` | Real-world and out-of-scope test sets | CC BY (3.0 or 4.0; confirm in T-201) | No |
-| [Twitter US Airline Sentiment](https://huggingface.co/datasets/osanseviero/twitter-airline-sentiment) | Real-world test set | CC BY-NC-SA 4.0 | No |
-| Northwind Air knowledge base (LLM-drafted, fictional airline) | Retrieval corpus | MIT (ours) | Yes, `kb/` |
+| [Banking77](https://huggingface.co/datasets/PolyAI/banking77) (13,083 real customer queries, 77 intents) | Train / val / dev from its train split; `realworld_test` = its test split | CC BY 4.0 | No, pulled by DVC |
+| [CLINC150](https://huggingface.co/datasets/clinc/clinc_oos) `plus` | `oos` rows: out-of-scope dev/test sets and `OUT_OF_SCOPE` training examples; in-domain intents from non-banking domains: extra `OUT_OF_SCOPE` training examples | CC BY 3.0 | No |
+| Northwind Bank knowledge base (LLM-drafted, fictional bank) | Retrieval corpus | MIT (ours) | Yes, `kb/` |
+
+The airline pipeline of v1.0 (Bitext travel, airline tweets) is kept as a legacy, non-default pipeline so that `reports/eval/logreg-v1.md` stays reproducible (ADR 0014).
 
 - **R5.1** No raw or processed dataset file MAY be committed to git. CI MUST fail if a file under `data/` is tracked by git.
 - **R5.2** Every source MUST be pinned to an exact revision (Hugging Face commit hash or file checksum) in `params.yaml`.
@@ -82,7 +83,7 @@ The routing label is one of 11 topics, taken from the Bitext travel categories. 
 `ingest → map_taxonomy → dedupe → validate → split → build_eval_sets`
 
 - **R5.4** `dvc repro` on a fresh clone MUST reproduce identical output hashes. Fixed seed: `42`.
-- **R5.5** Bitext split: 70 / 15 / 15 (train / val / test), stratified by intent, **grouped** by near-duplicate cluster (R5.6) so a cluster never spans two splits. All `*_test` sets are **frozen**: they MUST NOT be used for training, tuning, calibration, threshold selection or model selection.
+- **R5.5** Banking77's train split is split 70 / 15 / 15 into `b77_train` / `b77_val` / `realworld_dev`, stratified by intent and **grouped** by near-duplicate cluster (R5.6). Banking77's own test split is `realworld_test`. Rows of the train split that are near-duplicates of any test row are dropped, so no cluster spans train and test. All `*_test` sets are **frozen**: they MUST NOT be used for training, tuning, calibration, threshold selection or model selection.
 - **R5.6** Dedupe exact duplicates on normalised text (lowercase, collapse whitespace, strip punctuation). Then cluster near-duplicates with MinHash LSH (Jaccard ≥ 0.9 on word 3-shingles) and use the cluster ID as the split group. Done when no near-duplicate pair spans two splits (checked by the same LSH index).
 - **R5.7** Pandera schemas at every stage boundary: non-empty text ≤ 512 characters, label in taxonomy, unique IDs. A violation MUST fail the stage with a message naming the rule and the offending row IDs.
 
@@ -90,17 +91,19 @@ The routing label is one of 11 topics, taken from the Bitext travel categories. 
 
 | Set | Content | Label source |
 |---|---|---|
-| `bitext_val`, `bitext_test` | Bitext splits (R5.5) | Dataset labels → taxonomy |
-| `realworld_dev`, `realworld_test` | CLINC150 travel queries + airline tweets | Dataset labels → `configs/label_maps/*.yaml`; ambiguous mappings → LLM jury |
-| `oos_dev`, `oos_test` | CLINC150 `oos` + travel intents with no topic (e.g. visa, plug type) | By construction: expected outcome is fallback |
+| `b77_val` | Banking77 train split, 15% (R5.5) | Dataset labels → taxonomy |
+| `realworld_dev` | Banking77 train split, 15% (R5.5) | Dataset labels → taxonomy |
+| `realworld_test` | Banking77 test split (3,080 rows, all 77 intents) | Dataset labels → taxonomy |
+| `oos_dev`, `oos_test` | CLINC150 `oos` rows from CLINC's own val / test splits | By construction: expected outcome is fallback |
+| `oos_train` | CLINC150 `oos` train rows + in-domain train rows of non-banking CLINC domains (a fixed list in `configs/label_maps/clinc_oos.yaml`) | By construction: `OUT_OF_SCOPE` |
 
-The real-world and out-of-scope data is split **dev / test**: CLINC150 rows follow CLINC's own val / test splits, and tweets are split 40 / 60, stratified by topic and grouped by near-duplicate cluster. `*_dev` sets exist so calibration and thresholds are fitted on real-style text without touching a test set (R6.5). CLINC150's train split is not used.
+`b77_val` is for model selection (e.g. `C`, early stopping); `realworld_dev` + `oos_dev` are for calibration and threshold selection (R6.5, ADR 0012). CLINC150 intents from the banking and credit-card domains are never used as out-of-scope examples, because they overlap the topics.
 
-- **R5.8** The LLM jury uses two models from different families (Groq-hosted Llama and Google Gemini), temperature 0, a fixed versioned prompt and a JSON schema. A row is kept only if both models return the same topic. Every row stores `label_source ∈ {dataset_map, jury_consensus}`.
+- **R5.8** The LLM jury uses two models from different families (Groq-hosted Llama and Google Gemini), temperature 0, a fixed versioned prompt and a JSON schema; a judgement counts only if both models agree. In v1.1 the jury is used for (a) a label-noise audit of a sample of Banking77 rows, reported in the dataset card, and (b) labelling low-confidence production queries in the retraining loop (R12.6). Every row stores `label_source ∈ {dataset_map, jury_consensus}`.
 - **R5.9** Jury responses MUST be cached on disk keyed by (model, prompt version, text hash), so reruns make no API calls.
-- **R5.10** The dataset card MUST report jury agreement rate, rows kept per source and per topic, and the result of an `ml-auditor` audit of 200 randomly sampled `realworld` rows. Target: fewer than 5% judged wrong.
-- **R5.11** `realworld_test` MUST contain at least 300 rows and `realworld_dev` at least 200. Per-topic counts are reported; topics with fewer than 10 test rows are listed in the dataset card as "not measured".
-- **R5.12** Fair comparison: the primary comparison table (G2) uses only `label_source = dataset_map` rows, so all three classifiers, including `llm`, are scored on identical rows that no juror labelled. Jury-labelled rows are reported in a second table for `logreg` and `encoder` only.
+- **R5.10** The dataset card MUST report rows per split and per topic, the jury audit result, and an `ml-auditor` audit of 200 randomly sampled `realworld_test` rows. Target: fewer than 5% judged wrong.
+- **R5.11** `realworld_test` MUST contain at least 300 rows and `realworld_dev` at least 200, and every topic MUST have at least 50 `realworld_test` rows. Per-topic counts are reported in the dataset card.
+- **R5.12** Fair comparison: the primary comparison table (G2) uses only `label_source = dataset_map` rows, so all three classifiers, including `llm`, are scored on identical rows that no juror labelled. Any jury-labelled rows are reported in a second table for `logreg` and `encoder` only.
 
 ## 6. Models
 
@@ -120,8 +123,8 @@ class Classifier(Protocol):
 
 | Name | Spec |
 |---|---|
-| `logreg` | `BAAI/bge-small-en-v1.5` embeddings via FastEmbed → scikit-learn `LogisticRegression` (class-weighted), `C` tuned on `bitext_val`. Serialised with skops or joblib plus a hash check |
-| `encoder` | `distilbert-base-uncased` fine-tuned with HF Trainer on Kaggle GPU, early stopping on `bitext_val` macro F1, exported to ONNX and dynamically quantised to int8 |
+| `logreg` | `BAAI/bge-small-en-v1.5` embeddings via FastEmbed → scikit-learn `LogisticRegression` (class-weighted), `C` tuned on `b77_val`; trained on `b77_train` + `oos_train` with an `OUT_OF_SCOPE` class. Serialised with skops or joblib plus a hash check |
+| `encoder` | `distilbert-base-uncased` fine-tuned with HF Trainer on Kaggle GPU, early stopping on `b77_val` macro F1, same training data and `OUT_OF_SCOPE` class as `logreg`, exported to ONNX and dynamically quantised to int8 |
 | `llm` | Groq chat model with JSON-schema output `{topic, confidence}` (self-reported, 0–1), few-shot prompt in `prompts/classify_vN.md`. **Total deadline 3 s** per request, including one retry with backoff. On error or deadline it returns no prediction (R8.2 says what the endpoints do then) |
 
 **Calibration (all three models):** fitted on `realworld_dev` + `oos_dev`, never on a test set. For `logreg` and `encoder`, choose between temperature scaling, sigmoid and isotonic by 5-fold cross-validated ECE within the dev set. For `llm`, map its self-reported confidence through isotonic regression fitted the same way. Calibration needs no extra LLM calls beyond scoring the dev set (about 500 rows; cached, R5.9).
@@ -131,15 +134,15 @@ class Classifier(Protocol):
 - **R6.3** Every registered version MUST have a model card in `docs/model-cards/` (data, config, metrics vs champion and baseline, limits, intended use).
 
 ### 6.3 Out-of-scope behaviour
-- **R6.4** No classifier is trained on out-of-scope data. Out-of-scope queries are expected to get low confidence and fall back.
+- **R6.4** `logreg` and `encoder` are trained with an explicit `OUT_OF_SCOPE` class on `oos_train` (ADR 0015). The `llm` prompt lists `OUT_OF_SCOPE` as an allowed answer. A query is routed only if the predicted label is a topic and its confidence meets the threshold; `oos_dev` / `oos_test` rows are never used for training.
 
 ### 6.4 Confidence threshold
-- **R6.5** Each model has its own threshold `t` in `configs/thresholds.yaml`, chosen on `realworld_dev` + `oos_dev` (out-of-scope rows count as wrong when routed). `t` is the smallest value such that, for every `t' ≥ t` with at least 50 routed rows, precision of routed predictions is ≥ 0.97. If no `t` qualifies, `t = 1.0` (always fall back) and the model fails the routed-precision target. The threshold is then reported on the test sets, never re-tuned.
-- **R6.6** `routed = confidence >= threshold`. If not routed, search runs unfiltered.
+- **R6.5** Each model has its own threshold `t` in `configs/thresholds.yaml`, chosen on `realworld_dev` + `oos_dev` (out-of-scope rows count as wrong when routed; rows predicted `OUT_OF_SCOPE` are never routed). The chosen `t` itself MUST route at least 50 dev rows. `t` is the smallest value such that, for every `t' ≥ t` with at least 50 routed rows, precision of routed predictions is ≥ 0.97. If no `t` qualifies, `t = 1.0` (always fall back) and the model fails the routed-precision target. The threshold is then reported on the test sets, never re-tuned.
+- **R6.6** `routed = (label != OUT_OF_SCOPE) and (confidence >= threshold)`. If not routed, search runs unfiltered.
 
 ## 7. Retrieval
 
-- **R7.1** Knowledge base: ~300 Markdown chunks in `kb/<TOPIC>/*.md` with front matter `id, topic, title, version`. Each chunk 80–250 words, one topic, about the fictional airline "Northwind Air". No real airline names.
+- **R7.1** Knowledge base: ~300 Markdown chunks in `kb/<TOPIC>/*.md` with front matter `id, topic, title, version`. Each chunk 80–250 words, one topic, about the fictional bank "Northwind Bank". No real bank names.
 - **R7.2** KB quality checks (automated, in CI): front matter valid, topic in taxonomy, length bounds, no duplicate IDs, a banned-names list. The LLM-judge review (one topic, no contradictions) runs in the KB pipeline and its report is committed.
 - **R7.3** Index: Qdrant collection `kb`, 384-d cosine vectors from the same embedding model, payload `{topic, chunk_id, title}`, payload index on `topic`.
 - **R7.4** Gold relevance: (a) *by construction*, an LLM writes 3–5 questions per chunk (`kb_questions` set); (b) for `realworld_test`, the LLM jury marks relevant chunks among the top 20 unfiltered results, keeping unanimous judgements only.
@@ -185,7 +188,6 @@ Base path `/v1`. JSON only. Auth: header `X-API-Key` on `/v1/*`; health and metr
 
 | Metric | Target |
 |---|---|
-| Macro F1, `bitext_test` | `logreg` ≥ 0.95 |
 | Macro F1, `realworld_test` | `logreg` ≥ 0.80; `encoder` ≥ `logreg` + 0.03 |
 | ECE, `realworld_test`, after calibration | ≤ 0.05 |
 | Routed precision at threshold, `realworld_test` + `oos_test` | ≥ 0.97 (fitted on dev, R6.5; reported on test) |
@@ -199,7 +201,7 @@ All metrics on `realworld_test` are reported with 95% bootstrap confidence inter
 ### 10.2 Gates
 - **E1. CI gate (every PR):** lint, types, tests, coverage, security scans, OpenAPI snapshot, taxonomy and KB checks, no data files in git. PR CI never calls a live LLM API: LLM calls are replayed from recorded responses committed under `tests/cassettes/` (no secrets in them). Live LLM checks run nightly and on push to `main`.
 - **E2. Eval gate (any PR that changes a model, prompt, threshold or data):** the candidate is blocked if (a) macro F1 on `realworld_test` is below champion − 0.01, or (b) for any topic with **≥ 50** test rows, its F1 drops by more than 0.05, or (c) ECE rises above 0.05. Topics with fewer rows are reported but do not block.
-- **E3. Prompt regression:** a golden set of 50 queries runs on every change under `prompts/`. They are drawn from `bitext_val` and `realworld_dev` rows with `label_source = dataset_map` (no hand labels, no test rows). In PR CI it replays recorded responses for unchanged prompts; a changed prompt is run live by the nightly job before merge. Any regression blocks the merge.
+- **E3. Prompt regression:** a golden set of 50 queries runs on every change under `prompts/`. They are drawn from `b77_val` and `realworld_dev` rows with `label_source = dataset_map` (no hand labels, no test rows). In PR CI it replays recorded responses for unchanged prompts; a changed prompt is run live by the nightly job before merge. Any regression blocks the merge.
 - **E4. Deploy gate:** staging smoke tests and an eval subset pass, then the owner approves the `production` environment.
 
 ## 11. Deployment and operations
@@ -235,7 +237,7 @@ Phases P0–P10 (P11 optional) and their "done when" checks are defined in [PLAN
 
 | # | Question | Default until decided |
 |---|---|---|
-| D1 | GitHub username / org for the repo and GHCR image name | `<github-user>` placeholder; set in T-002 |
+| D1 | GitHub username / org for the repo and GHCR image name | Resolved: `Sidarth-Roy` (repo `support-query-router`) |
 | D2 | Which Groq and Gemini model IDs form the jury | Chosen in T-203 from the providers' current free model lists; recorded in an ADR |
-| D3 | Mapping of ambiguous tweet reasons ("Late Flight", "Customer Service Issue", "longlines") | Sent to the jury; decided by data in P2 |
+| D3 | Mapping of ambiguous tweet reasons | Obsolete in v1.1: tweets are no longer used (ADR 0014) |
 | D4 | How a changed prompt gets a live E3 run before merge (a manual `workflow_dispatch` on the PR branch vs waiting for nightly) | `workflow_dispatch` on the PR branch, run by the owner |
