@@ -47,12 +47,16 @@ services:
     profiles: [observability]
     ports:
       - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    security_opt:
+      - no-new-privileges:true
 
   grafana:
     image: grafana/grafana:13.4.0
     profiles: [observability]
     ports:
       - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   qdrant_data:

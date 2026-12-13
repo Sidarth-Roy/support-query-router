@@ -12,4 +12,4 @@ Apply ADR 0018: drop DagsHub, Upstash, Grafana Cloud, Terraform, MkDocs, the nig
 ## Done when
 - [x] `task all` passes; `dvc status` is up to date
 - [x] `docker compose -f docker/compose.yaml config` is valid
-- [x] `git grep -i` for dagshub, upstash, terraform and mkdocs finds only ADR history and the shell-guard hook
+- [x] `git grep -i` for dagshub, upstash, terraform and mkdocs finds only ADR history and the kept shell-guard deny rules (`.claude/settings.json`, `.claude/hooks/guard_shell.py` and its test)
