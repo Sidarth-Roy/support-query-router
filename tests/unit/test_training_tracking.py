@@ -16,7 +16,9 @@ def test_resolve_tracking_uri_defaults_to_local_sqlite() -> None:
     assert resolve_tracking_uri({"MLFLOW_TRACKING_URI": "  "}) == LOCAL_TRACKING_URI
     assert resolve_tracking_uri({"MLFLOW_TRACKING_URI": "changeme"}) == LOCAL_TRACKING_URI
     assert (
-        resolve_tracking_uri({"MLFLOW_TRACKING_URI": "https://dagshub.com/changeme/x.mlflow"})
+        resolve_tracking_uri(
+            {"MLFLOW_TRACKING_URI": "https://mlflow.example.com/changeme/x.mlflow"}
+        )
         == LOCAL_TRACKING_URI
     )
     assert (
