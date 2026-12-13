@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from travel_rag_router.training.config import TrainConfig, load_train_config
+from support_query_router.training.config import TrainConfig, load_train_config
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -24,7 +24,7 @@ def _raw(**data: object) -> dict[str, object]:
 
 def test_repo_config_loads() -> None:
     cfg = load_train_config(REPO / "configs" / "train_logreg.yaml")
-    assert cfg.seed == 42 and cfg.registered_name == "travel-router-logreg"
+    assert cfg.seed == 42 and cfg.registered_name == "support-router-logreg"
     assert cfg.embedding.model_name == "BAAI/bge-small-en-v1.5"
     assert "_test" not in cfg.data.train.name and "_test" not in cfg.data.val.name
 

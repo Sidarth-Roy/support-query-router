@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from travel_rag_router.data.config import Params, load_params, raw_path
+from support_query_router.data.config import Params, load_params, raw_path
 
 REPO = Path(__file__).resolve().parents[2]
 

@@ -12,13 +12,13 @@ import pandas as pd
 import pytest
 from mlflow.tracking import MlflowClient
 
-from travel_rag_router.evaluation import run_eval
-from travel_rag_router.evaluation.report import fmt, render_report
-from travel_rag_router.evaluation.thresholds import load_threshold_entry
-from travel_rag_router.models.types import TOPICS
-from travel_rag_router.training import train_logreg
-from travel_rag_router.training.config import TrainConfig
-from travel_rag_router.training.registry import ResolvedModel
+from support_query_router.evaluation import run_eval
+from support_query_router.evaluation.report import fmt, render_report
+from support_query_router.evaluation.thresholds import load_threshold_entry
+from support_query_router.models.types import TOPICS
+from support_query_router.training import train_logreg
+from support_query_router.training.config import TrainConfig
+from support_query_router.training.registry import ResolvedModel
 
 
 class KeywordEmbedder:
@@ -97,9 +97,9 @@ def trained(tmp_path: Path) -> Iterator[tuple[Path, str]]:
     cfg = TrainConfig.model_validate(
         {
             "seed": 42,
-            "registered_name": "travel-router-logreg",
+            "registered_name": "support-router-logreg",
             "alias": "challenger",
-            "experiment": "travel-router",
+            "experiment": "support-router",
             "embedding": {"model_name": "fake/keyword", "batch_size": 8},
             "logreg": {"c_grid": [1.0], "class_weight": "balanced", "max_iter": 500},
             "data": {
@@ -129,7 +129,7 @@ def test_evaluate_writes_report_thresholds_and_mlflow(trained: tuple[Path, str])
         latency_batches=2,
         artifact_root=tmp / "art",
     )
-    res = run_eval.evaluate("models:/travel-router-logreg@challenger", opts, KeywordEmbedder)
+    res = run_eval.evaluate("models:/support-router-logreg@challenger", opts, KeywordEmbedder)
 
     rw = res["realworld_test"]
     assert rw["topics_measured"] == "2/11" and rw["macro_f1_labels"] == ["BAGGAGE", "FLIGHT"]
@@ -161,7 +161,7 @@ def test_evaluate_writes_report_thresholds_and_mlflow(trained: tuple[Path, str])
 
 
 def test_load_model_rejects_non_logreg() -> None:
-    resolved = ResolvedModel("models:/x@a", "travel-router-encoder", "1", "r", {}, {})
+    resolved = ResolvedModel("models:/x@a", "support-router-encoder", "1", "r", {}, {})
     with pytest.raises(NotImplementedError):
         run_eval.load_model(resolved, KeywordEmbedder())
 
@@ -177,7 +177,7 @@ def test_report_handles_unqualified_threshold() -> None:
         "dev": {"n": 1, "routed": 0, "precision": None, "coverage": 0.0, "fallback_rate": 1.0},
         "dev_best_supported": None,
     }
-    from travel_rag_router.evaluation.report import _best_line
+    from support_query_router.evaluation.report import _best_line
 
     assert "no threshold routes" in _best_line(thr)
     assert callable(render_report)
@@ -199,4 +199,4 @@ def test_train_main_wires_arguments(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(train_logreg.mlflow, "set_tracking_uri", lambda uri: None)
     repo = Path(__file__).resolve().parents[2]
     assert train_logreg.main(["--config", str(repo / "configs" / "train_logreg.yaml")]) == 0
-    assert seen["c"].registered_name == "travel-router-logreg"
+    assert seen["c"].registered_name == "support-router-logreg"

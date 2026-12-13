@@ -3,7 +3,7 @@ from typing import Any
 
 import pytest
 
-from travel_rag_router.data.taxonomy import (
+from support_query_router.data.taxonomy import (
     TaxonomyError,
     load_taxonomy,
     parse_taxonomy,

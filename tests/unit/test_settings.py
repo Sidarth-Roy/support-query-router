@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from travel_rag_router.serving.settings import Settings
+from support_query_router.serving.settings import Settings
 
 
 def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:

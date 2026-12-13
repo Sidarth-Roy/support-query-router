@@ -11,7 +11,7 @@
 `docker compose up` runs a stub API with Redis and Qdrant, and CI builds and scans the image.
 
 ## Files
-src/travel_rag_router/serving/{app.py,settings.py}, docker/api.Dockerfile, docker/compose.yaml, .dockerignore,
+src/support_query_router/serving/{app.py,settings.py}, docker/api.Dockerfile, docker/compose.yaml, .dockerignore,
 .github/workflows/image.yml, tests/unit/test_health.py
 
 ## Requirements

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from travel_rag_router.evaluation.thresholds import (
+from support_query_router.evaluation.thresholds import (
     ThresholdHashMismatch,
     entry_hash,
     load_threshold_entry,

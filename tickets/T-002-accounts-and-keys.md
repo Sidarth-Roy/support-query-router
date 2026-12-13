@@ -11,7 +11,7 @@ Every free service the project uses has an account, and its key is in GitHub sec
 
 ## Steps for the owner
 1. Install the GitHub CLI: `winget install GitHub.cli`, then `gh auth login`.
-2. Create a **public** GitHub repo named `travel-rag-router` and push this folder (the agent prepares the commit; you push).
+2. Create a **public** GitHub repo named `support-query-router` and push this folder (the agent prepares the commit; you push).
 3. Create free accounts (no card): DagsHub, Groq, Google AI Studio (Gemini), Kaggle, Render, Qdrant Cloud, Upstash, Grafana Cloud, Terraform Cloud.
 4. For each, create an API key or token. Put it in:
    - the local `.env` file, using the variable names in `.env.example` (created by T-101), and

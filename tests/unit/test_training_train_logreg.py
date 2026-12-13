@@ -10,10 +10,10 @@ import pandas as pd
 import pytest
 from mlflow.tracking import MlflowClient
 
-from travel_rag_router.models.types import TOPICS
-from travel_rag_router.training import train_logreg
-from travel_rag_router.training.config import TrainConfig
-from travel_rag_router.training.registry import (
+from support_query_router.models.types import TOPICS
+from support_query_router.training import train_logreg
+from support_query_router.training.config import TrainConfig
+from support_query_router.training.registry import (
     SHA_TAG,
     ModelHashMismatch,
     load_sklearn_checked,
@@ -59,7 +59,7 @@ def _config(tmp_path: Path) -> tuple[TrainConfig, Path]:
     cfg = TrainConfig.model_validate(
         {
             "seed": 42,
-            "registered_name": "travel-router-logreg",
+            "registered_name": "support-router-logreg",
             "alias": "challenger",
             "experiment": "unit",
             "embedding": {"model_name": "fake/keyword", "batch_size": 8},
@@ -97,21 +97,21 @@ def test_train_logs_registers_and_loads_with_hash_check(mlflow_store: Path) -> N
     assert result.version == "1" and result.val_macro_f1 > 0.8
     assert list((mlflow_store / "cache").glob("bitext_train-*.npy"))
 
-    resolved = resolve_model("models:/travel-router-logreg@challenger")
+    resolved = resolve_model("models:/support-router-logreg@challenger")
     assert resolved.run_id == result.run_id and resolved.version == "1"
     assert resolved.params["embedding.model_name"] == "fake/keyword"
     assert resolved.params["logreg.C"] == str(result.best_c)
     run = MlflowClient().get_run(result.run_id)
     assert run.data.tags["data.bitext_train.md5"]
     assert run.data.metrics["bitext_val_macro_f1"] == pytest.approx(result.val_macro_f1)
-    assert resolve_model("models:/travel-router-logreg/1").run_id == result.run_id
+    assert resolve_model("models:/support-router-logreg/1").run_id == result.run_id
 
     clf = load_sklearn_checked(resolved)
     assert sorted(clf.classes_) == sorted(TOPICS)
 
-    MlflowClient().set_model_version_tag("travel-router-logreg", "1", SHA_TAG, "0" * 64)
+    MlflowClient().set_model_version_tag("support-router-logreg", "1", SHA_TAG, "0" * 64)
     with pytest.raises(ModelHashMismatch):
-        load_sklearn_checked(resolve_model("models:/travel-router-logreg/1"))
+        load_sklearn_checked(resolve_model("models:/support-router-logreg/1"))
 
 
 def test_resolve_model_rejects_other_uris() -> None:

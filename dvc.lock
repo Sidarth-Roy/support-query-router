@@ -1,17 +1,17 @@
 schema: '2.0'
 stages:
   ingest:
-    cmd: python -m travel_rag_router.data.cli ingest
+    cmd: python -m support_query_router.data.cli ingest
     deps:
-    - path: src/travel_rag_router/data/cli.py
+    - path: src/support_query_router/data/cli.py
       hash: md5
       md5: 2ffddbd6c4c19cb451871af500d99edd
       size: 10981
-    - path: src/travel_rag_router/data/config.py
+    - path: src/support_query_router/data/config.py
       hash: md5
       md5: eba32e7b80908e46c04e46f2609e497f
       size: 3684
-    - path: src/travel_rag_router/data/sources.py
+    - path: src/support_query_router/data/sources.py
       hash: md5
       md5: ce1a329d58d9a07bbe1071aff5c71672
       size: 2124
@@ -60,7 +60,7 @@ stages:
       size: 23338858
       nfiles: 5
   map_taxonomy:
-    cmd: python -m travel_rag_router.data.cli map_taxonomy
+    cmd: python -m support_query_router.data.cli map_taxonomy
     deps:
     - path: configs/taxonomy.yaml
       hash: md5
@@ -70,11 +70,11 @@ stages:
       hash: md5
       md5: 342545b391e310aae0fa38456ce59eec
       size: 19679834
-    - path: src/travel_rag_router/data/schemas.py
+    - path: src/support_query_router/data/schemas.py
       hash: md5
       md5: f0a8d638a8c15b5304f3f62e375fedba
       size: 5409
-    - path: src/travel_rag_router/data/taxonomy.py
+    - path: src/support_query_router/data/taxonomy.py
       hash: md5
       md5: 3420b91dd45da1929517f662e2426de8
       size: 3404
@@ -88,17 +88,17 @@ stages:
       md5: 43571074bfbbc5ecc5612e73b6cb29d0
       size: 768991
   dedupe:
-    cmd: python -m travel_rag_router.data.cli dedupe
+    cmd: python -m support_query_router.data.cli dedupe
     deps:
     - path: data/interim/bitext_mapped.parquet
       hash: md5
       md5: 43571074bfbbc5ecc5612e73b6cb29d0
       size: 768991
-    - path: src/travel_rag_router/data/dedupe.py
+    - path: src/support_query_router/data/dedupe.py
       hash: md5
       md5: 423a3c271dce0bdf5de95fe53957d673
       size: 3799
-    - path: src/travel_rag_router/data/normalise.py
+    - path: src/support_query_router/data/normalise.py
       hash: md5
       md5: cfb8155948b1decb432eba14a3b022a6
       size: 687
@@ -119,7 +119,7 @@ stages:
       md5: 2c7de02bb8e698b50df03d3b134554f1
       size: 1420894
   validate:
-    cmd: python -m travel_rag_router.data.cli validate
+    cmd: python -m support_query_router.data.cli validate
     deps:
     - path: configs/taxonomy.yaml
       hash: md5
@@ -129,7 +129,7 @@ stages:
       hash: md5
       md5: 2c7de02bb8e698b50df03d3b134554f1
       size: 1420894
-    - path: src/travel_rag_router/data/schemas.py
+    - path: src/support_query_router/data/schemas.py
       hash: md5
       md5: f0a8d638a8c15b5304f3f62e375fedba
       size: 5409
@@ -139,7 +139,7 @@ stages:
       md5: 2c7de02bb8e698b50df03d3b134554f1
       size: 1420894
   split:
-    cmd: python -m travel_rag_router.data.cli split
+    cmd: python -m support_query_router.data.cli split
     deps:
     - path: data/interim/bitext_dedupe_stats.json
       hash: md5
@@ -149,15 +149,15 @@ stages:
       hash: md5
       md5: 2c7de02bb8e698b50df03d3b134554f1
       size: 1420894
-    - path: src/travel_rag_router/data/dedupe.py
+    - path: src/support_query_router/data/dedupe.py
       hash: md5
       md5: 423a3c271dce0bdf5de95fe53957d673
       size: 3799
-    - path: src/travel_rag_router/data/reports.py
+    - path: src/support_query_router/data/reports.py
       hash: md5
       md5: 0488ef570172cf7775a072260f75c92d
       size: 7639
-    - path: src/travel_rag_router/data/split.py
+    - path: src/support_query_router/data/split.py
       hash: md5
       md5: 3437e44e1876e5db3c298778543d88fd
       size: 2624
@@ -192,7 +192,7 @@ stages:
       md5: cb032a8b6510da5fc5bbeea6ccc19815
       size: 2217
   build_eval_sets:
-    cmd: python -m travel_rag_router.data.cli build_eval_sets
+    cmd: python -m support_query_router.data.cli build_eval_sets
     deps:
     - path: configs/label_maps
       hash: md5
@@ -223,31 +223,31 @@ stages:
       hash: md5
       md5: 2fa808ea99b32814ccd64d7097d935f2
       size: 3421431
-    - path: src/travel_rag_router/data/dedupe.py
+    - path: src/support_query_router/data/dedupe.py
       hash: md5
       md5: 423a3c271dce0bdf5de95fe53957d673
       size: 3799
-    - path: src/travel_rag_router/data/normalise.py
+    - path: src/support_query_router/data/normalise.py
       hash: md5
       md5: cfb8155948b1decb432eba14a3b022a6
       size: 687
-    - path: src/travel_rag_router/data/realworld.py
+    - path: src/support_query_router/data/realworld.py
       hash: md5
       md5: 1a015f583bffe0e351fcaa31b954d10e
       size: 8050
-    - path: src/travel_rag_router/data/reports.py
+    - path: src/support_query_router/data/reports.py
       hash: md5
       md5: 0488ef570172cf7775a072260f75c92d
       size: 7639
-    - path: src/travel_rag_router/data/schemas.py
+    - path: src/support_query_router/data/schemas.py
       hash: md5
       md5: f0a8d638a8c15b5304f3f62e375fedba
       size: 5409
-    - path: src/travel_rag_router/data/split.py
+    - path: src/support_query_router/data/split.py
       hash: md5
       md5: 3437e44e1876e5db3c298778543d88fd
       size: 2624
-    - path: src/travel_rag_router/data/text_clean.py
+    - path: src/support_query_router/data/text_clean.py
       hash: md5
       md5: 2cf890b79ec978acc210ad7855b9e736
       size: 588

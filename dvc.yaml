@@ -1,11 +1,11 @@
 # Data pipeline (SPEC 5.2): ingest -> map_taxonomy -> dedupe -> validate -> split -> build_eval_sets.
 # Run from the repo root: uv run dvc repro
 vars:
-  - mod: src/travel_rag_router/data
+  - mod: src/support_query_router/data
 
 stages:
   ingest:
-    cmd: python -m travel_rag_router.data.cli ingest
+    cmd: python -m support_query_router.data.cli ingest
     deps:
       - ${mod}/cli.py
       - ${mod}/config.py
@@ -16,7 +16,7 @@ stages:
       - data/raw
 
   map_taxonomy:
-    cmd: python -m travel_rag_router.data.cli map_taxonomy
+    cmd: python -m support_query_router.data.cli map_taxonomy
     deps:
       - data/raw/bitext.csv
       - configs/taxonomy.yaml
@@ -28,7 +28,7 @@ stages:
       - data/interim/bitext_mapped.parquet
 
   dedupe:
-    cmd: python -m travel_rag_router.data.cli dedupe
+    cmd: python -m support_query_router.data.cli dedupe
     deps:
       - data/interim/bitext_mapped.parquet
       - ${mod}/normalise.py
@@ -41,7 +41,7 @@ stages:
       - data/interim/bitext_dedupe_stats.json
 
   validate:
-    cmd: python -m travel_rag_router.data.cli validate
+    cmd: python -m support_query_router.data.cli validate
     deps:
       - data/interim/bitext_deduped.parquet
       - configs/taxonomy.yaml
@@ -50,7 +50,7 @@ stages:
       - data/interim/bitext_validated.parquet
 
   split:
-    cmd: python -m travel_rag_router.data.cli split
+    cmd: python -m support_query_router.data.cli split
     deps:
       - data/interim/bitext_validated.parquet
       - data/interim/bitext_dedupe_stats.json
@@ -69,7 +69,7 @@ stages:
           cache: false
 
   build_eval_sets:
-    cmd: python -m travel_rag_router.data.cli build_eval_sets
+    cmd: python -m support_query_router.data.cli build_eval_sets
     deps:
       - data/raw/clinc_readme.md
       - data/raw/clinc_validation.parquet

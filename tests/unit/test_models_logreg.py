@@ -4,9 +4,9 @@ from collections.abc import Sequence
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-from travel_rag_router.models.calibration import TemperatureCalibrator, raw_confidence
-from travel_rag_router.models.logreg import LogregClassifier
-from travel_rag_router.models.types import TOPICS, Topic
+from support_query_router.models.calibration import TemperatureCalibrator, raw_confidence
+from support_query_router.models.logreg import LogregClassifier
+from support_query_router.models.types import TOPICS, Topic
 
 
 class KeywordEmbedder:

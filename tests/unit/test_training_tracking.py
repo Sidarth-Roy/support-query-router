@@ -1,7 +1,7 @@
 import hashlib
 from pathlib import Path
 
-from travel_rag_router.training.tracking import (
+from support_query_router.training.tracking import (
     LOCAL_TRACKING_URI,
     data_hashes,
     file_md5,

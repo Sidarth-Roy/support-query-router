@@ -1,7 +1,7 @@
 import pytest
 
-from travel_rag_router.data.normalise import normalise_text
-from travel_rag_router.data.text_clean import clean_tweet, word_count
+from support_query_router.data.normalise import normalise_text
+from support_query_router.data.text_clean import clean_tweet, word_count
 
 
 @pytest.mark.parametrize(

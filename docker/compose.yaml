@@ -1,13 +1,13 @@
 # Local stack: docker compose -f docker/compose.yaml up
 # Add Prometheus and Grafana with: --profile observability
-name: travel-rag-router
+name: support-query-router
 
 services:
   api:
     build:
       context: ..
       dockerfile: docker/api.Dockerfile
-    image: travel-rag-router-api:local
+    image: support-query-router-api:local
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     environment:

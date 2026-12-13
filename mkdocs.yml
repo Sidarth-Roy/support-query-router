@@ -1,6 +1,6 @@
-site_name: travel-rag-router
+site_name: support-query-router
 site_description: Routes airline support questions to the right policy documents before RAG retrieval.
-repo_name: travel-rag-router
+repo_name: support-query-router
 # site_url and repo_url are set once SPEC D1 (GitHub username) is resolved in T-002.
 
 docs_dir: docs
