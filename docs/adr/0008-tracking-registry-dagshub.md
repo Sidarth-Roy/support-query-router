@@ -1,6 +1,6 @@
 # 0008: DagsHub for MLflow tracking, registry and DVC remote
 
-- Status: accepted
+- Status: superseded by 0018
 - Date: 2026-12-12
 
 ## Context

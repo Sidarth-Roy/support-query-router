@@ -1,6 +1,6 @@
 # 0010: Render free web services for hosting
 
-- Status: accepted
+- Status: accepted; Terraform part superseded by 0018
 - Date: 2026-12-12
 
 ## Context

@@ -4,7 +4,7 @@
 support-query-router: classifies bank customer-support questions (Banking77) into 11 topics before
 RAG retrieval, with a confidence fallback to unfiltered search. Three classifiers
 (logreg on embeddings, ONNX int8 DistilBERT, Groq LLM) behind one FastAPI service.
-SPEC.md is the source of truth. PLAN.md is background. Tickets live in tickets/.
+SPEC.md is the source of truth. Tickets live in tickets/.
 Decisions live in docs/adr/. Python 3.12, uv, Task (Taskfile.yml), Windows dev
 machine + Linux CI.
 
@@ -20,7 +20,7 @@ Hard constraints:
 - One test file: uv run pytest tests/unit/test_x.py -q              [T-101]
 - Lint and typecheck: task lint typecheck                           [T-101]
 - Check keys are set (prints no values): task check-env             [T-101]
-- Run locally: docker compose -f docker/compose.yaml up -d          [T-104]
+- Run locally: task up   (stop: task down)                          [T-108]
 - Run API without Docker: uv run uvicorn support_query_router.serving.app:app --port 8000
 - Data: task repro   Train: task train   Eval: task eval MODEL=models:/support-router-logreg@candidate  [P3]
 
@@ -74,16 +74,16 @@ tests/fixtures/<lane>/. Only one ticket per lane runs at a time.
 - kb:       kb/, scripts/draft_kb.py, src/support_query_router/retrieval/
 - models:   src/support_query_router/{features,models,training,evaluation}/, prompts/, configs/train_*.yaml, configs/thresholds.yaml, notebooks/, tests/cassettes/
 - serving:  src/support_query_router/serving/ (except telemetry.py), docker/, .dockerignore, .github/workflows/image.yml
-- infra:    infra/, .github/workflows/deploy*.yml, .github/workflows/rollback.yml
+- infra:    render.yaml, .github/workflows/deploy*.yml, .github/workflows/rollback.yml, .github/workflows/keepalive.yml, scripts/rebuild_index.py
 - obs:      src/support_query_router/monitoring/, src/support_query_router/serving/telemetry.py, docs/dashboards/, .github/workflows/drift.yml
-- ci:       .github/workflows/{ci,codeql,nightly}.yml, .github/dependabot.yml, .github/PULL_REQUEST_TEMPLATE.md, .github/ISSUE_TEMPLATE/
+- ci:       .github/workflows/{ci,codeql}.yml, .github/dependabot.yml, .github/PULL_REQUEST_TEMPLATE.md, .github/ISSUE_TEMPLATE/
 - agent:    .claude/ (agents, skills, hooks; settings.json changes need owner approval)
-- docs:     docs/ (except adr/ and dashboards/), mkdocs.yml, .github/workflows/docs.yml, README.md, LICENSE, SECURITY.md, CONTRIBUTING.md, release-please files
-- shared (lead session only, never in parallel): pyproject.toml, uv.lock, Taskfile.yml, CLAUDE.md, SPEC.md, PLAN.md, docs/adr/, tickets/
+- docs:     docs/ (except adr/ and dashboards/), README.md, LICENSE, SECURITY.md, CONTRIBUTING.md, release-please files
+- shared (lead session only, never in parallel): pyproject.toml, uv.lock, Taskfile.yml, CLAUDE.md, SPEC.md, docs/adr/, tickets/
 A ticket that needs a new dependency or Taskfile task asks the lead session,
 which adds it on main first.
 
 ## Where things are
-- Requirements: SPEC.md. Phase plan and "done when" checks: PLAN.md §5.
+- Requirements and phase plan: SPEC.md (§13).
 - Decisions: docs/adr/. Learning notes: docs/learning/. Runbooks: docs/runbooks/.
 - Costs and free-tier limits: docs/costs.md.

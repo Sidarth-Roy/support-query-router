@@ -3,7 +3,7 @@
 - Phase: P2
 - Lane: docs
 - Owner: agent
-- Depends on: T-201, T-202
+- Depends on: T-206
 - Model: sonnet
 - Status: todo
 

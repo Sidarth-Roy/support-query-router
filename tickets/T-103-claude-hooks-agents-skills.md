@@ -19,7 +19,7 @@ The agent setup enforces the rules that must never break, and the review subagen
 - `PostToolUse` on Edit|Write: if the edited file is `.py`, run `uv run ruff format` and `uv run ruff check --fix` on that file only (read the path from the hook's stdin JSON). Hook scripts run with `uv run python`, which works on Windows and Linux.
 - `Stop` hook: `task test`; on failure exit code 2, so Claude keeps working. If the stdin JSON has `stop_hook_active: true` (Claude is already continuing because of this hook), exit 0 and print the failures instead, so a test that cannot pass does not loop forever.
 - Verify the hook event names, matcher syntax and stdin schema against the official hooks docs before writing them (https://code.claude.com/docs/en/hooks-guide). Show the docs section used.
-- Subagents as in PLAN.md §5. `reviewer`, `ml-auditor` and `security-reviewer` get `tools: Read, Grep, Glob`; `test-runner` uses `model: haiku`.
+- Subagents: `reviewer`, `ml-auditor`, `security-reviewer`, `test-runner`, `fresh-clone-checker`. `reviewer`, `ml-auditor` and `security-reviewer` get `tools: Read, Grep, Glob`; `test-runner` uses `model: haiku`.
 - Skills: `name` and `description` frontmatter. `open-pr` writes the PR body in the template format.
 
 ## Acceptance tests

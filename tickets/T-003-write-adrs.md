@@ -11,6 +11,6 @@
 docs/adr/0000-template.md, 0001–0013, docs/adr/README.md
 
 ## Done when
-- [x] One ADR per decision in PLAN.md §2, plus 0011 (taxonomy per intent), 0012 (dev splits) and 0013 (static demo page)
+- [x] One ADR per key design decision, plus 0011 (taxonomy per intent), 0012 (dev splits) and 0013 (static demo page)
 - [x] Each has context, decision, alternatives and consequences
 - [x] Owner approves (gate 1)

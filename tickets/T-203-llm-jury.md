@@ -3,7 +3,7 @@
 - Phase: P2
 - Lane: data (jury runner) + models (LLM client)
 - Owner: agent
-- Depends on: T-202, T-002 (GROQ_API_KEY, GEMINI_API_KEY)
+- Depends on: T-206, T-002 (GROQ_API_KEY, GEMINI_API_KEY)
 - Model: opus
 - Status: blocked
 
