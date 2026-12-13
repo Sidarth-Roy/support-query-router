@@ -10,7 +10,7 @@ Numbering: `T-<phase><nn>`, for example T-101 = phase P1, ticket 01. Branch: `ti
 | [T-101](T-101-project-skeleton.md) | uv skeleton, Taskfile, pre-commit | shared | agent | T-001 | done |
 | [T-102](T-102-ci-and-repo-hygiene.md) | CI workflow and repo hygiene | ci | agent | T-101, T-002 | merged; GitHub run pending |
 | [T-103](T-103-claude-hooks-agents-skills.md) | Claude hooks, subagents, skills | agent | agent | T-101 | merged; GitHub run pending |
-| [T-104](T-104-docker-and-api-stub.md) | Docker Compose and API stub | serving | agent | T-101 | merged; Docker checks pending |
+| [T-104](T-104-docker-and-api-stub.md) | Docker Compose and API stub | serving | agent | T-101 | done locally; GitHub run pending |
 | [T-105](T-105-docs-site-and-repo-files.md) | Docs site and repo files | docs | agent | T-101, T-002 | merged; GitHub run pending |
 | [T-106](T-106-p1-close.md) | Close P1 | shared | agent | T-101–T-105 | todo |
 | [T-201](T-201-data-pipeline-bitext.md) | Bitext ingest, taxonomy, dedupe, split | data | agent | P1 | todo |
