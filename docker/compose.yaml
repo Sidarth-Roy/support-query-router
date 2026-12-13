@@ -1,5 +1,5 @@
-# Local stack: docker compose -f docker/compose.yaml up
-# Add Prometheus and Grafana with: --profile observability
+# Local stack: task up / task down (docker compose -f docker/compose.yaml ...).
+# Optional Prometheus + Grafana: add --profile observability.
 name: support-query-router
 
 services:
@@ -8,43 +8,39 @@ services:
       context: ..
       dockerfile: docker/api.Dockerfile
     image: support-query-router-api:local
+    # Non-root user and /healthz healthcheck come from the Dockerfile.
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      QDRANT_URL: http://qdrant:6333
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
-    environment:
-      ENVIRONMENT: local
-      LOG_LEVEL: INFO
-      QDRANT_URL: http://qdrant:6333
-      UPSTASH_REDIS_URL: redis://redis:6379/0
     depends_on:
-      redis:
-        condition: service_healthy
       qdrant:
-        condition: service_started
-    healthcheck:
-      test:
-        - CMD
-        - python
-        - -c
-        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)
-      interval: 15s
-      timeout: 3s
-      start_period: 10s
-      retries: 3
-
-  redis:
-    image: redis:8.12.2-alpine
-    # No host port: the api reaches redis on the compose network (avoids clashing with other local stacks).
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 3s
-      retries: 5
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
 
   qdrant:
     image: qdrant/qdrant:v1.20.3
     # No host port: the api reaches qdrant on the compose network.
     volumes:
       - qdrant_data:/qdrant/storage
+    # The image has no curl or wget; bash's /dev/tcp asks /readyz for a 200.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/6333 &&
+          printf 'GET /readyz HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3 &&
+          head -n 1 <&3 | grep -q ' 200 '
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
 
   prometheus:
     image: prom/prometheus:v3.17.0
