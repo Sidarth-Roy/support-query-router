@@ -79,8 +79,6 @@ Chosen: **sigmoid** by 5-fold cross-validated ECE on realworld_dev + oos_dev (to
 
 ECE on realworld_test + oos_test: uncalibrated 0.474, calibrated 0.086.
 
-![reliability realworld_test](logreg-v1/logreg-v1-reliability-realworld_test.png)
-![reliability dev](logreg-v1/logreg-v1-reliability-dev.png)
 
 ## Bitext (synthetic, all 11 topics) (MLflow eval run `9dd64ec4794f4a67a3816ab032f56272`)
 
@@ -105,8 +103,6 @@ bitext_test per topic:
 | TIME | 229 | 1.000 | 1.000 | 1.000 |
 | TRIP | 1375 | 0.996 | 0.991 | 0.993 |
 
-![confusion bitext_test](logreg-v1/logreg-v1-confusion-bitext_test.png)
-![confusion realworld_test](logreg-v1/logreg-v1-confusion-realworld_test.png)
 
 ## Latency (in-process, this machine, cache off) (MLflow eval run `9dd64ec4794f4a67a3816ab032f56272`)
 

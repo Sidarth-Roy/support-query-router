@@ -6,7 +6,7 @@
 | Date | 2026-12-13 |
 | Owner | Sidarth Roy |
 | Status | Approved (gate 1, 2026-12-13); v1.1 domain switch approved by owner 2026-12-13 (ADR 0014); v1.2 held-out out-of-scope dev intents (ADR 0017); v1.3 slim-down (ADR 0018); all approved by owner 2026-12-13 |
-| Rationale | [docs/adr/](docs/adr/) |
+| Rationale | [docs/decisions.md](docs/decisions.md) |
 
 This file is the **source of truth** for requirements. If a ticket or an ADR disagrees with it, this file wins until it is changed in a reviewed PR. Words in **MUST / SHOULD / MAY** follow RFC 2119.
 
@@ -173,7 +173,7 @@ Base path `/v1`. JSON only. Auth: header `X-API-Key` on `/v1/*`; health and metr
 | N1 | Benchmark p95 latency, server-side, 1 worker, cache off | `logreg` ≤ 30 ms, `encoder` ≤ 80 ms in PR CI; `llm` ≤ 1,500 ms in a manual live run | Locust on `ubuntu-latest` |
 | N2 | Resident memory after warm-up, all models loaded | ≤ 450 MB | CI container check (`image.yml`) |
 | N3 | Image size | ≤ 400 MB compressed | CI (`image.yml`) |
-| N4 | Monthly cost | $0; no service needing a card | `docs/costs.md`, reviewed each phase |
+| N4 | Monthly cost | $0; no service needing a card | `docs/setup.md`, reviewed each phase |
 | N5 | Test coverage on `src/` | ≥ 85% lines | pytest-cov in CI |
 | N6 | Types | mypy `--strict` clean on `src/` | CI |
 | N7 | Security | No HIGH/CRITICAL in Trivy; no secrets (gitleaks); CodeQL clean; non-root container | CI |
