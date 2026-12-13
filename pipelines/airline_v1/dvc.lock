@@ -74,6 +74,10 @@ stages:
       hash: md5
       md5: 356e139142c2566075b75bfff4aba9e4
       size: 1448
+    - path: src/support_query_router/data/airline_v1/cli.py
+      hash: md5
+      md5: 731b68de4008411e54fc52f26b6a7944
+      size: 11328
     - path: src/support_query_router/data/schemas.py
       hash: md5
       md5: 3c350f1bce8264a1d777370e6bd7ef9d
@@ -98,6 +102,14 @@ stages:
       hash: md5
       md5: 43571074bfbbc5ecc5612e73b6cb29d0
       size: 768991
+    - path: pipelines/airline_v1/taxonomy.yaml
+      hash: md5
+      md5: 356e139142c2566075b75bfff4aba9e4
+      size: 1448
+    - path: src/support_query_router/data/airline_v1/cli.py
+      hash: md5
+      md5: 731b68de4008411e54fc52f26b6a7944
+      size: 11328
     - path: src/support_query_router/data/dedupe.py
       hash: md5
       md5: f4a5c197fc76f1b8bae4941bb89f0936
@@ -133,6 +145,10 @@ stages:
       hash: md5
       md5: 356e139142c2566075b75bfff4aba9e4
       size: 1448
+    - path: src/support_query_router/data/airline_v1/cli.py
+      hash: md5
+      md5: 731b68de4008411e54fc52f26b6a7944
+      size: 11328
     - path: src/support_query_router/data/schemas.py
       hash: md5
       md5: 3c350f1bce8264a1d777370e6bd7ef9d
@@ -153,6 +169,10 @@ stages:
       hash: md5
       md5: 2c7de02bb8e698b50df03d3b134554f1
       size: 1420894
+    - path: src/support_query_router/data/airline_v1/cli.py
+      hash: md5
+      md5: 731b68de4008411e54fc52f26b6a7944
+      size: 11328
     - path: src/support_query_router/data/airline_v1/reports.py
       hash: md5
       md5: 2efd3aec2b7c6a804a61a5ee8633d69b
@@ -231,6 +251,10 @@ stages:
       hash: md5
       md5: 356e139142c2566075b75bfff4aba9e4
       size: 1448
+    - path: src/support_query_router/data/airline_v1/cli.py
+      hash: md5
+      md5: 731b68de4008411e54fc52f26b6a7944
+      size: 11328
     - path: src/support_query_router/data/airline_v1/reports.py
       hash: md5
       md5: 2efd3aec2b7c6a804a61a5ee8633d69b

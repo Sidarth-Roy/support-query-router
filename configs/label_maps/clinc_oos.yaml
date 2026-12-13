@@ -27,6 +27,7 @@ excluded:
     - taxes           # work; money owed or refunded (REFUNDS-like phrasing)
     - rollover_401k   # work; moving money between accounts (TRANSFERS)
     - find_phone      # utility; "I lost my phone" overlaps SECURITY lost_or_stolen_phone
+    - travel_notification  # travel; telling the bank about a trip (card_acceptance, country_support)
 included:
   kitchen_and_dining: [accept_reservations, calories, cancel_reservation, confirm_reservation,
     cook_time, food_last, how_busy, ingredient_substitution, ingredients_list, meal_suggestion,
@@ -38,8 +39,7 @@ included:
     last_maintenance, mpg, oil_change_how, oil_change_when, schedule_maintenance, tire_change,
     tire_pressure, traffic, uber]
   travel: [book_flight, book_hotel, car_rental, carry_on, flight_status, international_visa,
-    lost_luggage, plug_type, timezone, translate, travel_alert, travel_notification,
-    travel_suggestion, vaccines]
+    lost_luggage, plug_type, timezone, translate, travel_alert, travel_suggestion, vaccines]
   utility: [alarm, calculator, date, definition, flip_coin, make_call, measurement_conversion,
     roll_dice, share_location, spelling, text, time, timer, weather]
   work: [insurance, insurance_change, meeting_schedule, next_holiday, pto_balance, pto_request,

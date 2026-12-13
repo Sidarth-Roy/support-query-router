@@ -23,12 +23,12 @@ All rows have `label_source = dataset_map`. Train, dev and test of Banking77 com
 | CASH_ATM | 755 | 162 | 163 | 279 | 0 | 0 | 0 | 1359 |
 | FEES_EXCHANGE | 784 | 169 | 173 | 320 | 0 | 0 | 0 | 1446 |
 | IDENTITY | 385 | 84 | 81 | 200 | 0 | 0 | 0 | 750 |
-| OUT_OF_SCOPE | 0 | 0 | 0 | 0 | 2510 | 100 | 998 | 3608 |
+| OUT_OF_SCOPE | 0 | 0 | 0 | 0 | 2490 | 100 | 998 | 3588 |
 | REFUNDS | 231 | 50 | 50 | 80 | 0 | 0 | 0 | 411 |
 | SECURITY | 441 | 92 | 92 | 240 | 0 | 0 | 0 | 865 |
 | TOP_UP | 837 | 181 | 181 | 397 | 0 | 0 | 0 | 1596 |
 | TRANSFERS | 1107 | 236 | 234 | 440 | 0 | 0 | 0 | 2017 |
-| **all** | 6961 | 1492 | 1491 | 3076 | 2510 | 100 | 998 | 16628 |
+| **all** | 6961 | 1492 | 1491 | 3076 | 2490 | 100 | 998 | 16608 |
 
 ## Out-of-scope build (ADR 0015)
 
@@ -46,13 +46,13 @@ oos_dev / oos_test: CLINC150 `plus` rows labelled `oos` in CLINC's validation / 
 | oos dev equal to an earlier set dropped | 0 |
 | oos dev near duplicate of an earlier set dropped | 0 |
 | oos dev rows out | 100 |
-| oos train candidates | 11550 |
+| oos train candidates | 11450 |
 | oos train exact duplicates dropped | 38 |
 | oos train equal to an earlier set dropped | 0 |
 | oos train near duplicate of an earlier set dropped | 0 |
 | oos train clinc oos rows | 250 |
-| oos train in domain rows sampled | 2260 |
-| oos train rows out | 2510 |
+| oos train in domain rows sampled | 2240 |
+| oos train rows out | 2490 |
 
 | CLINC group | oos_train | oos_dev | oos_test | total |
 |---|---|---|---|---|
@@ -62,10 +62,10 @@ oos_dev / oos_test: CLINC150 `plus` rows labelled `oos` in CLINC's validation / 
 | meta | 300 | 0 | 0 | 300 |
 | oos | 250 | 100 | 998 | 1348 |
 | small_talk | 300 | 0 | 0 | 300 |
-| travel | 280 | 0 | 0 | 280 |
+| travel | 260 | 0 | 0 | 260 |
 | utility | 280 | 0 | 0 | 280 |
 | work | 200 | 0 | 0 | 200 |
 
 ## Leakage check (all seven splits, same LSH rule)
 
-leakage check passed: 16620 clusters, none spans two splits; 8 near-duplicate pairs, 0 cross splits
+leakage check passed: 16600 clusters, none spans two splits; 8 near-duplicate pairs, 0 cross splits
