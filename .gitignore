@@ -30,24 +30,16 @@ dist/
 build/
 *.egg-info/
 
-# Terraform
-.terraform/
-*.tfstate
-*.tfstate.*
-*.tfvars
-!example.tfvars
-
 # Tools and editors
 .claude/settings.local.json
 CLAUDE.local.md
 .vscode/
 .idea/
 .DS_Store
-site/
 
 # Claude Code agent worktrees
 .claude/worktrees/
 
-# Local MLflow store and generated site
+# Local MLflow store
 mlruns.db
 mlartifacts/

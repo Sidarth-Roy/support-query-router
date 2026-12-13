@@ -33,9 +33,6 @@ dev = [
     "pytest-cov==7.1.0",
     "ruff==0.17.7",
 ]
-docs = [
-    "mkdocs-material==9.8.2",
-]
 pipeline = [
     "datasketch==2.0.0",
     "dvc==3.67.1",
@@ -68,7 +65,7 @@ plugins = ["pydantic.mypy"]
 testpaths = ["tests"]
 addopts = "-q --strict-markers --cov=support_query_router --cov-report=term-missing --cov-fail-under=85"
 markers = [
-    "integration: needs Docker services (Qdrant, Redis)",
+    "integration: needs Docker services (Qdrant)",
     "live: calls a live external API; never runs in PR CI",
 ]
 
