@@ -1,9 +1,12 @@
 """Runtime settings, read from environment variables (and a local .env)."""
 
+from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from support_query_router.models.types import ModelName
 
 PLACEHOLDERS = {"", "changeme"}
 
@@ -16,6 +19,13 @@ class Settings(BaseSettings):
     api_key: SecretStr | None = None
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     environment: str = "local"
+
+    default_model: ModelName = "logreg"
+    model_dir: Path = Path("models/serving")
+    thresholds_path: Path = Path("configs/thresholds.yaml")
+    rate_limit_per_minute: int = Field(default=30, ge=1)
+    cache_size: int = Field(default=1000, ge=0)
+    cache_ttl_s: float = Field(default=24 * 3600, gt=0)
 
     @field_validator("log_level", mode="before")
     @classmethod
