@@ -181,7 +181,8 @@ PLAIN = str.maketrans(
 
 
 def render(chunk_id: str, topic: str, title: str, body: str) -> str:
-    title, body = title.translate(PLAIN).strip(), body.translate(PLAIN).strip()
+    title = title.translate(PLAIN).strip()
+    body = "\n".join(line.rstrip() for line in body.translate(PLAIN).strip().splitlines())
     meta = {"id": chunk_id, "topic": topic, "title": title, "version": 1}
     front = yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=1000)
     return f"---\n{front}---\n{body}\n"

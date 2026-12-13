@@ -64,3 +64,7 @@ def test_render_maps_typographic_characters_to_ascii() -> None:
     )
     assert "title: It's 1-2 days" in text
     assert text.endswith('GBP 5 "fee"\n')
+
+
+def test_render_strips_trailing_whitespace() -> None:
+    assert draft_kb.render("a-001", "REFUNDS", "T", "one  \ntwo\t\n").endswith("one\ntwo\n")
