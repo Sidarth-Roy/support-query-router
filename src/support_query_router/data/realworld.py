@@ -1,6 +1,7 @@
-"""Real-world and out-of-scope eval sets from CLINC150 and airline tweets (SPEC 5.3, T-202).
+"""Real-world and out-of-scope eval sets of the legacy airline pipeline (T-202), plus the
+dataset-card label-name parser shared with the default Banking77 pipeline.
 
-Labels come only from the datasets' own labels through configs/label_maps/*.yaml
+Labels come only from the datasets' own labels through pipelines/airline_v1/label_maps/*.yaml
 (label_source = dataset_map). Ambiguous tweet reasons are queued for the LLM jury (T-203);
 nothing here calls an LLM.
 """
@@ -30,7 +31,9 @@ def parse_class_label_names(
 ) -> list[str]:
     """Read a dataset card's YAML front matter and return the class names of `feature`.
 
-    The names are returned in label order (index i is the name of integer label i).
+    The names are returned in label order (index i is the name of integer label i). A card
+    with a single `dataset_info` mapping and no `config_name` (e.g. Banking77) is the
+    Hugging Face "default" config.
     """
     parts = readme_text.split("---", 2)
     if len(parts) < 3 or parts[0].strip():
@@ -40,7 +43,7 @@ def parse_class_label_names(
     if isinstance(infos, dict):
         infos = [infos]
     for info in infos or []:
-        if info.get("config_name") != config_name:
+        if info.get("config_name", "default") != config_name:
             continue
         for feat in info.get("features", []):
             if feat.get("name") != feature:
