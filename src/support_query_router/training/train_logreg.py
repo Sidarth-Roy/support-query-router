@@ -1,10 +1,12 @@
-"""Train the `logreg` classifier (T-301): embeddings -> LogisticRegression, C tuned on val.
+"""Train the `logreg` classifier (T-301, T-304): embeddings -> LogisticRegression, C tuned on val.
 
 Usage: uv run --group pipeline python -m support_query_router.training.train_logreg [--config PATH]
 
-Trains on bitext_train only, tunes C on bitext_val (macro F1), logs to MLflow, registers
-`support-router-logreg` and points the `@challenger` alias at the new version. No *_test
-split is read here; test metrics are logged back to this run by the eval harness (T-302).
+Trains on b77_train + oos_train (11 topics plus the OUT_OF_SCOPE class, ADR 0015), tunes C on
+b77_val (macro F1 over the 11 topics), logs to MLflow, registers `support-router-logreg` and
+points the configured alias (`candidate`, SPEC R6.2) at the new version. Only the eval harness
+moves `@challenger`, and only after an eval that meets every SPEC 10.1 target. No *_test split
+is read here (`load_split` refuses one); test metrics are logged back by the eval harness.
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 import mlflow
+import numpy as np
 import numpy.typing as npt
 import pandas as pd  # type: ignore[import-untyped]
 from mlflow.tracking import MlflowClient
@@ -26,8 +29,13 @@ from sklearn.linear_model import LogisticRegression  # type: ignore[import-untyp
 
 from support_query_router.evaluation.metrics import accuracy, macro_f1
 from support_query_router.features.embeddings import Embedder, FastEmbedEmbedder, cached_embed
-from support_query_router.models.types import TOPICS
-from support_query_router.training.config import DEFAULT_CONFIG, TrainConfig, load_train_config
+from support_query_router.models.types import LABELS, OUT_OF_SCOPE, TOPICS
+from support_query_router.training.config import (
+    DEFAULT_CONFIG,
+    TrainConfig,
+    load_train_config,
+    refuse_test_split,
+)
 from support_query_router.training.registry import MODEL_FILE, SHA_TAG, ensure_experiment
 from support_query_router.training.tracking import (
     data_hashes,
@@ -80,11 +88,13 @@ def tune_c(
     return TuneResult(best_c=best[0], val_macro_f1=scores, model=best[2])
 
 
-def _load_split(path: Path) -> pd.DataFrame:
+def load_split(path: Path) -> pd.DataFrame:
+    """Read a training or validation split; a frozen *_test split is refused (SPEC R5.5)."""
+    refuse_test_split(path)
     df = pd.read_parquet(path, columns=["id", "text", "topic"])
-    unknown = sorted(set(df["topic"]) - set(TOPICS))
+    unknown = sorted(set(df["topic"]) - set(LABELS))
     if unknown:
-        raise ValueError(f"{path}: topics not in the Topic enum: {unknown}")
+        raise ValueError(f"{path}: labels not in the Label enum: {unknown}")
     return df
 
 
@@ -95,9 +105,16 @@ def train(
     cache_dir: Path,
     artifact_root: Path | None = None,
 ) -> TrainResult:
-    train_df, val_df = _load_split(cfg.data.train), _load_split(cfg.data.val)
-    x_train = cached_embed(embedder, train_df["text"].tolist(), "bitext_train", cache_dir)
-    x_val = cached_embed(embedder, val_df["text"].tolist(), "bitext_val", cache_dir)
+    parts = [load_split(path) for path in cfg.data.train]
+    train_df = pd.concat(parts, ignore_index=True)
+    val_df = load_split(cfg.data.val)
+    x_train = np.vstack(
+        [
+            cached_embed(embedder, part["text"].tolist(), path.stem, cache_dir)
+            for part, path in zip(parts, cfg.data.train, strict=True)
+        ]
+    )
+    x_val = cached_embed(embedder, val_df["text"].tolist(), cfg.data.val.stem, cache_dir)
     tuned = tune_c(x_train, train_df["topic"].tolist(), x_val, val_df["topic"].tolist(), cfg)
     val_pred = tuned.model.predict(x_val)
     val_acc = accuracy(val_df["topic"].tolist(), val_pred)
@@ -112,7 +129,9 @@ def train(
                 "git_sha": git_sha(),
                 "model": "logreg",
                 "stage": "train",
-                **data_hashes({"bitext_train": cfg.data.train, "bitext_val": cfg.data.val}),
+                **data_hashes(
+                    {p.stem: p for p in cfg.data.train} | {cfg.data.val.stem: cfg.data.val}
+                ),
             }
         )
         mlflow.log_params(
@@ -125,10 +144,14 @@ def train(
                 "logreg.class_weight": str(cfg.logreg.class_weight),
                 "logreg.max_iter": cfg.logreg.max_iter,
                 "n_train": len(train_df),
+                "n_train_out_of_scope": int((train_df["topic"] == OUT_OF_SCOPE).sum()),
                 "n_val": len(val_df),
+                "classes": json.dumps(sorted(str(c) for c in tuned.model.classes_)),
+                "data.train": json.dumps([p.as_posix() for p in cfg.data.train]),
+                "data.val": cfg.data.val.as_posix(),
             }
         )
-        mlflow.log_metrics({"bitext_val_accuracy": val_acc, "bitext_val_macro_f1": val_f1})
+        mlflow.log_metrics({"b77_val_accuracy": val_acc, "b77_val_macro_f1": val_f1})
         for i, (c, score) in enumerate(sorted(tuned.val_macro_f1.items())):
             mlflow.log_metric("tune_val_macro_f1", score, step=i)
             mlflow.log_metric("tune_C", c, step=i)
