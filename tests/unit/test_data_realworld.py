@@ -17,17 +17,18 @@ from support_query_router.data.taxonomy import load_taxonomy
 
 REPO = Path(__file__).resolve().parents[2]
 FIXTURES = REPO / "tests" / "fixtures" / "data"
-TAXONOMY = load_taxonomy(REPO / "configs" / "taxonomy.yaml")
+AIRLINE = REPO / "pipelines" / "airline_v1"
+TAXONOMY = load_taxonomy(AIRLINE / "taxonomy.yaml", expected_intents=33)
 README = (FIXTURES / "clinc_readme.md").read_text(encoding="utf-8")
 NAMES = parse_class_label_names(README, "plus")
 
 
 def _clinc_map() -> ClincLabelMap:
-    return ClincLabelMap.parse(read_yaml(REPO / "configs/label_maps/clinc.yaml"), TAXONOMY, NAMES)
+    return ClincLabelMap.parse(read_yaml(AIRLINE / "label_maps/clinc.yaml"), TAXONOMY, NAMES)
 
 
 def _tweet_map() -> TweetLabelMap:
-    return TweetLabelMap.parse(read_yaml(REPO / "configs/label_maps/tweets.yaml"), TAXONOMY)
+    return TweetLabelMap.parse(read_yaml(AIRLINE / "label_maps/tweets.yaml"), TAXONOMY)
 
 
 def test_parse_class_label_names_reads_the_requested_config() -> None:

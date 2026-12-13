@@ -1,19 +1,38 @@
-# Pipeline parameters (SPEC section 5). Every source is pinned to a Hugging Face commit and a
-# SHA-256 of the downloaded file (SPEC R5.2). Hashes were computed on first download (2026-12-13).
+# Default pipeline parameters (SPEC v1.1 section 5, ADR 0014). Every source is pinned to a
+# Hugging Face commit and the SHA-256 of the downloaded file (SPEC R5.2); a mismatch fails ingest.
+# The legacy airline pipeline has its own file: pipelines/airline_v1/params.yaml.
 seed: 42
 
 sources:
-  bitext:
-    repo: bitext/Bitext-travel-llm-chatbot-training-dataset
-    revision: acd6b7f0c81081ab6f2d2e284eba5c73f0342b08
-    file: bitext-travel-llm-chatbot-training-dataset.csv
-    sha256: 426a6c7041ef7f71a2e05f21aa09148bb2b83fca35cc8dd6e511029efc96c8ca
-    licence: CDLA-Sharing-1.0
+  b77_readme:
+    repo: PolyAI/banking77
+    revision: 1846984189f2bc0ac51c6fc3a600fa9e1714e0c6
+    file: README.md
+    sha256: f3786a5327fd6533c7c0ff3ff654e20ee3d1261d2fa41667381f59a2e42364e1
+    licence: CC-BY-4.0
+  b77_train:
+    repo: PolyAI/banking77
+    revision: 1846984189f2bc0ac51c6fc3a600fa9e1714e0c6
+    file: data/train-00000-of-00001.parquet
+    sha256: 8dc89b87a188509c42cce5a086e8f7c1ff4a225bdd9ae3f23e6cdfa5806e363a
+    licence: CC-BY-4.0
+  b77_test:
+    repo: PolyAI/banking77
+    revision: 1846984189f2bc0ac51c6fc3a600fa9e1714e0c6
+    file: data/test-00000-of-00001.parquet
+    sha256: 1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341
+    licence: CC-BY-4.0
   clinc_readme:
     repo: clinc/clinc_oos
     revision: 155b9c710419136e17307b80d0a13e68cd46b4ec
     file: README.md
     sha256: e28704a3c04f6b05c286ca2a8891bbf32c69c000dedfc5825d6e1713369b7a89
+    licence: CC-BY-3.0
+  clinc_train:
+    repo: clinc/clinc_oos
+    revision: 155b9c710419136e17307b80d0a13e68cd46b4ec
+    file: plus/train-00000-of-00001.parquet
+    sha256: 30188119cf9f86fc9db27e1c22442d091cb5cb0913c9496f945fe11e7a02a28f
     licence: CC-BY-3.0
   clinc_validation:
     repo: clinc/clinc_oos
@@ -27,12 +46,6 @@ sources:
     file: plus/test-00000-of-00001.parquet
     sha256: 3e60e45b25bf86543aa5df8ba4fcc674114164e6184f0197690648c2908d0102
     licence: CC-BY-3.0
-  tweets:
-    repo: osanseviero/twitter-airline-sentiment
-    revision: dec17e9391b767791e3808a655654467605a9d49
-    file: Tweets.csv
-    sha256: ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e
-    licence: CC-BY-NC-SA-4.0
 
 text:
   max_chars: 512
@@ -43,16 +56,18 @@ dedupe:
   shingle_size: 3
 
 split:
-  bitext:
+  # Banking77 train split -> 70 / 15 / 15 (SPEC R5.5): 20 grouped, intent-stratified folds.
+  b77:
     n_folds: 20
-    fractions: {bitext_train: 0.70, bitext_val: 0.15, bitext_test: 0.15}
-  tweets:
-    n_folds: 5
-    fractions: {realworld_dev: 0.40, realworld_test: 0.60}
+    fractions: {b77_train: 0.70, b77_val: 0.15, realworld_dev: 0.15}
+
+oos:
+  clinc_config: plus
+  oos_label: oos
+  # Train rows sampled per `included` CLINC intent for oos_train (ADR 0015 "capped sample").
+  per_intent_cap: 20
 
 eval_sets:
-  clinc_config: plus
-  tweet_min_words: 3
-  min_topic_test_rows: 10
+  min_topic_test_rows: 50
   realworld_test_min_rows: 300
   realworld_dev_min_rows: 200
