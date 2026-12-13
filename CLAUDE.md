@@ -22,7 +22,7 @@ Hard constraints:
 - Check keys are set (prints no values): task check-env             [T-101]
 - Run locally: docker compose -f docker/compose.yaml up -d          [T-104]
 - Run API without Docker: uv run uvicorn support_query_router.serving.app:app --port 8000
-- Eval: task eval MODEL=<registry-uri>                              [P3]
+- Data: task repro   Train: task train   Eval: task eval MODEL=models:/support-router-logreg@candidate  [P3]
 
 ## Rules for the agent
 1. Read SPEC.md and the ticket before starting. If they conflict, stop and ask.
