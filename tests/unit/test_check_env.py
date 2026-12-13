@@ -54,7 +54,7 @@ def test_export_prefix_is_stripped() -> None:
 
 
 def test_template_and_padded_placeholders_count_as_missing() -> None:
-    env = {"A": "https://dagshub.com/<user>/x", "B": " changeme ", "C": "ok"}
+    env = {"A": "https://mlflow.example.com/<user>/x", "B": " changeme ", "C": "ok"}
     present, missing = check_env.check(["A", "B", "C"], env)
     assert present == ["C"]
     assert missing == ["A", "B"]

@@ -1,6 +1,5 @@
 # Default pipeline parameters (SPEC v1.1 section 5, ADR 0014). Every source is pinned to a
 # Hugging Face commit and the SHA-256 of the downloaded file (SPEC R5.2); a mismatch fails ingest.
-# The legacy airline pipeline has its own file: pipelines/airline_v1/params.yaml.
 seed: 42
 
 sources:

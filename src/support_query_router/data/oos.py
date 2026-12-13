@@ -1,15 +1,9 @@
-"""CLINC150 out-of-scope sets: oos_train, oos_dev, oos_test (SPEC v1.2 5.3, ADR 0015, 0017).
+"""CLINC150 out-of-scope sets: oos_train, oos_dev, oos_test (SPEC 5.3, ADR 0015, 0017).
 
-`configs/label_maps/clinc_oos.yaml` sorts every CLINC intent into exactly one bucket:
-the `oos_label` (CLINC's own out-of-scope class), `excluded` (banking, credit cards and
-other intents that overlap the Banking77 topics; never used) or `included` (non-banking
-in-domain intents whose train rows are extra OUT_OF_SCOPE training examples).
-
-SPEC R5.13: a seeded draw holds out whole `included` intents (at least one per domain).
-Their rows never reach oos_train; oos_dev gets CLINC `oos` val rows, then the held-out
-intents' val rows, then a seeded sample of their train rows, sized so that oos_dev's share
-of the dev mixture matches the test mixture's out-of-scope share. The test sets enter that
-calculation only as integer row counts (`dev_oos_target`).
+`configs/label_maps/clinc_oos.yaml` puts every CLINC intent in one bucket: `oos_label`,
+`excluded` (overlaps the banking topics; never used) or `included` (extra OUT_OF_SCOPE
+training rows). Held-out `included` intents feed oos_dev only (R5.13); the test sets enter
+its sizing only as row counts (`dev_oos_target`).
 """
 
 from __future__ import annotations

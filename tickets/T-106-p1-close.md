@@ -3,17 +3,17 @@
 - Phase: P1
 - Lane: shared
 - Owner: agent (lead session)
-- Depends on: T-101 to T-105
+- Depends on: T-101 to T-104
 - Model: sonnet
 - Status: todo
 
 ## Goal
-Prove P1's "done when" checks (PLAN.md §5) and write the learning note.
+Prove P1's "done when" checks (a fresh clone passes `task install && task all`; `task up` serves `/healthz`) and write the learning note.
 
 ## Steps
-1. `fresh-clone-checker` clones the repo into a temp folder and runs `task install && task all` and `docker compose up` from the README only. It reports every failing step.
+1. `fresh-clone-checker` clones the repo into a temp folder and runs `task install && task all` and `task up` from the README only. It reports every failing step.
 2. Write `docs/learning/P1-foundations.md`: CI as a contract, lock files, hooks vs instructions. Include links to the files, 3 interview questions with answers.
-3. Propose P2 tickets (data lane, kb lane), plus infra and obs lane starter tickets, for gate 1.
+3. Propose the next tickets for gate 1.
 
 ## Done when
 - [ ] Fresh-clone report shows no failures

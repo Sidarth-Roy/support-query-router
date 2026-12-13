@@ -1,12 +1,8 @@
 """Top-label confidence calibration (SPEC section 6.2, ADR 0012).
 
-A calibrator maps a model's raw class scores (logits, shape n x k) to the confidence of the
-top class. The predicted topic is always the argmax of the logits; calibration only changes
-the confidence. The target is "the top prediction is correct", so out-of-scope rows (which
-have no correct topic) are fitted as incorrect: they should get low confidence and fall back.
-
-Every calibrator is a few numbers, so it serialises to a plain dict (stored with the
-threshold in configs/thresholds.yaml) and applies with numpy only.
+A calibrator maps logits (n x k) to the confidence of the argmax class; it never changes the
+prediction. Out-of-scope rows are fitted as incorrect, so they get low confidence and fall
+back. Calibrators serialise to plain dicts in configs/thresholds.yaml.
 """
 
 from __future__ import annotations

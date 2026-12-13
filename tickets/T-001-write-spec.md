@@ -1,4 +1,4 @@
-# T-001: Write SPEC.md from PLAN.md
+# T-001: Write SPEC.md
 
 - Phase: P0
 - Lane: shared

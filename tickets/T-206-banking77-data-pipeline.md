@@ -22,7 +22,7 @@ src/support_query_router/data/ (new Banking77 ingest, taxonomy, OOS builder; reu
 
 ## Done when
 - [ ] `dvc repro` passes; `dvc status` up to date; `task all` green; no data files tracked
-- [ ] The v1.0 airline stages stay runnable but are not in the default pipeline (e.g. a separate `dvc.yaml` under `pipelines/airline_v1/`), and none of their tests are deleted
+- [ ] The v1.0 airline stages stay runnable but are not in the default pipeline (e.g. a separate `dvc.yaml` under `pipelines/airline_v1/`), and none of their tests are deleted (the airline pipeline was later removed in T-108, ADR 0018)
 - [ ] Split and coverage reports regenerated under reports/data/
 - [ ] `ml-auditor` subagent run on the diff; findings fixed or listed
 

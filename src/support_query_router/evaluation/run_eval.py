@@ -4,15 +4,9 @@ Usage:
   uv run --group pipeline python -m support_query_router.evaluation.run_eval \
       --model models:/support-router-logreg@candidate [--report-name logreg-v2]
 
-Calibration and the routing threshold are fitted on realworld_dev + oos_dev only (ADR 0012,
-SPEC R6.5): `fit_routing` refuses any *_test split. Test sets are scored with the frozen
-calibrator and threshold, never tuned on. A prediction of OUT_OF_SCOPE is never routed (R4.2,
-R6.6); out-of-scope rows count as wrong when routed (R6.5).
-
-Outputs: reports/eval/<name>.md, .json and PNGs, configs/thresholds.yaml, and an MLflow eval
-run whose ID tags every number in the report. Only an eval that meets every measurable SPEC
-10.1 target moves the `@challenger` alias to the evaluated version (R6.2); otherwise the alias
-is left unchanged and the report says so.
+Calibration and threshold are fitted on realworld_dev + oos_dev only (R6.5; `fit_routing`
+refuses any *_test split). Writes reports/eval/<name>.{md,json,png}, configs/thresholds.yaml and
+an MLflow eval run. `@challenger` moves only if every SPEC 10.1 target is met (R6.2).
 """
 
 from __future__ import annotations

@@ -2,19 +2,19 @@
 
 | | |
 |---|---|
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 2026-12-13 |
 | Owner | Sidarth Roy |
-| Status | Approved (gate 1, 2026-12-13); v1.1 domain switch approved by owner 2026-12-13 (ADR 0014); v1.2 held-out out-of-scope dev intents approved by owner 2026-12-13 (ADR 0017) |
-| Background and rationale | [PLAN.md](PLAN.md) and [docs/adr/](docs/adr/) |
+| Status | Approved (gate 1, 2026-12-13); v1.1 domain switch approved by owner 2026-12-13 (ADR 0014); v1.2 held-out out-of-scope dev intents (ADR 0017); v1.3 slim-down (ADR 0018); all approved by owner 2026-12-13 |
+| Rationale | [docs/adr/](docs/adr/) |
 
-This file is the **source of truth** for requirements. If PLAN.md, a ticket or an ADR disagrees with it, this file wins until it is changed in a reviewed PR. Words in **MUST / SHOULD / MAY** follow RFC 2119.
+This file is the **source of truth** for requirements. If a ticket or an ADR disagrees with it, this file wins until it is changed in a reviewed PR. Words in **MUST / SHOULD / MAY** follow RFC 2119.
 
 ---
 
 ## 1. Purpose
 
-Customer-support questions to a retail bank are routed to the right help documents before retrieval. A classifier assigns each query one of 11 topics, or `OUT_OF_SCOPE`. Vector search is filtered to that topic only when the classifier is confident; otherwise it searches everything. The project shows the full ML lifecycle on free infrastructure and is built by Claude Code agents.
+Customer-support questions to a retail bank are routed to the right help documents before retrieval. A classifier assigns each query one of 11 topics, or `OUT_OF_SCOPE`. Vector search is filtered to that topic only when the classifier is confident; otherwise it searches everything. The project shows the ML lifecycle on free infrastructure, kept to the bare minimum.
 
 ## 2. Scope
 
@@ -22,7 +22,7 @@ Customer-support questions to a retail bank are routed to the right help documen
 - **G1.** Three interchangeable classifiers behind one API: logistic regression on embeddings (`logreg`), int8 ONNX DistilBERT (`encoder`) and a Groq LLM (`llm`).
 - **G2.** A measured comparison of the three on accuracy, macro F1, calibration, latency and cost, on three test sets (section 5.3).
 - **G3.** A measured retrieval benefit: recall@5 and MRR with and without topic filtering (section 7).
-- **G4.** An MLOps lifecycle: versioned data, tracked experiments, model registry, eval-gated CI/CD, deploy, monitoring, drift detection and a retraining loop.
+- **G4.** An MLOps lifecycle: versioned data (DVC), tracked experiments and registry (local MLflow), eval-gated CI, deploy, basic monitoring, drift check and a retraining loop.
 - **G5.** A public repo that runs from a fresh clone with documented commands, plus a live demo.
 
 ### Non-goals
@@ -30,7 +30,7 @@ Customer-support questions to a retail bank are routed to the right help documen
 - GPU serving, Kubernetes, Triton, TorchServe.
 - User accounts or multi-tenant auth.
 - Optimising the answer quality of the generation step.
-- Any paid service or any service that needs a credit card (until optional phase P11).
+- Any paid service or any service that needs a credit card.
 
 ## 3. Users and use cases
 
@@ -39,7 +39,7 @@ Customer-support questions to a retail bank are routed to the right help documen
 | Bank customer (via a RAG app) | Asks a question; gets an answer grounded in the right help-centre chunks |
 | RAG service | Calls `/v1/search` (or `/v1/classify` then its own search) |
 | Reviewer / interviewer | Opens the demo UI, reads the README results, clones and runs it |
-| Owner | Approves gates; promotes models; reads dashboards and learning notes |
+| Owner | Approves gates; promotes models; reads learning notes |
 
 ## 4. Topic taxonomy
 
@@ -72,8 +72,6 @@ The routing label is one of 11 topics grouping the 77 Banking77 intents. Topics 
 | [Banking77](https://huggingface.co/datasets/PolyAI/banking77) (13,083 real customer queries, 77 intents) | Train / val / dev from its train split; `realworld_test` = its test split | CC BY 4.0 | No, pulled by DVC |
 | [CLINC150](https://huggingface.co/datasets/clinc/clinc_oos) `plus` | `oos` rows: out-of-scope dev/test sets and `OUT_OF_SCOPE` training examples; in-domain intents from non-banking domains: extra `OUT_OF_SCOPE` training examples | CC BY 3.0 | No |
 | Northwind Bank knowledge base (LLM-drafted, fictional bank) | Retrieval corpus | MIT (ours) | Yes, `kb/` |
-
-The airline pipeline of v1.0 (Bitext travel, airline tweets) is kept as a legacy, non-default pipeline so that `reports/eval/logreg-v1.md` stays reproducible (ADR 0014).
 
 - **R5.1** No raw or processed dataset file MAY be committed to git. CI MUST fail if a file under `data/` is tracked by git.
 - **R5.2** Every source MUST be pinned to an exact revision (Hugging Face commit hash or file checksum) in `params.yaml`.
@@ -131,8 +129,8 @@ class Classifier(Protocol):
 
 **Calibration (all three models):** fitted on `realworld_dev` + `oos_dev`, never on a test set. For `logreg` and `encoder`, choose between temperature scaling, sigmoid and isotonic by 5-fold cross-validated ECE within the dev set. For `llm`, map its self-reported confidence through isotonic regression fitted the same way. Calibration needs no extra LLM calls beyond scoring the dev set (about 500 rows; cached, R5.9).
 
-- **R6.1** Every training run MUST log to MLflow (DagsHub): git SHA, DVC data hash, config, metrics on val and all three test sets, and artifacts.
-- **R6.2** Models are registered as `support-router-<name>` and addressed by alias: `@challenger` after a passing eval, `@champion` after promotion. Serving resolves aliases at image build time.
+- **R6.1** Every training run MUST log to MLflow (local SQLite store, ADR 0018): git SHA, DVC data hash, config, metrics on val and all three test sets, and artifacts.
+- **R6.2** Models are registered as `support-router-<name>` and addressed by alias: `@challenger` after a passing eval, `@champion` after promotion. The served model files are exported from the registry and baked into the image; runtime downloads nothing.
 - **R6.3** Every registered version MUST have a model card in `docs/model-cards/` (data, config, metrics vs champion and baseline, limits, intended use).
 
 ### 6.3 Out-of-scope behaviour
@@ -166,13 +164,13 @@ Base path `/v1`. JSON only. Auth: header `X-API-Key` on `/v1/*`; health and metr
 - **R8.1** Every response carries `X-Request-ID` (echoed if the client sent one) and the model version.
 - **R8.2** Limits: 422 on invalid input; 401 without a valid key; 429 above the rate limit (default 30 requests/minute per key). If a classifier returns no prediction (`llm` deadline or error): `/v1/classify` returns 504; `/v1/search` still returns 200 with an unfiltered search and `classification: null`.
 - **R8.3** The OpenAPI schema is snapshot-tested; any change to it fails CI unless the snapshot is updated in the same PR.
-- **R8.4** Only the classification (`topic`, `confidence`, `model_version`) is cached in Redis, keyed by `(normalised query, model, model_version, thresholds_hash)`, with a 24 h TTL. `routed`, `request_id` and `latency_ms` are computed per request. A Redis outage MUST NOT fail requests.
+- **R8.4** Only the classification (`topic`, `confidence`, `model_version`) is cached, in a small in-process LRU cache (default 1,000 entries, 24 h TTL) keyed by `(normalised query, model, model_version, thresholds_hash)`. `routed`, `request_id` and `latency_ms` are computed per request. The cache is per process and empty after a restart.
 
 ## 9. Non-functional requirements
 
 | ID | Requirement | Target | How it is measured |
 |---|---|---|---|
-| N1 | Benchmark p95 latency, server-side, 1 worker, cache off | `logreg` ≤ 30 ms, `encoder` ≤ 80 ms in PR CI; `llm` ≤ 1,500 ms in the nightly live job | Locust on `ubuntu-latest` |
+| N1 | Benchmark p95 latency, server-side, 1 worker, cache off | `logreg` ≤ 30 ms, `encoder` ≤ 80 ms in PR CI; `llm` ≤ 1,500 ms in a manual live run | Locust on `ubuntu-latest` |
 | N2 | Resident memory after warm-up, all models loaded | ≤ 450 MB | CI container check (`image.yml`) |
 | N3 | Image size | ≤ 400 MB compressed | CI (`image.yml`) |
 | N4 | Monthly cost | $0; no service needing a card | `docs/costs.md`, reviewed each phase |
@@ -201,31 +199,31 @@ Base path `/v1`. JSON only. Auth: header `X-API-Key` on `/v1/*`; health and metr
 All metrics on `realworld_test` are reported with 95% bootstrap confidence intervals (1,000 resamples).
 
 ### 10.2 Gates
-- **E1. CI gate (every PR):** lint, types, tests, coverage, security scans, OpenAPI snapshot, taxonomy and KB checks, no data files in git. PR CI never calls a live LLM API: LLM calls are replayed from recorded responses committed under `tests/cassettes/` (no secrets in them). Live LLM checks run nightly and on push to `main`.
+- **E1. CI gate (every PR):** lint, types, tests, coverage, security scans, OpenAPI snapshot, taxonomy and KB checks, no data files in git. PR CI never calls a live LLM API: LLM calls are replayed from recorded responses committed under `tests/cassettes/` (no secrets in them). Live LLM checks run manually (`workflow_dispatch`) when a prompt or LLM model changes.
 - **E2. Eval gate (any PR that changes a model, prompt, threshold or data):** the candidate is blocked if (a) macro F1 on `realworld_test` is below champion − 0.01, or (b) for any topic with **≥ 50** test rows, its F1 drops by more than 0.05, or (c) ECE rises above 0.05. Topics with fewer rows are reported but do not block.
-- **E3. Prompt regression:** a golden set of 50 queries runs on every change under `prompts/`. They are drawn from `b77_val` and `realworld_dev` rows with `label_source = dataset_map` (no hand labels, no test rows). In PR CI it replays recorded responses for unchanged prompts; a changed prompt is run live by the nightly job before merge. Any regression blocks the merge.
+- **E3. Prompt regression:** a golden set of 50 queries runs on every change under `prompts/`. They are drawn from `b77_val` and `realworld_dev` rows with `label_source = dataset_map` (no hand labels, no test rows). In PR CI it replays recorded responses for unchanged prompts; a changed prompt is run live (`workflow_dispatch` on the PR branch, started by the owner) before merge. Any regression blocks the merge.
 - **E4. Deploy gate:** staging smoke tests and an eval subset pass, then the owner approves the `production` environment.
 
 ## 11. Deployment and operations
 
 - **R11.1** Images: built once per merge, pushed to GHCR, tagged with the git SHA, and promoted unchanged from staging to prod.
-- **R11.2** Hosting: Render free web services `support-query-router-staging` and `support-query-router-prod`, defined in Terraform; Terraform state in Terraform Cloud free.
+- **R11.2** Hosting: Render free web services `support-query-router-staging` and `support-query-router-prod`, defined in one `render.yaml` Blueprint. The live demo uses a Qdrant Cloud free cluster, kept awake by a weekly job and rebuilt by a script if it is deleted.
 - **R11.3** Secrets live only in GitHub secrets, Render env vars and the local `.env`. `.env.example` lists every variable with a placeholder.
 - **R11.4** Rollback is a `workflow_dispatch` workflow that redeploys a given previous SHA.
 - **R11.5** Runbooks in `docs/runbooks/` for every alert and for rollback.
 
 ## 12. Monitoring
 
-- **R12.1** OpenTelemetry traces, metrics and logs to Grafana Cloud free.
+- **R12.1** The API exposes Prometheus metrics at `/metrics`; an optional local Prometheus + Grafana Compose profile (off by default) shows them.
 - **R12.2** Metrics: request count, error count, latency histogram per model, confidence histogram per model, fallback rate, cache hit rate, LLM tokens and estimated cost.
 - **R12.3** SLOs (prod, 7-day window): error rate < 1%; p95 latency within N1 × 3 (free-tier CPU allowance).
-- **R12.4** Alerts: error rate, p95, fallback rate > 2× its 7-day baseline. Each alert links its runbook.
-- **R12.5** Weekly drift job (GitHub Actions + Evidently) on logged queries vs the training reference: query length, embedding distribution, predicted-topic mix. Report published to GitHub Pages.
+- **R12.4** No hosted alerting (ADR 0018). The weekly job (R12.5) fails, linking the runbook, when an SLO is missed or the fallback rate exceeds 2× its 7-day baseline.
+- **R12.5** Weekly drift job (GitHub Actions + Evidently) on logged queries vs the training reference: query length, embedding distribution, predicted-topic mix. Report committed under `reports/drift/`.
 - **R12.6** Retraining loop: low-confidence queries → jury consensus labels → `ml-auditor` sample check → appended as a new data version → retrain → E2 → `@challenger` → promotion through E4.
 
 ## 13. Delivery process
 
-Built by Claude Code agents following [CLAUDE.md](CLAUDE.md) and the playbook, with five owner gates:
+Built in small tickets following [CLAUDE.md](CLAUDE.md), with five owner gates:
 
 1. Approve this SPEC and each phase's ticket list.
 2. Create accounts and add keys (agents never handle credentials).
@@ -233,7 +231,20 @@ Built by Claude Code agents following [CLAUDE.md](CLAUDE.md) and the playbook, w
 4. Approve production deploys.
 5. Read each phase's learning note in `docs/learning/`.
 
-Phases P0–P10 (P11 optional) and their "done when" checks are defined in [PLAN.md §5](PLAN.md). Tickets live in `tickets/`.
+Phases (each ticket lists its own "done when" checks in `tickets/`):
+
+| Phase | What | Done when |
+|---|---|---|
+| P0–P1 | Spec, ADRs, skeleton, CI, local Compose | Fresh clone passes `task install && task all`; `task up` serves `/healthz` |
+| P2 | Data pipeline, eval sets, knowledge base | `dvc repro` reproduces identical hashes; dataset card exists |
+| P3 | logreg baseline, eval harness, calibration, threshold | One command writes the eval report; model card exists |
+| P4 | LLM classifier and jury | Comparison table has an LLM column; prompt regression runs |
+| P5 | DistilBERT on Kaggle, ONNX int8 | All three models compared on all test sets |
+| P6 | Serving API and image | N1–N3 met; OpenAPI snapshot test |
+| P7 | RAG routing eval (headline result) | README results table cites run IDs |
+| P8 | Render deploy (`render.yaml`), Qdrant Cloud, rollback | Staging and prod live; rollback rehearsed |
+| P9 | Monitoring, drift, retraining loop | Drift report and one retrain cycle committed |
+| P10 | README, demo, polish | Fresh-clone check passes |
 
 ## 14. Open decisions
 
@@ -241,5 +252,4 @@ Phases P0–P10 (P11 optional) and their "done when" checks are defined in [PLAN
 |---|---|---|
 | D1 | GitHub username / org for the repo and GHCR image name | Resolved: `Sidarth-Roy` (repo `support-query-router`) |
 | D2 | Which Groq and Gemini model IDs form the jury | Chosen in T-203 from the providers' current free model lists; recorded in an ADR |
-| D3 | Mapping of ambiguous tweet reasons | Obsolete in v1.1: tweets are no longer used (ADR 0014) |
-| D4 | How a changed prompt gets a live E3 run before merge (a manual `workflow_dispatch` on the PR branch vs waiting for nightly) | `workflow_dispatch` on the PR branch, run by the owner |
+| D4 | How a changed prompt gets a live E3 run before merge | Resolved: `workflow_dispatch` on the PR branch, run by the owner |

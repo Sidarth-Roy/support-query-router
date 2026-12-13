@@ -53,6 +53,16 @@ tasks:
     cmds:
       - uv run --group pipeline python -m support_query_router.evaluation.run_eval --model {{.MODEL}} {{.CLI_ARGS}}
 
+  up:
+    desc: Build and start the local stack (API + Qdrant) and wait until healthy
+    cmds:
+      - docker compose -f docker/compose.yaml up -d --build --wait
+
+  down:
+    desc: Stop the local stack (the Qdrant volume is kept)
+    cmds:
+      - docker compose -f docker/compose.yaml down
+
   all:
     desc: Lint, typecheck and test
     cmds:

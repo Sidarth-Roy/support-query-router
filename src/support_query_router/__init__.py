@@ -1,4 +1,4 @@
-"""support-query-router: route airline support questions to the right policy documents."""
+"""support-query-router: route bank support questions to the right help documents."""
 
 from importlib.metadata import PackageNotFoundError, version
 

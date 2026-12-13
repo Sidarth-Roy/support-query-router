@@ -7,7 +7,7 @@ description: Create a new ticket file tickets/T-<phase><nn>-<slug>.md from ticke
 
 Tickets are shared files (CLAUDE.md lane `shared`): only the lead session writes them.
 
-1. Read SPEC.md requirements the ticket covers, PLAN.md for the phase, and tickets/TEMPLATE.md.
+1. Read the SPEC.md requirements the ticket covers (phases: SPEC §13) and tickets/TEMPLATE.md.
 2. Pick the id: `T-<phase digit(s)><nn>`, next free number in that phase (list tickets/ to check). Slug: lowercase words joined by hyphens.
 3. Copy TEMPLATE.md to `tickets/T-<id>-<slug>.md` and fill every section:
    - Phase, Lane (one lane from CLAUDE.md), Owner, Depends on, Model (sonnet by default, opus for tricky ML work, haiku for trivial), Status: todo.
