@@ -1,5 +1,7 @@
 # syntax=docker/dockerfile:1
 # Build from the repo root:  docker build -f docker/api.Dockerfile -t support-query-router-api .
+# Export the model first (README) so models/serving/logreg.json is baked in; without it the
+# image still builds, /readyz returns 503 and /v1/classify returns 503.
 
 ARG PYTHON_IMAGE=python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 
@@ -21,10 +23,18 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable
 
+# Bake the embedding model in: the runtime downloads nothing (SPEC R6.2).
+ARG EMBEDDING_MODEL=BAAI/bge-small-en-v1.5
+RUN /app/.venv/bin/python -c "import sys; from fastembed import TextEmbedding; \
+TextEmbedding(sys.argv[1], cache_dir='/app/models/fastembed')" "$EMBEDDING_MODEL"
+
 FROM ${PYTHON_IMAGE} AS runtime
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
+    HF_HUB_OFFLINE=1 \
+    MODEL_DIR=/app/models/serving \
+    THRESHOLDS_PATH=/app/models/serving/thresholds.yaml \
     PORT=8000
 # Apply Debian security fixes: the pinned base can lag behind (Trivy gate, SPEC N-security).
 RUN apt-get update \
@@ -34,11 +44,15 @@ RUN groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
 WORKDIR /app
 COPY --from=builder --chown=app:app /app/.venv /app/.venv
+# Model files stay root-owned and read-only for the app user.
+COPY --from=builder /app/models/fastembed /app/models/fastembed
+# The [s] and [n] globs make the model file optional (a glob may match nothing).
+COPY configs/thresholds.yaml model[s]/serving/logreg.jso[n] /app/models/serving/
 USER 10001:10001
 EXPOSE 8000
 
 # No curl in the slim image: use the standard library.
-HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
+HEALTHCHECK --interval=15s --timeout=10s --start-period=60s --retries=3 \
     CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/healthz' % os.environ.get('PORT', '8000'), timeout=2)"]
 
 # Shell form via sh -c so $PORT (set by Render) is honoured; exec keeps uvicorn as PID 1.
