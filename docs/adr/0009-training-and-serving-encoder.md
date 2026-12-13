@@ -7,7 +7,7 @@
 The dev machine has an AMD iGPU with no CUDA. Serving has 0.1 vCPU and 512 MB (SPEC N1, N2).
 
 ## Decision
-Fine-tune DistilBERT on **Kaggle Notebooks** GPUs. The agent drives it with the Kaggle CLI (`kaggle kernels push`, `status`, `output`), and the notebook installs the repo at a pinned git SHA. Export with Optimum to ONNX, apply dynamic **int8** quantisation, and serve with onnxruntime on CPU.
+Fine-tune DistilBERT on **Kaggle Notebooks** GPUs. A script drives it with the Kaggle CLI (`kaggle kernels push`, `status`, `output`), and the notebook installs the repo at a pinned git SHA. Export with Optimum to ONNX, apply dynamic **int8** quantisation, and serve with onnxruntime on CPU.
 
 ## Alternatives considered
 - Colab: no official CLI for headless runs; kept as a manual backup.

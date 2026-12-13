@@ -1,4 +1,4 @@
-"""Fail if git tracks dataset or model files (SPEC R5.1, CLAUDE.md hard constraints).
+"""Fail if git tracks dataset or model files (SPEC R5.1).
 
 Forbidden: anything under data/ (any case), and data or model files (*.onnx, *.parquet,
 *.csv, *.pt, *.pth, *.safetensors, *.pkl, *.joblib, *.skops) outside tests/fixtures/.

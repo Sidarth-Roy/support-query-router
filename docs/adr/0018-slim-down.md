@@ -4,7 +4,7 @@
 - Date: 2026-12-13
 
 ## Context
-The plan had grown past what the project needs (CLAUDE.md rule 0). The owner cannot sign up for DagsHub, and several services (Upstash, Grafana Cloud, Terraform Cloud) add accounts and keys for little value at demo scale.
+The plan had grown past what the project needs. The owner cannot sign up for DagsHub, and several services (Upstash, Grafana Cloud, Terraform Cloud) add accounts and keys for little value at demo scale.
 
 ## Decision
 - **Keep:** logreg, DistilBERT (Kaggle), Groq LLM classifier, LLM jury (Groq + Gemini), local MLflow, DVC, FastAPI, Docker and Compose, Qdrant (local in Compose; Qdrant Cloud free for the live demo), release-please, CI, CodeQL, image scan, optional local Prometheus + Grafana profile, Render free.

@@ -8,4 +8,4 @@
 <!-- Risks, open questions and follow-ups. -->
 
 ## Concept
-<!-- Short paragraph linking the docs page used (CLAUDE.md rule 14). -->
+<!-- Short paragraph linking the docs page used. -->

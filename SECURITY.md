@@ -20,7 +20,7 @@ Only the latest release and the `main` branch receive fixes. The project is pre-
 - Secrets live only in GitHub Actions secrets, Render environment variables and the local `.env` file. `.env` is git-ignored and never committed.
 - `.env.example` lists every variable with a placeholder value only.
 - Never paste a key or token into an issue, PR, commit message, log or screenshot.
-- Agents never create accounts, read `.env` or handle credentials (CLAUDE.md rules 7 and 13).
+- Credentials live only in `.env` (git-ignored) and GitHub secrets; they are never committed or pasted into issues.
 - If a secret is exposed, revoke it at the provider first, then replace it. Removing it from git history is not enough.
 - CI runs gitleaks, CodeQL and Trivy (SPEC N7). The container runs as a non-root user.
 - Datasets are never committed (SPEC R5.1).
