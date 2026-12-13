@@ -17,7 +17,10 @@
       "Bash(gh pr merge)",
       "Bash(gh pr merge *)",
       "Bash(terraform destroy)",
-      "Bash(terraform destroy *)"
+      "Bash(terraform destroy *)",
+      "Read(**/.env)",
+      "Bash(gh api *merge*)",
+      "Bash(terraform apply *-destroy*)"
     ],
     "ask": [
       "Bash(git push *)",
@@ -27,6 +30,17 @@
     ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_shell.py\""
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write",
