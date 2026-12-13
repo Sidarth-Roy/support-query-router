@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-13 |
 | Owner | Sidarth Roy |
-| Status | Approved (gate 1, 2026-12-13); v1.1 domain switch approved by owner 2026-12-13 (ADR 0014) |
+| Status | Approved (gate 1, 2026-12-13); v1.1 domain switch approved by owner 2026-12-13 (ADR 0014); v1.2 held-out out-of-scope dev intents approved by owner 2026-12-13 (ADR 0017) |
 | Background and rationale | [PLAN.md](PLAN.md) and [docs/adr/](docs/adr/) |
 
 This file is the **source of truth** for requirements. If PLAN.md, a ticket or an ADR disagrees with it, this file wins until it is changed in a reviewed PR. Words in **MUST / SHOULD / MAY** follow RFC 2119.
@@ -93,9 +93,10 @@ The airline pipeline of v1.0 (Bitext travel, airline tweets) is kept as a legacy
 |---|---|---|
 | `b77_val` | Banking77 train split, 15% (R5.5) | Dataset labels → taxonomy |
 | `realworld_dev` | Banking77 train split, 15% (R5.5) | Dataset labels → taxonomy |
-| `realworld_test` | Banking77 test split (3,080 rows, all 77 intents) | Dataset labels → taxonomy |
-| `oos_dev`, `oos_test` | CLINC150 `oos` rows from CLINC's own val / test splits | By construction: expected outcome is fallback |
-| `oos_train` | CLINC150 `oos` train rows + in-domain train rows of non-banking CLINC domains (a fixed list in `configs/label_maps/clinc_oos.yaml`) | By construction: `OUT_OF_SCOPE` |
+| `realworld_test` | Banking77 test split (3,080 source rows, 3,076 after exact-duplicate removal; all 77 intents) | Dataset labels → taxonomy |
+| `oos_dev` | CLINC150 `oos` rows from CLINC's val split + rows of the held-out non-banking intents (R5.13) | By construction: expected outcome is fallback |
+| `oos_test` | CLINC150 `oos` rows from CLINC's test split | By construction: expected outcome is fallback |
+| `oos_train` | CLINC150 `oos` train rows + in-domain train rows of non-banking CLINC domains (a fixed list in `configs/label_maps/clinc_oos.yaml`), minus the held-out intents (R5.13) | By construction: `OUT_OF_SCOPE` |
 
 `b77_val` is for model selection (e.g. `C`, early stopping); `realworld_dev` + `oos_dev` are for calibration and threshold selection (R6.5, ADR 0012). CLINC150 intents from the banking and credit-card domains are never used as out-of-scope examples, because they overlap the topics.
 
@@ -104,13 +105,14 @@ The airline pipeline of v1.0 (Bitext travel, airline tweets) is kept as a legacy
 - **R5.10** The dataset card MUST report rows per split and per topic, the jury audit result, and an `ml-auditor` audit of 200 randomly sampled `realworld_test` rows. Target: fewer than 5% judged wrong.
 - **R5.11** `realworld_test` MUST contain at least 300 rows and `realworld_dev` at least 200, and every topic MUST have at least 50 `realworld_test` rows. Per-topic counts are reported in the dataset card.
 - **R5.12** Fair comparison: the primary comparison table (G2) uses only `label_source = dataset_map` rows, so all three classifiers, including `llm`, are scored on identical rows that no juror labelled. Any jury-labelled rows are reported in a second table for `logreg` and `encoder` only.
+- **R5.13** (v1.2, ADR 0017) `oos_dev` MUST reflect the out-of-scope share of the test mixture. A seeded draw (`params.yaml` `oos.dev_heldout`) picks whole intents from the `included` CLINC list, at least one per domain; every row of those intents goes to `oos_dev` and none to `oos_train`. Rows are added to `oos_dev` (CLINC val rows first, then a seeded sample of train rows) until `oos_dev / (realworld_dev + oos_dev)` is within ±1 point of `oos_test / (realworld_test + oos_test)`. Only row counts of the test sets are read, never their text, labels or predictions. A held-out intent never appears in `oos_train`, and the leakage check covers it.
 
 ## 6. Models
 
 ### 6.1 Common interface
 ```python
 class Prediction(BaseModel):
-    topic: Topic                # enum of the 11 topics
+    topic: Label                # one of the 11 topics, or OUT_OF_SCOPE (R4.2)
     confidence: float           # calibrated, 0..1
     model_name: Literal["logreg", "encoder", "llm"]
     model_version: str          # registry version or prompt version

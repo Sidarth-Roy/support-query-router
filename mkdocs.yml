@@ -73,6 +73,7 @@ nav:
       - "0014 Switch to Banking77": adr/0014-switch-to-banking77.md
       - "0015 OUT_OF_SCOPE class": adr/0015-explicit-out-of-scope-class.md
       - "0016 Dedupe rules": adr/0016-dedupe-and-junk-row-rules.md
+      - "0017 Held-out OOS dev intents": adr/0017-held-out-oos-dev-intents.md
       - Template: adr/0000-template.md
   - Setup: setup.md
   - Costs: costs.md
