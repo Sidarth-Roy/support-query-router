@@ -31,7 +31,7 @@ task up                               # 4. API + Qdrant in Docker, waits until h
 curl http://127.0.0.1:8000/healthz    # 5. {"status":"ok"}
 ```
 
-`task down` stops the stack. Without Docker: `uv run uvicorn support_query_router.serving.app:app --port 8000`. Checks: `task all` (lint, types, tests).
+`task down` stops the stack. Without Docker: `uv run uvicorn support_query_router.serving.app:app --port 8000`. Checks: `task all` (lint, types, tests). Commit hooks: run `uv run pre-commit install` once. How this setup works: [learning notes](docs/learning.md).
 
 ## Links
 
