@@ -5,7 +5,7 @@
 - Owner: agent
 - Depends on: SPEC v1.1, ADR 0014, ADR 0016
 - Model: opus
-- Status: todo
+- Status: done
 
 ## Goal
 `dvc repro` builds the v1.1 splits from Banking77 and CLINC150: `b77_train`, `b77_val`, `realworld_dev`, `realworld_test`, `oos_train`, `oos_dev`, `oos_test`, with the taxonomy of SPEC section 4.
