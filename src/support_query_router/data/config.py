@@ -100,7 +100,7 @@ class DevHeldoutParams(_Strict):
 
     seed: int
     per_domain: int = Field(ge=1)
-    share_tolerance: float = Field(gt=0.0, lt=0.5)
+    share_tolerance: float = Field(gt=0.0, le=0.01)  # SPEC R5.13: within +-1 point
 
 
 class OosParams(_Strict):

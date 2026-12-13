@@ -141,6 +141,11 @@ def _heldout_section(every: pd.DataFrame, heldout: HeldoutDraw) -> list[str]:
         f"(`params.yaml` `oos.dev_heldout`: {heldout.per_domain_param} per domain configured, "
         f"{heldout.per_domain_used} used). None of their rows is in oos_train. {escalation}",
         md_table(["CLINC domain", "held-out intent", "oos_dev rows"], rows),
+        "Held-out train rows beyond the oos_dev size are used nowhere (row `oos dev heldout "
+        "train rows unused` above). Limitation: some held-out intents have related intents in "
+        "the same domain that stay in oos_train (e.g. calendar / calendar_update), so a held-out "
+        "intent is new as an intent but not always as a topic; and oos_test is only CLINC "
+        "`oos` rows while most oos_dev rows are in-domain CLINC intents.",
         "The test share uses only the row counts of `realworld_test` and `oos_test` (read "
         "without any column), never their text, labels or predictions. ADR 0017 was written "
         "after the logreg v2 test result was seen; it changes the dev set's design, not a model.",

@@ -258,6 +258,7 @@ def test_pipeline_end_to_end(workdir: Path, capsys: pytest.CaptureFixture[str]) 
     )
     assert f"{test_share:.4f}" in eval_report and "after the logreg v2 test result" in eval_report
     assert "no extra intents were drawn" in eval_report
+    assert "| oos dev heldout train rows unused |" in eval_report and "Limitation:" in eval_report
 
 
 def test_pipeline_is_deterministic(workdir: Path) -> None:

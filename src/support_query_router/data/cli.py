@@ -349,6 +349,9 @@ def _build_dev_and_train(
         per_domain += 1
     stats |= dev_stats
     dev = usable_dev.iloc[: target.target]
+    stats["oos_dev_heldout_train_rows_unused"] = int(
+        (usable_dev.iloc[target.target :]["dev_source"] == "heldout_train").sum()
+    )
     for source in DEV_SOURCES:
         stats[f"oos_dev_{source}_rows"] = int((dev["dev_source"] == source).sum())
     deduper.keep(dev)

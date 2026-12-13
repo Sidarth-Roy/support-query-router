@@ -76,7 +76,7 @@ def test_default_params_hold_out_dev_intents() -> None:
     params = v11.load_params(REPO / "params.yaml")
     held = params.oos.dev_heldout
     assert (held.seed, held.per_domain, held.share_tolerance) == (42, 1, 0.01)
-    for bad in ({"per_domain": 0}, {"share_tolerance": 0.0}, {"share_tolerance": 0.5}):
+    for bad in ({"per_domain": 0}, {"share_tolerance": 0.0}, {"share_tolerance": 0.011}):
         raw = params.model_dump()
         raw["oos"]["dev_heldout"] |= bad
         with pytest.raises(ValidationError):
