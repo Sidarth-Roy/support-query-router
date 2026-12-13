@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Project
-travel-rag-router: classifies airline support questions into 11 topics before
+support-query-router: classifies airline support questions into 11 topics before
 RAG retrieval, with a confidence fallback to unfiltered search. Three classifiers
 (logreg on embeddings, ONNX int8 DistilBERT, Groq LLM) behind one FastAPI service.
 SPEC.md is the source of truth. PLAN.md is background. Tickets live in tickets/.
@@ -21,7 +21,7 @@ Hard constraints:
 - Lint and typecheck: task lint typecheck                           [T-101]
 - Check keys are set (prints no values): task check-env             [T-101]
 - Run locally: docker compose -f docker/compose.yaml up -d          [T-104]
-- Run API without Docker: uv run uvicorn travel_rag_router.serving.app:app --port 8000
+- Run API without Docker: uv run uvicorn support_query_router.serving.app:app --port 8000
 - Eval: task eval MODEL=<registry-uri>                              [P3]
 
 ## Rules for the agent
@@ -66,12 +66,12 @@ Hard constraints:
 ## Lanes (file ownership for parallel work)
 Each lane also owns the tests for its code: tests/**/test_<module>*.py and
 tests/fixtures/<lane>/. Only one ticket per lane runs at a time.
-- data:     src/travel_rag_router/data/, configs/taxonomy.yaml, configs/label_maps/, dvc.yaml, params.yaml, .dvc/config
-- kb:       kb/, scripts/draft_kb.py, src/travel_rag_router/retrieval/
-- models:   src/travel_rag_router/{features,models,training,evaluation}/, prompts/, configs/train_*.yaml, configs/thresholds.yaml, notebooks/, tests/cassettes/
-- serving:  src/travel_rag_router/serving/ (except telemetry.py), docker/, .dockerignore, .github/workflows/image.yml
+- data:     src/support_query_router/data/, configs/taxonomy.yaml, configs/label_maps/, dvc.yaml, params.yaml, .dvc/config
+- kb:       kb/, scripts/draft_kb.py, src/support_query_router/retrieval/
+- models:   src/support_query_router/{features,models,training,evaluation}/, prompts/, configs/train_*.yaml, configs/thresholds.yaml, notebooks/, tests/cassettes/
+- serving:  src/support_query_router/serving/ (except telemetry.py), docker/, .dockerignore, .github/workflows/image.yml
 - infra:    infra/, .github/workflows/deploy*.yml, .github/workflows/rollback.yml
-- obs:      src/travel_rag_router/monitoring/, src/travel_rag_router/serving/telemetry.py, docs/dashboards/, .github/workflows/drift.yml
+- obs:      src/support_query_router/monitoring/, src/support_query_router/serving/telemetry.py, docs/dashboards/, .github/workflows/drift.yml
 - ci:       .github/workflows/{ci,codeql,nightly}.yml, .github/dependabot.yml, .github/PULL_REQUEST_TEMPLATE.md, .github/ISSUE_TEMPLATE/
 - agent:    .claude/ (agents, skills, hooks; settings.json changes need owner approval)
 - docs:     docs/ (except adr/ and dashboards/), mkdocs.yml, .github/workflows/docs.yml, README.md, LICENSE, SECURITY.md, CONTRIBUTING.md, release-please files

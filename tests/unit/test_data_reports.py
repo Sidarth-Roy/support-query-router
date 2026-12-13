@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from travel_rag_router.data.reports import count_table, md_table, write_text
+from support_query_router.data.reports import count_table, md_table, write_text
 
 
 def test_md_table() -> None:

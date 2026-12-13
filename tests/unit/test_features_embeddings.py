@@ -7,7 +7,7 @@ from typing import Any
 import numpy as np
 import pytest
 
-from travel_rag_router.features.embeddings import FastEmbedEmbedder, cached_embed, texts_hash
+from support_query_router.features.embeddings import FastEmbedEmbedder, cached_embed, texts_hash
 
 
 class CountingEmbedder:

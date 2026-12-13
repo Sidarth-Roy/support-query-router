@@ -1,10 +1,10 @@
-# Project plan: travel-rag-router
+# Project plan: support-query-router
 
 As of 2026-12-12. Source: *Project Ideas* doc, Idea 1. Build process: *Claude Code build playbook*.
 
 > **Status:** background document. [SPEC.md](SPEC.md) is the source of truth and wins where they differ (for example: dev splits for calibration, the static demo page, ticket numbers).
 
-**Name:** `travel-rag-router` (Python package `travel_rag_router`). It says what the project is in three words: a travel-domain **RAG** system with a **router** in front of retrieval. Licence: **MIT** for the code. The dataset keeps its own licence and is never committed to the repo (section 2, ADR 0002).
+**Name:** `support-query-router` (Python package `support_query_router`). It says what the project is in three words: a travel-domain **RAG** system with a **router** in front of retrieval. Licence: **MIT** for the code. The dataset keeps its own licence and is never committed to the repo (section 2, ADR 0002).
 
 **One-line pitch for the portfolio:** "I compared three classifiers that route airline support questions to the right policy documents. I shipped the cheapest one that met the bar and gated every deploy on evals. Routing raised retrieval recall@5 by N points, and the whole system runs on a $0 budget."
 
@@ -15,7 +15,7 @@ This file is the input for Stage 1. Once you agree with it, Claude turns it into
 | Question | Decision |
 |---|---|
 | Cloud account | Free services that need **no credit card** first (section 3). Azure Container Apps is an optional later phase (P11) if you decide to add a card |
-| Repo name, licence | `travel-rag-router`, MIT |
+| Repo name, licence | `support-query-router`, MIT |
 | Domain | Airline and travel. The Bitext travel dataset has 11 ready-made categories that map almost 1:1 onto policy topics (baggage, refunds, check-in…), which fits the routing objective better than Banking77 |
 | Who builds it | **Claude Code agents and subagents** write all code, data, tests and docs. You set direction and approve at five gates (section 5) |
 | Hand labelling | **None.** Test labels come from the datasets' own human labels, mapped to topics, with a two-model LLM jury for ambiguous rows (ADR 0003) |
@@ -102,8 +102,8 @@ Free tiers change. Ticket T-002 re-checks each one on signup and records it in `
 ## 4. Repository layout and engineering standards
 
 ```
-travel-rag-router/
-├── src/travel_rag_router/
+support-query-router/
+├── src/support_query_router/
 │   ├── data/          # ingest, taxonomy, split, validation (Pandera), real-world set builder
 │   ├── features/      # embedding wrapper (FastEmbed)
 │   ├── models/        # Classifier protocol + logreg, encoder_onnx, llm
@@ -246,7 +246,7 @@ Each phase ends with its "done when" checks passing and its PRs merged.
     - Training: embed with bge-small, train scikit-learn `LogisticRegression` (class-weighted), tune `C` on the validation split, then calibrate (compare isotonic and sigmoid).
     - Eval harness, run on **all three test sets**: accuracy, macro F1, per-class report, confusion matrix (watch FLIGHT vs TRIP), ECE with a reliability diagram, and a latency bench (p50 and p95, single and batch).
     - Threshold selection: the lowest confidence at which filtered-route precision meets the target, fitted on `realworld_dev` + `oos_dev` (SPEC R6.5), never on a test set.
-    - Log every run to MLflow on DagsHub and register the model as `travel-router-logreg@challenger`.
+    - Log every run to MLflow on DagsHub and register the model as `support-router-logreg@challenger`.
 - **Learn:** embeddings as features, calibration, the precision/coverage trade-off, experiment tracking, registry aliases.
 - **Done when:** baseline numbers are in MLflow; one command produces the eval report (Markdown and plots); model card v1 exists.
 
@@ -386,7 +386,7 @@ Agents build it, so the learning comes from reading and questioning what they bu
 
 ```markdown
 ## Project
-travel-rag-router: classifies airline support questions into 11 topics before
+support-query-router: classifies airline support questions into 11 topics before
 RAG retrieval, with a confidence fallback to unfiltered search. Three classifiers
 (LR on embeddings, ONNX int8 DistilBERT, Groq LLM) behind one FastAPI service.
 SPEC.md is the source of truth. Tickets live in tickets/. Python 3.12, uv.

@@ -2762,7 +2762,7 @@ wheels = [
 ]
 
 [[package]]
-name = "travel-rag-router"
+name = "support-query-router"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

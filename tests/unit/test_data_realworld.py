@@ -4,8 +4,8 @@ from typing import Any
 import pandas as pd
 import pytest
 
-from travel_rag_router.data.config import read_yaml
-from travel_rag_router.data.realworld import (
+from support_query_router.data.config import read_yaml
+from support_query_router.data.realworld import (
     ClincLabelMap,
     LabelMapError,
     TweetLabelMap,
@@ -13,7 +13,7 @@ from travel_rag_router.data.realworld import (
     parse_class_label_names,
     tweet_candidates,
 )
-from travel_rag_router.data.taxonomy import load_taxonomy
+from support_query_router.data.taxonomy import load_taxonomy
 
 REPO = Path(__file__).resolve().parents[2]
 FIXTURES = REPO / "tests" / "fixtures" / "data"

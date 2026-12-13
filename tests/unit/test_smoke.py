@@ -1,6 +1,6 @@
 import importlib
 
-import travel_rag_router
+import support_query_router
 
 SUBPACKAGES = [
     "data",
@@ -15,10 +15,10 @@ SUBPACKAGES = [
 
 
 def test_version_is_a_string() -> None:
-    assert isinstance(travel_rag_router.__version__, str)
-    assert travel_rag_router.__version__
+    assert isinstance(support_query_router.__version__, str)
+    assert support_query_router.__version__
 
 
 def test_all_subpackages_import() -> None:
     for name in SUBPACKAGES:
-        importlib.import_module(f"travel_rag_router.{name}")
+        importlib.import_module(f"support_query_router.{name}")

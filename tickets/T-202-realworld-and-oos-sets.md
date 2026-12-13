@@ -11,7 +11,7 @@
 `realworld_dev`, `realworld_test`, `oos_dev` and `oos_test` exist, built from human-written public text with dataset-native labels mapped to topics.
 
 ## Files
-configs/label_maps/{clinc.yaml,tweets.yaml}, src/travel_rag_router/data/{realworld.py,text_clean.py}, dvc.yaml (new stage), tests/unit/test_data_realworld*.py
+configs/label_maps/{clinc.yaml,tweets.yaml}, src/support_query_router/data/{realworld.py,text_clean.py}, dvc.yaml (new stage), tests/unit/test_data_realworld*.py
 
 ## Facts checked on 2026-12-13
 - CLINC150 `plus` config, HF `clinc/clinc_oos` revision `155b9c710419136e17307b80d0a13e68cd46b4ec`, Parquet with columns text, intent (int label; names in the dataset card); licence tag cc-by-3.0. Splits: train 15,250, validation 3,100, test 5,500.

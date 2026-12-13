@@ -8,11 +8,11 @@
 - Status: done
 
 ## Goal
-An installable, empty `travel_rag_router` package with all quality tooling configured, and the commands in CLAUDE.md working.
+An installable, empty `support_query_router` package with all quality tooling configured, and the commands in CLAUDE.md working.
 
 ## Files
 pyproject.toml, uv.lock, .python-version (3.12), Taskfile.yml, .pre-commit-config.yaml, .env.example,
-src/travel_rag_router/__init__.py (with `__version__`), src/travel_rag_router/{data,features,models,training,evaluation,retrieval,serving,monitoring}/__init__.py,
+src/support_query_router/__init__.py (with `__version__`), src/support_query_router/{data,features,models,training,evaluation,retrieval,serving,monitoring}/__init__.py,
 tests/unit/test_smoke.py, tests/unit/test_check_env.py, scripts/check_env.py
 
 ## Requirements

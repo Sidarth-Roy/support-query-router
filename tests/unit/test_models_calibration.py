@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from travel_rag_router.models.calibration import (
+from support_query_router.models.calibration import (
     IdentityCalibrator,
     IsotonicCalibrator,
     SigmoidCalibrator,

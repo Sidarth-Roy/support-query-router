@@ -1,9 +1,9 @@
 # Training config for the `logreg` classifier (SPEC 6.2, ticket T-301).
-# Run: uv run --group pipeline python -m travel_rag_router.training.train_logreg
+# Run: uv run --group pipeline python -m support_query_router.training.train_logreg
 seed: 42
-registered_name: travel-router-logreg
+registered_name: support-router-logreg
 alias: challenger
-experiment: travel-router
+experiment: support-router
 
 embedding:
   model_name: BAAI/bge-small-en-v1.5

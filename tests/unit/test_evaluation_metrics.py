@@ -3,7 +3,7 @@ import math
 import numpy as np
 import pytest
 
-from travel_rag_router.evaluation import metrics as m
+from support_query_router.evaluation import metrics as m
 
 
 def test_ece_zero_when_confidence_matches_accuracy() -> None:

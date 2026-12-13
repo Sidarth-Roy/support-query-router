@@ -51,7 +51,7 @@ def test_forbidden_paths_are_reported(path: str) -> None:
         "data/dvc.lock",
         "tests/fixtures/tiny.csv",
         "tests/fixtures/models/tiny.onnx",
-        "src/travel_rag_router/app.py",
+        "src/support_query_router/app.py",
         "database/schema.sql",
     ],
 )
