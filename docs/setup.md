@@ -20,7 +20,7 @@ Free plan only: stop if Render asks for a card. Guides: [Blueprints](https://ren
 5. **Secrets.** Render asks once for the `sync: false` values of each service: `API_KEY`, `GROQ_API_KEY`, `QDRANT_URL`, `QDRANT_API_KEY`. Use a different `API_KEY` per service. Later Blueprint syncs never change them; edit them in the service's Environment page.
 6. **Deploy hooks.** For each service, copy Settings > Deploy Hook into the secret `RENDER_DEPLOY_HOOK` of the matching GitHub environment (`staging` or `production`). Store it as an environment secret only, never a repository secret, and keep the environment rules: `staging` deploys only from `main`; `production` only from `support-query-router-v*` tags, with you as required reviewer. These rules are what stop a modified workflow on another branch from reading the hook. The hook URL is a secret: regenerate it in Render if it leaks.
 7. **Staging** then deploys itself after each green `image.yml` run on `main` (workflow `deploy`).
-8. **Production** deploys when a release tag is pushed and you approve the `production` environment. Tags made by release-please with the default `GITHUB_TOKEN` do not start workflows, so start it from the tag: `gh workflow run deploy.yml --ref support-query-router-vX.Y.Z`, then approve.
+8. **Production.** Merging a release PR makes release-please start the `deploy` workflow for the new tag (a tag made with the default token would not trigger it). Approve the `production` environment in the run. To redeploy a release by hand: `gh workflow run deploy.yml --ref support-query-router-vX.Y.Z`.
 9. **Check.** `curl https://<service>.onrender.com/readyz` returns `{"status":"ready"}`. Free services sleep after 15 minutes idle; the first request takes about a minute.
 
 ## Costs
