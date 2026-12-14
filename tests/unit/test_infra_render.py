@@ -60,3 +60,16 @@ def test_production_trigger_matches_release_please_tags() -> None:
     tag_prefix = config["packages"]["."]["package-name"] + "-v"  # include-component-in-tag
     assert f'tags: ["{tag_prefix}*"]' in DEPLOY
     assert f"refs/tags/{tag_prefix}" in DEPLOY
+
+
+def test_deploy_expressions_stay_out_of_scripts() -> None:
+    """`${{ }}` only in env:/if: lines, so no event field reaches a shell (script injection)."""
+    for line in DEPLOY.splitlines():
+        if "${{" in line:
+            assert re.match(r"\s*(if:|[A-Z_]+:)", line), line
+
+
+def test_deploy_hook_image_is_always_ours() -> None:
+    uses = re.findall(r"imgURL=(\S+)", DEPLOY)
+    assert uses and all(u.startswith('$img"') for u in uses)
+    assert f"IMAGE: {IMAGE}" in DEPLOY or f"IMAGE={IMAGE}" in DEPLOY
