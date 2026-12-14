@@ -6,7 +6,8 @@ Northwind Bank is a fictional app-based retail bank. Use these facts and never c
   currency GBP; the app holds 30 currencies. Available to residents of the UK and EEA.
 - Cards: Visa debit cards. First physical card free. Every replacement (lost, stolen,
   damaged, swallowed or expiring card) costs GBP 5 and arrives in 3-5 working days; express
-  delivery in 1-2 working days costs GBP 10 instead. Up to 3 spare cards. Virtual cards are free and
+  delivery in 1-2 working days costs GBP 10 instead. Up to 3 spare cards, free to order
+  (express GBP 10); replacing a spare costs GBP 5 like any replacement. Virtual cards are free and
   ready instantly; disposable virtual cards renew their number after each payment.
 - Card payments: pending payments settle within 1-7 days; a merchant may hold funds up to
   14 days. Disputes within 120 days of the payment.
