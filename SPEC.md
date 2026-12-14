@@ -218,7 +218,7 @@ All metrics on `realworld_test` are reported with 95% bootstrap confidence inter
 - **R12.2** Metrics: request count, error count, latency histogram per model, confidence histogram per model, fallback rate, cache hit rate, LLM tokens and estimated cost.
 - **R12.3** SLOs (prod, 7-day window): error rate < 1%; p95 latency within N1 × 3 (free-tier CPU allowance).
 - **R12.4** No hosted alerting (ADR 0018). The weekly job (R12.5) fails, linking the runbook, when an SLO is missed or the fallback rate exceeds 2× its 7-day baseline.
-- **R12.5** Weekly drift job (GitHub Actions + Evidently) on logged queries vs the training reference: query length, embedding distribution, predicted-topic mix. Report committed under `reports/drift/`.
+- **R12.5** Weekly drift job (GitHub Actions + a population stability index (PSI) computed with numpy) on logged queries vs the training reference: query length, embedding distribution, predicted-topic mix. Report committed under `reports/drift/`.
 - **R12.6** Retraining loop: low-confidence queries → jury consensus labels → manual sample audit → appended as a new data version → retrain → E2 → `@challenger` → promotion through E4.
 
 ## 13. Delivery process
