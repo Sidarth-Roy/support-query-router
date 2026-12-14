@@ -1,9 +1,7 @@
 ---
 id: fees_exchange-007
 topic: FEES_EXCHANGE
-title: What limits apply to free foreign exchange on card payments?
-version: 1
+title: Is there a limit on free foreign-currency card payments?
+version: 2
 ---
-Northwind Bank lets you exchange foreign currency for free on card payments up to £1,000 worth of conversions each month. This limit is calculated based on the GBP equivalent of all your foreign-currency card transactions in a calendar month. Once you exceed the £1,000 threshold, a 0.5% fee is applied to the amount that goes over the limit. The fee is added on top of any weekend markup, if applicable. For example, if you have already converted £1,200 this month, the £200 over the limit will incur a £1 fee (0.5%).
-
-The free-exchange limit resets on the first day of each month. You can track your usage in the "Fees & Limits" section of the app, which shows how much of your free quota remains. If you frequently exceed the limit, consider planning larger purchases earlier in the month or using a different currency-exchange method that may have lower fees.
+Card payments in a foreign currency have no monthly limit: they are free on weekdays in any currency, and at weekends a 1% exchange markup is added to the rate. The monthly free allowance is for exchanges you make yourself in the app. Those use the inter-bank rate and are free up to £1,000 worth each calendar month; above that, a 0.5% fee is charged on the amount over the limit. For example, if you have already exchanged £1,200 in the app this month, the £200 over the limit costs £1. The allowance resets on the first day of each month, and you can track it in the app before you confirm an exchange. To keep costs down abroad, pay by card on weekdays and plan larger in-app exchanges early in the month.

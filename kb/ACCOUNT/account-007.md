@@ -1,7 +1,7 @@
 ---
 id: account-007
 topic: ACCOUNT
-title: Fees and limits you need to know for a UK-based account
-version: 1
+title: Using your account if you live in the UK or EEA
+version: 2
 ---
-Your Northwind Bank account has a few free allowances. You can withdraw up to £200 from ATMs each month without a charge; any amount beyond that costs 2 % of the withdrawal. Card payments are free on weekdays in any currency, while weekend transactions carry a 1 % exchange markup. Currency exchanges inside the app are free up to £1,000 a month; after that you'll be charged 0.5 % of the exchanged amount. If you need a replacement card, the first physical card is free, but each replacement costs £5 (or £10 for express delivery). You can hold up to three spare cards at any time.
+Northwind Bank accounts are available to residents of the UK and the EEA. You open the account in the app with a photo ID and a selfie, and your home currency is GBP wherever you live in that area. The app also holds 30 currencies, so if you live in an EEA country you can keep a euro balance for everyday spending and receive SEPA transfers into it. Your Visa debit card works abroad too, so travelling outside the UK and EEA is fine. What matters is where you live: if you move to a country outside the UK and EEA, tell us through the 24/7 support chat and update your address in the app, because we may not be able to keep your account open.
