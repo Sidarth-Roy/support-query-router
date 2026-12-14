@@ -23,6 +23,12 @@ Free plan only: stop if Render asks for a card. Guides: [Blueprints](https://ren
 8. **Production** deploys when a release tag is pushed and you approve the `production` environment. Tags made by release-please with the default `GITHUB_TOKEN` do not start workflows, so start it from the tag: `gh workflow run deploy.yml --ref support-query-router-vX.Y.Z`, then approve.
 9. **Check.** `curl https://<service>.onrender.com/readyz` returns `{"status":"ready"}`. Free services sleep after 15 minutes idle; the first request takes about a minute.
 
+### Rollback (SPEC R11.4, N10)
+
+1. Pick the last good SHA: `gh run list -w image.yml -e push -s success --json headSha,createdAt` (each of these SHAs is an image tag).
+2. Staging: `gh workflow run rollback.yml --ref main -f environment=staging -f sha=<sha>`. Production: the same with `--ref support-query-router-vX.Y.Z -f environment=production` (the environment only allows release tags; use one made after `rollback.yml` merged), then approve it.
+3. Check `curl https://<service>.onrender.com/readyz`, and note the time from start to ready (target 5 minutes). Then fix forward on `main`.
+
 ## Costs
 
 Target: **$0 a month, no service that needs a credit card** (SPEC N4). Limits checked 2026-12-13; re-check before the deploy phase.
