@@ -10,11 +10,25 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     permissions:
+      actions: write  # start the production deploy below
       contents: write
       issues: write
       pull-requests: write
     steps:
-      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+      - id: release
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+      # Tags made with the default token do not trigger workflows, but a dispatch does.
+      # The deploy still waits for owner approval in the production environment.
+      - name: Start the production deploy for the new release
+        if: ${{ steps.release.outputs.release_created }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^support-query-router-v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::unexpected tag"; exit 1; }
+          gh workflow run deploy.yml -R "$GITHUB_REPOSITORY" --ref "$TAG"
