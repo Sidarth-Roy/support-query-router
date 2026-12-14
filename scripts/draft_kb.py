@@ -25,6 +25,7 @@ import yaml  # type: ignore[import-untyped]
 
 from support_query_router.data.taxonomy import load_taxonomy
 from support_query_router.retrieval.facts import FACTS
+from support_query_router.retrieval.kb import chunk_paths, parse_chunk
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
 MODEL = "openai/gpt-oss-120b"
@@ -166,7 +167,17 @@ def render(chunk_id: str, topic: str, title: str, body: str) -> str:
     return f"---\n{front}---\n{body}\n"
 
 
+def edited_chunks(root: Path = KB_DIR) -> list[str]:
+    """Ids of chunks edited by hand (version > 1); a redraft would overwrite them."""
+    return [c.id for c in map(parse_chunk, chunk_paths(root)) if c.version > 1]
+
+
 def main() -> int:
+    edited = edited_chunks()
+    if edited:
+        print(f"refusing to redraft: {len(edited)} chunks were edited by hand (version > 1);")
+        print("the committed kb/ is the source of truth. Edit chunks directly instead.")
+        return 1
     key = os.environ.get("GROQ_API_KEY", "").strip()
     usable = bool(key) and key != "changeme"
     client = (

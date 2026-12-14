@@ -68,3 +68,17 @@ def test_render_maps_typographic_characters_to_ascii() -> None:
 
 def test_render_strips_trailing_whitespace() -> None:
     assert draft_kb.render("a-001", "REFUNDS", "T", "one  \ntwo\t\n").endswith("one\ntwo\n")
+
+
+def test_edited_chunks_lists_versions_above_one(tmp_path: Path) -> None:
+    for version in (1, 2):
+        path = tmp_path / "REFUNDS" / f"refunds-00{version}.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        front = f"id: refunds-00{version}\ntopic: REFUNDS\ntitle: t\nversion: {version}\n"
+        path.write_text(f"---\n{front}---\nbody\n", encoding="utf-8", newline="\n")
+    assert draft_kb.edited_chunks(tmp_path) == ["refunds-002"]
+
+
+def test_main_refuses_on_the_committed_kb() -> None:
+    assert draft_kb.edited_chunks()  # kb/ has hand-edited chunks
+    assert draft_kb.main() == 1

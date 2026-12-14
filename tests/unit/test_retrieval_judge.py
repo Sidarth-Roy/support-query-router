@@ -69,6 +69,7 @@ def test_run_writes_report_and_rejudges_only_edited_chunks(tmp_path: Path) -> No
     assert [f["chunk_id"] for f in res["summary"]["flagged"]] == ["top_up-001"]
     saved = json.loads((out / "kb_judge_v1.json").read_text(encoding="utf-8"))
     assert saved["summary"] == res["summary"]
+    assert re.fullmatch(r"[0-9a-f]{64}", saved["meta"]["kb_sha256"])
     report = (out / "kb_judge_v1.md").read_text(encoding="utf-8")
     assert "| top_up-001 | False | True | n |" in report
 
@@ -77,6 +78,7 @@ def test_run_writes_report_and_rejudges_only_edited_chunks(tmp_path: Path) -> No
     assert len(fake.batches) == 2 and len(fake.batches[1]) == 1
     assert res["summary"]["flagged"] == []
     assert res["meta"]["api"] == "1 requests, 100 tokens"
+    assert res["meta"]["kb_sha256"] != saved["meta"]["kb_sha256"]
     assert "| none |" in (out / "kb_judge_v1.md").read_text(encoding="utf-8")
 
 

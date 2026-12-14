@@ -65,6 +65,14 @@ def judge_text(chunk: Chunk) -> str:
     return f"[{chunk.topic}] {chunk.title}\n{chunk.body}"
 
 
+def kb_sha256(chunks: Sequence[Chunk]) -> str:
+    """sha256 over the judged texts in sorted order, so a report names the exact KB it saw."""
+    digest = hashlib.sha256()
+    for text in sorted(judge_text(c) for c in chunks):
+        digest.update(text.encode("utf-8") + b"\x00")
+    return digest.hexdigest()
+
+
 def summarise(chunks: Sequence[Chunk], answers: Sequence[dict[str, Any] | None]) -> dict[str, Any]:
     """Counts and flagged chunk ids; a chunk without a valid answer is listed as unanswered."""
     flagged: list[dict[str, Any]] = []
@@ -103,6 +111,7 @@ def render(res: dict[str, Any]) -> str:
         f"- Judge: `{meta['model']}`, temperature 0, prompt `{meta['prompt_version']}` "
         "(`prompts/kb_judge_v1.md` + the fact sheet + the taxonomy), strict JSON schema "
         f"`{{one_topic, contradiction, note}}`, {meta['batch_size']} chunks per request.",
+        f"- KB: sha256 `{meta['kb_sha256']}` over the sorted chunk texts.",
         f"- API usage this run: {meta['api']} (a rerun from the cache reports 0).",
         "",
         "| measure | value |",
@@ -127,7 +136,9 @@ def render(res: dict[str, Any]) -> str:
         lines += ["", "Unanswered: " + ", ".join(s["unanswered"])]
     lines += [
         "",
-        "The judge is one model, so a flag is a prompt for a human edit, not proof of an error.",
+        "The judge is one model and reads each chunk on its own, not against the other "
+        "chunks. A flag is a prompt for a human edit, not proof of an error; 0 flags means no "
+        "contradiction found by one model, not a verified KB.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -159,6 +170,7 @@ def run(
             "model": MODEL,
             "prompt_version": version,
             "batch_size": BATCH_SIZE,
+            "kb_sha256": kb_sha256(chunks),
             "api": f"{budget.requests} requests, {budget.tokens} tokens",
         },
         "summary": summarise(chunks, answers),

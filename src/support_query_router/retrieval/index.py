@@ -53,6 +53,8 @@ def build_index(
     collection: str = COLLECTION,
 ) -> int:
     """Recreate `collection` from `chunks` and return its point count."""
+    if not chunks:
+        raise ValueError("no chunks to index; check the kb/ path")
     vectors = embedder.embed([chunk_text(c) for c in chunks])
     if vectors.shape != (len(chunks), DIM):
         raise ValueError(f"expected {len(chunks)} vectors of size {DIM}, got {vectors.shape}")

@@ -18,8 +18,6 @@ from support_query_router.retrieval.index import (
 )
 from support_query_router.retrieval.kb import Chunk
 
-pytestmark = pytest.mark.filterwarnings("ignore:Payload indexes have no effect")
-
 
 class BagOfWords:
     """Deterministic stand-in for the ONNX model: each word adds 1 to one hashed dimension."""
@@ -52,6 +50,7 @@ def client() -> QdrantClient:
     return qc
 
 
+@pytest.mark.filterwarnings("ignore:Payload indexes have no effect")
 def test_topic_gets_a_keyword_payload_index(monkeypatch: pytest.MonkeyPatch) -> None:
     # Local mode keeps no payload schema, so record the call instead.
     qc = QdrantClient(":memory:")
@@ -96,6 +95,11 @@ def test_search_ranks_and_filters_by_topic(client: QdrantClient) -> None:
     filtered = search(client, BagOfWords(), "top up with a debit card", topic="REFUNDS", k=3)
     assert {h.topic for h in filtered} == {"REFUNDS"}
     assert len(filtered) == 2
+
+
+def test_empty_kb_is_rejected() -> None:
+    with pytest.raises(ValueError, match="no chunks"):
+        build_index(QdrantClient(":memory:"), [], BagOfWords())
 
 
 def test_wrong_vector_size_is_rejected() -> None:
