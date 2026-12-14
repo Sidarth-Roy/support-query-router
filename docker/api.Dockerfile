@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Build from the repo root:  docker build -f docker/api.Dockerfile -t support-query-router-api .
-# Export the model first (README) so models/serving/logreg.json is baked in; without it the
-# image still builds, /readyz returns 503 and /v1/classify returns 503.
+# Put models/serving/logreg.json in place first (task export, or the release pinned in
+# docker/model.lock, see README); without it the image still builds and /readyz returns 503.
 
 ARG PYTHON_IMAGE=python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 
