@@ -1,0 +1,47 @@
+# Render Blueprint (SPEC R11.2): https://render.com/docs/blueprint-spec
+# Both services run the same GHCR image (R11.1). image.url is only the first
+# image (it must already be in GHCR when the Blueprint is created; see
+# docs/setup.md). deploy.yml then deploys each new SHA through the deploy hook.
+# Values with sync: false are asked for once, when the Blueprint is created.
+services:
+  - type: web
+    name: support-query-router-staging
+    runtime: image
+    plan: free
+    image:
+      url: ghcr.io/sidarth-roy/support-query-router-api:faad425b4ee2749e2e665ae52a22b27db3f3e6b4
+    healthCheckPath: /readyz
+    envVars:
+      - key: ENVIRONMENT
+        value: staging
+      - key: LOG_LEVEL
+        value: INFO
+      - key: API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+
+  - type: web
+    name: support-query-router-prod
+    runtime: image
+    plan: free
+    image:
+      url: ghcr.io/sidarth-roy/support-query-router-api:faad425b4ee2749e2e665ae52a22b27db3f3e6b4
+    healthCheckPath: /readyz
+    envVars:
+      - key: ENVIRONMENT
+        value: prod
+      - key: LOG_LEVEL
+        value: INFO
+      - key: API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false

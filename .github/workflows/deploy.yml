@@ -1,0 +1,75 @@
+name: deploy
+
+# Deploys the image that image.yml pushed for a commit (SPEC R11.1, R11.2).
+# Render deploy hooks: https://render.com/docs/deploy-hooks
+# RENDER_DEPLOY_HOOK is a secret of each GitHub environment; never print it.
+
+on:
+  workflow_run:
+    workflows: [image]
+    types: [completed]
+    branches: [main]
+  push:
+    tags: ["support-query-router-v*"]
+  # Run from a release tag (gh workflow run deploy.yml --ref <tag>) when the
+  # tag was created with GITHUB_TOKEN, which does not trigger push events.
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  IMAGE: ghcr.io/sidarth-roy/support-query-router-api
+
+jobs:
+  staging:
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: staging
+    concurrency: deploy-staging
+    steps:
+      - name: Deploy to Render staging
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::bad sha"; exit 1; }
+          img=$(jq -rn --arg v "$IMAGE:$SHA" '$v|@uri')
+          curl -fsS -o /dev/null -X POST "$HOOK&imgURL=$img"
+          echo "deploy requested: $IMAGE:$SHA"
+
+  production:
+    if: startsWith(github.ref, 'refs/tags/support-query-router-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    concurrency: deploy-production
+    permissions:
+      actions: read
+    steps:
+      - name: Check image.yml pushed this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for _ in $(seq 1 20); do
+            n=$(gh run list -R "$GITHUB_REPOSITORY" -w image.yml -c "$GITHUB_SHA" -e push -s success --json databaseId -q length)
+            [ "$n" -gt 0 ] && exit 0
+            sleep 30
+          done
+          echo "::error::no successful image.yml push run for $GITHUB_SHA"
+          exit 1
+
+      - name: Deploy to Render prod
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          set -euo pipefail
+          img=$(jq -rn --arg v "$IMAGE:$GITHUB_SHA" '$v|@uri')
+          curl -fsS -o /dev/null -X POST "$HOOK&imgURL=$img"
+          echo "deploy requested: $IMAGE:$GITHUB_SHA"
