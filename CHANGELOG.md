@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.4.0...support-query-router-v0.5.0) (2026-12-14)
+
+
+### Features
+
+* **infra:** add a manual rollback workflow to redeploy an earlier image SHA ([#54](https://github.com/Sidarth-Roy/support-query-router/issues/54)) ([8b7e473](https://github.com/Sidarth-Roy/support-query-router/commit/8b7e47384f72d401bf0995806dff8d575435b677))
+
 ## [0.4.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.3.1...support-query-router-v0.4.0) (2026-12-14)
 
 
