@@ -362,7 +362,8 @@ def render(res: dict[str, Any]) -> str:
         "- Calibration (isotonic on self-reported confidence) and threshold fitted on "
         "`realworld_dev` + `oos_dev` samples only (R6.5). No test row was used for prompt "
         "design, calibration or threshold selection.",
-        f"- API usage of this run: {meta['api_requests']} requests, {meta['api_tokens']} tokens; "
+        f"- API usage of this run: {meta['api_requests']} requests, {meta['api_tokens']} "
+        "tokens (0 means every answer came from the cache, R5.9); "
         f"answers cached under `{meta['cache_dir']}` ({meta['cache_entries']} entries).",
         "",
         f"## SPEC 10.1 targets, sampled test rows {run}",
