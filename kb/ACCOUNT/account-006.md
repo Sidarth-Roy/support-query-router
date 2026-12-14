@@ -1,7 +1,7 @@
 ---
 id: account-006
 topic: ACCOUNT
-title: When and how you can add money to your new account
-version: 1
+title: 'What your new account holds: currencies and balance limit'
+version: 2
 ---
-After your account is live, you can top-up it in three ways. A bank transfer from any UK or EEA bank is free and usually arrives in 1-2 working days. If you use a debit card issued in the UK or EEA, the top-up is instant and free; cards issued outside the region cost 0.3 % of the amount. You can also add cash at any partner shop for a flat £1 fee. The app lets you set up an auto-top-up from as low as £10, which will fire whenever your balance drops below a threshold you choose. All top-ups respect the £50,000 maximum balance, and you'll get a notification if you try to exceed it.
+Your Northwind Bank account is opened in the app and its home currency is GBP. Alongside your GBP balance the app holds money in 30 currencies, each shown as its own balance, so you can keep euros or dollars without opening a second account. Your total balance can be at most GBP 50,000, and you'll get a notification if a payment in would take you over that cap. You can see every balance, your account details and your statements on the app's home screen. To add money from day one, see the top-up articles: a bank transfer, a debit card or cash at a partner shop all work as soon as your account is live.

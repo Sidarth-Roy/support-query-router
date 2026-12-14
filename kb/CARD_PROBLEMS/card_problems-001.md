@@ -1,7 +1,13 @@
 ---
 id: card_problems-001
 topic: CARD_PROBLEMS
-title: Why was my card payment declined?
-version: 1
+title: Why isn't my card working?
+version: 2
 ---
-If a card payment is declined, it's usually because the merchant's request couldn't be approved by the bank. Common reasons include insufficient funds, the card being frozen, or the transaction exceeding the daily limit of £500 for ATM withdrawals and the same limit for card spend in a single day. Payments in a currency that isn't supported by your account can also be rejected. Check that the card isn't blocked (you can see its status in the app) and that you have enough balance after any pending transactions are accounted for. If you're travelling, remember weekend exchange markup of 1 % may apply, but it won't cause a decline. When in doubt, tap the "Help" button in the app to start a chat with support, and they can look up the exact decline code for you.
+If your card doesn't work at all, the problem is usually the card itself rather than your balance. Check these in the app first:
+- The card is activated. A new physical card must be activated in the app before its first use.
+- The card isn't frozen. Unfreeze it in the app if you froze it earlier.
+- The card hasn't expired, and you aren't using an old card after a replacement was issued.
+- Your PIN isn't blocked. After 3 wrong tries it is blocked; unblock it at any ATM or in the app.
+
+If all of these look fine, the chip or magnetic strip may be damaged. Try contactless or another terminal; if the card still fails everywhere, order a replacement in the app and use your virtual card meanwhile. Our 24/7 support chat can check the card's status for you.

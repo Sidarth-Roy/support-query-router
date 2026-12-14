@@ -84,3 +84,13 @@ tasks:
     desc: Regenerate the knowledge base from the cached Groq responses (needs GROQ_API_KEY for new calls)
     cmds:
       - uv run python scripts/draft_kb.py
+
+  index:
+    desc: Rebuild the Qdrant collection kb from kb/ (QDRANT_URL, QDRANT_API_KEY)
+    cmds:
+      - uv run python scripts/index_kb.py
+
+  kb-judge:
+    desc: LLM-judge review of the knowledge base (cached Groq answers; needs GROQ_API_KEY for new calls)
+    cmds:
+      - uv run python scripts/judge_kb.py {{.CLI_ARGS}}

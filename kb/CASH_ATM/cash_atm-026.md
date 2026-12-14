@@ -1,7 +1,7 @@
 ---
 id: cash_atm-026
 topic: CASH_ATM
-title: Why I was charged a weekend markup on an ATM cash withdrawal
-version: 1
+title: Why a foreign cash withdrawal cost more than expected
+version: 2
 ---
-Northwind Bank adds a 1% markup to all foreign-currency transactions that are settled on a weekend, and ATM cash withdrawals are no exception. The bank determines the settlement date based on when the ATM's processor finalises the transaction, which can be later than the moment you pressed *Withdraw*. If the settlement falls on a Saturday or Sunday, the 1% weekend markup is applied to the inter-bank rate. You can verify this by checking the *Settlement date* in the transaction details - if it shows a Saturday or Sunday, the markup is expected. The markup is included in the total amount you see debited, so you don't see a separate fee line. This only happens for withdrawals outside the UK or in a foreign currency; GBP withdrawals in the UK are not subject to markup.
+Northwind Bank converts foreign cash withdrawals at the inter-bank rate on any day of the week; the 1% weekend markup applies to card payments, not to cash. If a withdrawal cost more than you expected, check three things in the transaction details. First, the fee line: withdrawals are free up to £200 a month, then 2% is charged on the amount above that. Second, whether you accepted the ATM's own conversion offer: if the machine converted the amount to GBP for you, its rate and fee apply instead of ours, so always choose to be charged in the local currency. Third, whether the ATM operator charged its own fee, which is shown on the machine's screen before you confirm. If none of these explains the amount, contact our 24/7 support chat.

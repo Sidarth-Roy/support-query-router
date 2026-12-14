@@ -1,7 +1,7 @@
 ---
 id: account-002
 topic: ACCOUNT
-title: How long it normally takes for a cash or cheque deposit to be credited
-version: 1
+title: How long it normally takes for a cash deposit to be credited
+version: 2
 ---
-A cash deposit at a partner shop is usually credited within 1-2 working days after you hand over the money. Cheques take a little longer because they need to be cleared; most cheques are posted to the bank and become available in 2-3 working days. Weekends and public holidays pause the clock, so a deposit made on a Friday may not appear until Monday or Tuesday. If you have set up **auto-top-up**, the deposited amount will be added to your auto-top-up balance as soon as the deposit is posted, but the credit to your main balance follows the same schedule described above.
+A cash deposit at a partner shop costs GBP 1 and usually shows in your balance within a few minutes of handing over the money. At the latest it is credited by the end of the next working day, so a deposit made late on a Friday may only appear on Monday. Northwind Bank does not accept cheques; to use the money from a cheque, pay it in at another bank and send it to your account by bank transfer, which is free and takes 1-2 working days. Auto top-up does not change these timings: it only adds money from your linked card when your balance drops below the level you set. If a cash deposit is missing after one working day, keep the shop receipt and contact our 24/7 support chat.

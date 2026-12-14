@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "command": "task kb-judge",
+    "model": "openai/gpt-oss-120b",
+    "prompt_version": "kb_judge_v1-cb9007245df2",
+    "batch_size": 10,
+    "api": "0 requests, 0 tokens"
+  },
+  "summary": {
+    "chunks": 306,
+    "judged": 306,
+    "not_one_topic": 0,
+    "contradiction": 0,
+    "flagged": [],
+    "unanswered": []
+  }
+}

@@ -1,31 +1,31 @@
 {"chunk_id": "account-001", "topic": "ACCOUNT", "question": "why hasn't my cash deposit shown up yet?"}
-{"chunk_id": "account-001", "topic": "ACCOUNT", "question": "my cheque still says pending after a couple of days"}
+{"chunk_id": "account-001", "topic": "ACCOUNT", "question": "my cash top-up from the shop still says pending, why?"}
 {"chunk_id": "account-001", "topic": "ACCOUNT", "question": "when will the money I put in at a shop appear in my account?"}
 {"chunk_id": "account-001", "topic": "ACCOUNT", "question": "deposit still not in my balance, what's going on?"}
 {"chunk_id": "account-002", "topic": "ACCOUNT", "question": "how many days does a cash deposit need?"}
-{"chunk_id": "account-002", "topic": "ACCOUNT", "question": "when will my cheque be cleared?"}
+{"chunk_id": "account-002", "topic": "ACCOUNT", "question": "can i pay a cheque into my account?"}
 {"chunk_id": "account-002", "topic": "ACCOUNT", "question": "does a weekend delay my deposit?"}
 {"chunk_id": "account-002", "topic": "ACCOUNT", "question": "what's the usual time for a shop cash top-up to show?"}
 {"chunk_id": "account-003", "topic": "ACCOUNT", "question": "do I get charged for putting cash in the app?"}
-{"chunk_id": "account-003", "topic": "ACCOUNT", "question": "is there a fee for cheque deposits?"}
+{"chunk_id": "account-003", "topic": "ACCOUNT", "question": "is the £1 cash fee charged every time?"}
 {"chunk_id": "account-003", "topic": "ACCOUNT", "question": "how much can I deposit before hitting a limit?"}
 {"chunk_id": "account-003", "topic": "ACCOUNT", "question": "why was part of my cash deposit taken as a fee?"}
 {"chunk_id": "account-004", "topic": "ACCOUNT", "question": "my cash deposit still isn't there after a few days, what now?"}
-{"chunk_id": "account-004", "topic": "ACCOUNT", "question": "cheque deposit missing, how can I fix it?"}
+{"chunk_id": "account-004", "topic": "ACCOUNT", "question": "the shop took my cash but it's not in my account, help"}
 {"chunk_id": "account-004", "topic": "ACCOUNT", "question": "where do I see a failed deposit in the app?"}
 {"chunk_id": "account-004", "topic": "ACCOUNT", "question": "need help tracing a cash top-up that didn't show up"}
 {"chunk_id": "account-005", "topic": "ACCOUNT", "question": "Can I sign up for an account from anywhere in Europe?"}
 {"chunk_id": "account-005", "topic": "ACCOUNT", "question": "What age do I need to be to open a Northwind account?"}
 {"chunk_id": "account-005", "topic": "ACCOUNT", "question": "How long does the ID check take?"}
 {"chunk_id": "account-005", "topic": "ACCOUNT", "question": "Is there a limit on how much money I can keep in my account?"}
-{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "How fast does a bank transfer top-up show up?"}
-{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "Do I pay anything to add money with my UK debit card?"}
-{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "Can I set up automatic top-ups?"}
-{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "What's the fee for adding cash at a shop?"}
-{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "How much can I withdraw from an ATM each month for free?"}
-{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "Do I get charged for exchanging money on the weekend?"}
-{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "What's the fee if I need a new card?"}
-{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "Is there a limit on how many cards I can have?"}
+{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "What currency is my account in?"}
+{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "How many currencies can I keep in the app?"}
+{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "Is there a maximum balance on my account?"}
+{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "can i keep dollars and euros in the same account?"}
+{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "Can I open an account if I live in France?"}
+{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "Is the account only for UK residents?"}
+{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "What happens to my account if I move outside Europe?"}
+{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "will my card work if i go on holiday to the US?"}
 {"chunk_id": "account-008", "topic": "ACCOUNT", "question": "Why can't I create an account from my current country?"}
 {"chunk_id": "account-008", "topic": "ACCOUNT", "question": "I moved to the UK - how do I update my address?"}
 {"chunk_id": "account-008", "topic": "ACCOUNT", "question": "My ID verification failed, what should I do?"}
@@ -91,8 +91,8 @@
 {"chunk_id": "card_order-007", "topic": "CARD_ORDER", "question": "Can I get another card if the first replacement got lost?"}
 {"chunk_id": "card_order-007", "topic": "CARD_ORDER", "question": "What can I use while waiting for my expiring card to be replaced?"}
 {"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "How early can I order a new card before my current one expires?"}
-{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "Does ordering a replacement card affect my spare-card limit?"}
-{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "Can I get a free replacement if my card is damaged near expiry?"}
+{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "will a new card for my expiring one use up one of my spares?"}
+{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "my card broke a week before it expires, what do i do?"}
 {"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "What if I live outside the UK and need a replacement for an expiring card?"}
 {"chunk_id": "card_order-009", "topic": "CARD_ORDER", "question": "How do I get my first debit card?"}
 {"chunk_id": "card_order-009", "topic": "CARD_ORDER", "question": "Where do I order a physical card in the app?"}
@@ -119,7 +119,7 @@
 {"chunk_id": "card_order-014", "topic": "CARD_ORDER", "question": "When can I expect the card after I order it?"}
 {"chunk_id": "card_order-014", "topic": "CARD_ORDER", "question": "Can I get my card faster than the normal 3-5 days?"}
 {"chunk_id": "card_order-015", "topic": "CARD_ORDER", "question": "Do I have to pay for a replacement card?"}
-{"chunk_id": "card_order-015", "topic": "CARD_ORDER", "question": "How much does it cost to get an extra spare card?"}
+{"chunk_id": "card_order-015", "topic": "CARD_ORDER", "question": "How fast does a spare card arrive?"}
 {"chunk_id": "card_order-015", "topic": "CARD_ORDER", "question": "What are the fees for express card delivery?"}
 {"chunk_id": "card_order-015", "topic": "CARD_ORDER", "question": "Is there a limit to how many cards I can have?"}
 {"chunk_id": "card_order-016", "topic": "CARD_ORDER", "question": "My card hasn't arrived yet, what should I do?"}
@@ -360,8 +360,8 @@
 {"chunk_id": "card_payments-027", "topic": "CARD_PAYMENTS", "question": "Is there a fee for opening a dispute on a double-charged transaction?"}
 {"chunk_id": "card_problems-001", "topic": "CARD_PROBLEMS", "question": "Why did my card get rejected at the shop?"}
 {"chunk_id": "card_problems-001", "topic": "CARD_PROBLEMS", "question": "My payment didn't go through, what could be wrong?"}
-{"chunk_id": "card_problems-001", "topic": "CARD_PROBLEMS", "question": "Is there a limit that stopped my purchase?"}
-{"chunk_id": "card_problems-001", "topic": "CARD_PROBLEMS", "question": "Can weekend exchange fees cause a decline?"}
+{"chunk_id": "card_problems-001", "topic": "CARD_PROBLEMS", "question": "Do I need to activate my new card before using it?"}
+{"chunk_id": "card_problems-001", "topic": "CARD_PROBLEMS", "question": "My card seems broken, what should I check?"}
 {"chunk_id": "card_problems-002", "topic": "CARD_PROBLEMS", "question": "My purchase is still pending, why?"}
 {"chunk_id": "card_problems-002", "topic": "CARD_PROBLEMS", "question": "When will a hold on my card disappear?"}
 {"chunk_id": "card_problems-002", "topic": "CARD_PROBLEMS", "question": "Why hasn't my payment cleared after a week?"}
@@ -376,7 +376,7 @@
 {"chunk_id": "card_problems-004", "topic": "CARD_PROBLEMS", "question": "Why does the app say my card is blocked?"}
 {"chunk_id": "card_problems-005", "topic": "CARD_PROBLEMS", "question": "why does my card keep getting declined at the checkout?"}
 {"chunk_id": "card_problems-005", "topic": "CARD_PROBLEMS", "question": "my card won't work in the shop, what's up?"}
-{"chunk_id": "card_problems-005", "topic": "CARD_PROBLEMS", "question": "is there a limit that's stopping my payment?"}
+{"chunk_id": "card_problems-005", "topic": "CARD_PROBLEMS", "question": "does this shop take visa debit cards?"}
 {"chunk_id": "card_problems-005", "topic": "CARD_PROBLEMS", "question": "why did the store say my card was invalid?"}
 {"chunk_id": "card_problems-006", "topic": "CARD_PROBLEMS", "question": "my payment is still pending, why?"}
 {"chunk_id": "card_problems-006", "topic": "CARD_PROBLEMS", "question": "why hasn't my card charge cleared yet?"}
@@ -535,9 +535,9 @@
 {"chunk_id": "cash_atm-025", "topic": "CASH_ATM", "question": "did you charge me a different rate for my cash pull?"}
 {"chunk_id": "cash_atm-025", "topic": "CASH_ATM", "question": "where do i find the exchange details for my ATM cash?"}
 {"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "why did i get extra charge on my ATM cash withdrawal?"}
-{"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "was my cash pull done on a weekend?"}
-{"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "what's this 1% thing on my foreign cash withdrawal?"}
-{"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "did the ATM apply a weekend fee to my cash?"}
+{"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "what's this 2% fee on my cash withdrawal?"}
+{"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "does the weekend change the rate on ATM cash?"}
+{"chunk_id": "cash_atm-026", "topic": "CASH_ATM", "question": "should i accept the ATM's own currency conversion?"}
 {"chunk_id": "cash_atm-027", "topic": "CASH_ATM", "question": "my cash withdrawal rate looks wrong, what now?"}
 {"chunk_id": "cash_atm-027", "topic": "CASH_ATM", "question": "how can i dispute a bad exchange rate on an ATM pull?"}
 {"chunk_id": "cash_atm-027", "topic": "CASH_ATM", "question": "i think the ATM used the wrong rate, can you check?"}
@@ -566,7 +566,7 @@
 {"chunk_id": "fees_exchange-006", "topic": "FEES_EXCHANGE", "question": "Why is there a 1% fee on my foreign payment?"}
 {"chunk_id": "fees_exchange-006", "topic": "FEES_EXCHANGE", "question": "How does the weekend markup work for my card?"}
 {"chunk_id": "fees_exchange-006", "topic": "FEES_EXCHANGE", "question": "Is there a weekend exchange surcharge on my transaction?"}
-{"chunk_id": "fees_exchange-007", "topic": "FEES_EXCHANGE", "question": "How much free exchange can I get on my card payments?"}
+{"chunk_id": "fees_exchange-007", "topic": "FEES_EXCHANGE", "question": "Is there a limit on free card payments in another currency?"}
 {"chunk_id": "fees_exchange-007", "topic": "FEES_EXCHANGE", "question": "When do I start paying fees for foreign currency conversions?"}
 {"chunk_id": "fees_exchange-007", "topic": "FEES_EXCHANGE", "question": "What's the monthly limit for fee-free exchange?"}
 {"chunk_id": "fees_exchange-007", "topic": "FEES_EXCHANGE", "question": "Do I get charged after a certain amount of foreign spending?"}
@@ -660,10 +660,10 @@
 {"chunk_id": "fees_exchange-029", "topic": "FEES_EXCHANGE", "question": "Can I exchange more than £1,000 in a month?"}
 {"chunk_id": "fees_exchange-030", "topic": "FEES_EXCHANGE", "question": "Will I be charged for buying coffee in euros on a Saturday?"}
 {"chunk_id": "fees_exchange-030", "topic": "FEES_EXCHANGE", "question": "Do I pay extra when I use my card overseas?"}
-{"chunk_id": "fees_exchange-030", "topic": "FEES_EXCHANGE", "question": "How much does it cost to withdraw cash abroad after the free limit?"}
-{"chunk_id": "fees_exchange-030", "topic": "FEES_EXCHANGE", "question": "Is there a daily limit for foreign ATM withdrawals?"}
+{"chunk_id": "fees_exchange-030", "topic": "FEES_EXCHANGE", "question": "Should I pay in euros or pounds when the card machine asks?"}
+{"chunk_id": "fees_exchange-030", "topic": "FEES_EXCHANGE", "question": "What exchange rate do you use for my card payments abroad?"}
 {"chunk_id": "fees_exchange-031", "topic": "FEES_EXCHANGE", "question": "Why was I charged a fee on a currency exchange I thought was free?"}
-{"chunk_id": "fees_exchange-031", "topic": "FEES_EXCHANGE", "question": "I was billed for an ATM withdrawal even though I'm under the limit - what gives?"}
+{"chunk_id": "fees_exchange-031", "topic": "FEES_EXCHANGE", "question": "Why does the rate on my purchase differ from the interbank rate?"}
 {"chunk_id": "fees_exchange-031", "topic": "FEES_EXCHANGE", "question": "Did I get a weekend markup on my recent purchase?"}
 {"chunk_id": "fees_exchange-031", "topic": "FEES_EXCHANGE", "question": "My exchange fee looks higher than expected, how can I check?"}
 {"chunk_id": "identity-001", "topic": "IDENTITY", "question": "Can I open an account at 17?"}
@@ -677,7 +677,7 @@
 {"chunk_id": "identity-003", "topic": "IDENTITY", "question": "Are there any extra fees for teen accounts?"}
 {"chunk_id": "identity-003", "topic": "IDENTITY", "question": "What's the balance limit for a minor?"}
 {"chunk_id": "identity-003", "topic": "IDENTITY", "question": "Can I get more than three cards as a 16-year-old?"}
-{"chunk_id": "identity-003", "topic": "IDENTITY", "question": "Do ATM fees change for under-18 users?"}
+{"chunk_id": "identity-003", "topic": "IDENTITY", "question": "Do I need my parent to open an account at 16?"}
 {"chunk_id": "identity-004", "topic": "IDENTITY", "question": "Why does the app say I'm too young?"}
 {"chunk_id": "identity-004", "topic": "IDENTITY", "question": "I can't link my parent's account - what do I do?"}
 {"chunk_id": "identity-004", "topic": "IDENTITY", "question": "The sign-up keeps failing, any tips?"}

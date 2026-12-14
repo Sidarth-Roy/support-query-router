@@ -1,7 +1,7 @@
 ---
 id: identity-003
 topic: IDENTITY
-title: Fees and Limits for Minor Accounts
-version: 1
+title: 'Accounts for 16- and 17-year-olds: age rules and fees'
+version: 2
 ---
-Opening an account as a 16- or 17-year-old does not cost anything, and there are no extra fees just because of your age. However, the same limits apply to all users: the maximum balance you can hold is GBP 50,000, and you can only have up to three spare debit cards. The free ATM withdrawal allowance of GBP 200 per month also applies to minors. If you exceed any of these limits you'll be charged the standard fees - for example, a 2 % fee on ATM withdrawals over the monthly free amount. The only extra cost you might see is a source-of-funds verification request if you try to deposit a large sum, which could involve a small administrative fee.
+You can open a Northwind Bank account from age 18. If you are 16 or 17, you can open one too, as long as it is linked to a parent's account. Opening the account costs nothing, and there are no extra fees because of your age. You go through the same identity check as adults: a photo ID and a selfie, usually checked within 1 hour and at most 2 working days. The usual account rules apply to you as well, including the GBP 50,000 maximum balance and up to three spare cards. If you deposit a large sum, we may ask for source-of-funds documents, as we would for any customer.
