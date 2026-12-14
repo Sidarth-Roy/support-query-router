@@ -69,3 +69,8 @@ tasks:
       - task: lint
       - task: typecheck
       - task: test
+
+  export:
+    desc: Export the registered logreg into models/serving/ for the API image
+    cmds:
+      - uv run --group pipeline python -m support_query_router.serving.export

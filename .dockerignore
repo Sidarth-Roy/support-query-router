@@ -2,6 +2,7 @@
 .*
 data
 models
+!models/serving
 mlruns
 tests
 docs
