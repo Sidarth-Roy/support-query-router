@@ -65,9 +65,14 @@ class Prediction(BaseModel):
     model_version: str
 
 
-def is_routed(prediction: Prediction, threshold: float) -> bool:
-    """SPEC R6.6: routed = (label != OUT_OF_SCOPE) and (confidence >= threshold)."""
-    return prediction.topic != Label.OUT_OF_SCOPE and prediction.confidence >= threshold
+def is_routed(prediction: Prediction, threshold: float, qualified: bool = True) -> bool:
+    """SPEC R6.6: routed = (label != OUT_OF_SCOPE) and (confidence >= threshold).
+
+    An unqualified threshold (R6.5: no t passed on dev) never routes, even at confidence 1.0.
+    """
+    return (
+        qualified and prediction.topic != Label.OUT_OF_SCOPE and prediction.confidence >= threshold
+    )
 
 
 class Classifier(Protocol):

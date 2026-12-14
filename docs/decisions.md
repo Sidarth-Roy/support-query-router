@@ -8,7 +8,7 @@ One line of context and the choice for each decision. Numbers are kept so "ADR N
 | 0003 | No hand labelling: eval labels come from dataset labels or by construction (out-of-scope rows) | Owner non-goal; keeps labels reproducible |
 | 0005 | `BAAI/bge-small-en-v1.5` (384-d) via FastEmbed | ONNX on CPU, no torch, fits 512 MB |
 | 0006 | Qdrant: local in Compose, Qdrant Cloud free for the live demo | Hybrid search and topic filters built in; rebuildable from `kb/` |
-| 0007 | Groq for the LLM classifier and juror 1, Gemini for juror 2, pinned model ids, on-disk cache | Free tiers; two model families for the jury |
+| 0007 | Groq `openai/gpt-oss-20b` as the LLM classifier, Groq `openai/gpt-oss-120b` and Gemini `gemini-3.5-flash-lite` as the jury; pinned ids, on-disk cache | Free tiers; two model families for the jury |
 | 0009 | Fine-tune DistilBERT on Kaggle GPUs, serve as int8 ONNX | No local GPU; int8 keeps the API small |
 | 0010 | Render free web services, staging and prod run the same image | Free; build once, deploy many |
 | 0011 | Topic is assigned per intent in `configs/taxonomy.yaml`, each intent exactly once | Taxonomy is explicit and tested |

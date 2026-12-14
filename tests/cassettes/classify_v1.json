@@ -1,0 +1,228 @@
+{
+  "note": "Golden queries written for the prompt regression test (SPEC E3); not dataset rows.",
+  "queries": [
+    {
+      "text": "How do I close my account for good?",
+      "label": "ACCOUNT"
+    },
+    {
+      "text": "I moved house, where can I change my address?",
+      "label": "ACCOUNT"
+    },
+    {
+      "text": "When will my new card be delivered?",
+      "label": "CARD_ORDER"
+    },
+    {
+      "text": "Can I get a virtual card for online shopping?",
+      "label": "CARD_ORDER"
+    },
+    {
+      "text": "There is a card payment on my statement I never made.",
+      "label": "CARD_PAYMENTS"
+    },
+    {
+      "text": "Why was my card payment at the supermarket declined?",
+      "label": "CARD_PAYMENTS"
+    },
+    {
+      "text": "The cash machine kept my card.",
+      "label": "CARD_PROBLEMS"
+    },
+    {
+      "text": "Contactless does not work on my card any more.",
+      "label": "CARD_PROBLEMS"
+    },
+    {
+      "text": "The ATM gave me less cash than I asked for.",
+      "label": "CASH_ATM"
+    },
+    {
+      "text": "Why was I charged for taking out cash?",
+      "label": "CASH_ATM"
+    },
+    {
+      "text": "What exchange rate do you use for foreign currency?",
+      "label": "FEES_EXCHANGE"
+    },
+    {
+      "text": "Which currencies can I hold in the app?",
+      "label": "FEES_EXCHANGE"
+    },
+    {
+      "text": "Why do you need to verify my identity?",
+      "label": "IDENTITY"
+    },
+    {
+      "text": "The app will not accept my passport photo for verification.",
+      "label": "IDENTITY"
+    },
+    {
+      "text": "The shop says it refunded me but I can't see the money.",
+      "label": "REFUNDS"
+    },
+    {
+      "text": "How do I ask for a refund on something I bought?",
+      "label": "REFUNDS"
+    },
+    {
+      "text": "Someone stole my phone with the banking app on it.",
+      "label": "SECURITY"
+    },
+    {
+      "text": "My PIN is blocked after three wrong tries.",
+      "label": "SECURITY"
+    },
+    {
+      "text": "My top-up by card failed, what happened?",
+      "label": "TOP_UP"
+    },
+    {
+      "text": "Can I set up automatic top-ups?",
+      "label": "TOP_UP"
+    },
+    {
+      "text": "How long does a transfer to another bank take?",
+      "label": "TRANSFERS"
+    },
+    {
+      "text": "My friend has not received the money I sent.",
+      "label": "TRANSFERS"
+    },
+    {
+      "text": "What is the capital of Australia?",
+      "label": "OUT_OF_SCOPE"
+    },
+    {
+      "text": "Set an alarm for 7 am tomorrow.",
+      "label": "OUT_OF_SCOPE"
+    }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "template_sha256": "8f94bc6fc938a1260fad21f8ac4ac2138b0589196150ac763cb5c25ce01677cf",
+  "prompt_version": "classify_v1-9cdecc74c560",
+  "reply": {
+    "answers": [
+      {
+        "id": 1,
+        "topic": "ACCOUNT",
+        "confidence": 0.99
+      },
+      {
+        "id": 2,
+        "topic": "ACCOUNT",
+        "confidence": 0.95
+      },
+      {
+        "id": 3,
+        "topic": "CARD_ORDER",
+        "confidence": 0.98
+      },
+      {
+        "id": 4,
+        "topic": "CARD_ORDER",
+        "confidence": 0.97
+      },
+      {
+        "id": 5,
+        "topic": "CARD_PAYMENTS",
+        "confidence": 0.99
+      },
+      {
+        "id": 6,
+        "topic": "CARD_PAYMENTS",
+        "confidence": 0.99
+      },
+      {
+        "id": 7,
+        "topic": "CARD_PROBLEMS",
+        "confidence": 0.99
+      },
+      {
+        "id": 8,
+        "topic": "CARD_PROBLEMS",
+        "confidence": 0.99
+      },
+      {
+        "id": 9,
+        "topic": "CASH_ATM",
+        "confidence": 0.99
+      },
+      {
+        "id": 10,
+        "topic": "CASH_ATM",
+        "confidence": 0.99
+      },
+      {
+        "id": 11,
+        "topic": "FEES_EXCHANGE",
+        "confidence": 0.99
+      },
+      {
+        "id": 12,
+        "topic": "FEES_EXCHANGE",
+        "confidence": 0.99
+      },
+      {
+        "id": 13,
+        "topic": "IDENTITY",
+        "confidence": 0.99
+      },
+      {
+        "id": 14,
+        "topic": "IDENTITY",
+        "confidence": 0.99
+      },
+      {
+        "id": 15,
+        "topic": "REFUNDS",
+        "confidence": 0.99
+      },
+      {
+        "id": 16,
+        "topic": "REFUNDS",
+        "confidence": 0.99
+      },
+      {
+        "id": 17,
+        "topic": "SECURITY",
+        "confidence": 0.99
+      },
+      {
+        "id": 18,
+        "topic": "SECURITY",
+        "confidence": 0.99
+      },
+      {
+        "id": 19,
+        "topic": "TOP_UP",
+        "confidence": 0.99
+      },
+      {
+        "id": 20,
+        "topic": "TOP_UP",
+        "confidence": 0.99
+      },
+      {
+        "id": 21,
+        "topic": "TRANSFERS",
+        "confidence": 0.99
+      },
+      {
+        "id": 22,
+        "topic": "TRANSFERS",
+        "confidence": 0.99
+      },
+      {
+        "id": 23,
+        "topic": "OUT_OF_SCOPE",
+        "confidence": 0.99
+      },
+      {
+        "id": 24,
+        "topic": "OUT_OF_SCOPE",
+        "confidence": 0.99
+      }
+    ]
+  }
+}

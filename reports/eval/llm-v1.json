@@ -1,0 +1,393 @@
+{
+  "realworld_test": {
+    "n": 769,
+    "accuracy": 0.9089726918075423,
+    "macro_f1": 0.9398998284054685,
+    "macro_f1_labels": [
+      "ACCOUNT",
+      "CARD_ORDER",
+      "CARD_PAYMENTS",
+      "CARD_PROBLEMS",
+      "CASH_ATM",
+      "FEES_EXCHANGE",
+      "IDENTITY",
+      "REFUNDS",
+      "SECURITY",
+      "TOP_UP",
+      "TRANSFERS"
+    ],
+    "predicted_out_of_scope": 0.044213263979193757,
+    "per_topic": [
+      {
+        "topic": "ACCOUNT",
+        "support": 40,
+        "precision": 1.0,
+        "recall": 0.975,
+        "f1": 0.9873417721518988
+      },
+      {
+        "topic": "CARD_ORDER",
+        "support": 120,
+        "precision": 0.9902912621359223,
+        "recall": 0.85,
+        "f1": 0.9147982062780269
+      },
+      {
+        "topic": "CARD_PAYMENTS",
+        "support": 70,
+        "precision": 0.9230769230769231,
+        "recall": 0.8571428571428571,
+        "f1": 0.8888888888888888
+      },
+      {
+        "topic": "CARD_PROBLEMS",
+        "support": 50,
+        "precision": 0.98,
+        "recall": 0.98,
+        "f1": 0.98
+      },
+      {
+        "topic": "CASH_ATM",
+        "support": 70,
+        "precision": 0.984375,
+        "recall": 0.9,
+        "f1": 0.9402985074626866
+      },
+      {
+        "topic": "FEES_EXCHANGE",
+        "support": 80,
+        "precision": 0.95,
+        "recall": 0.95,
+        "f1": 0.95
+      },
+      {
+        "topic": "IDENTITY",
+        "support": 50,
+        "precision": 0.9615384615384616,
+        "recall": 1.0,
+        "f1": 0.9803921568627451
+      },
+      {
+        "topic": "REFUNDS",
+        "support": 20,
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9743589743589743
+      },
+      {
+        "topic": "SECURITY",
+        "support": 60,
+        "precision": 0.9047619047619048,
+        "recall": 0.95,
+        "f1": 0.926829268292683
+      },
+      {
+        "topic": "TOP_UP",
+        "support": 99,
+        "precision": 0.9529411764705882,
+        "recall": 0.8181818181818182,
+        "f1": 0.8804347826086957
+      },
+      {
+        "topic": "TRANSFERS",
+        "support": 110,
+        "precision": 0.8956521739130435,
+        "recall": 0.9363636363636364,
+        "f1": 0.9155555555555556
+      }
+    ],
+    "answered": 1.0,
+    "ece_raw": 0.04440832249674899,
+    "ece_calibrated": 0.03209012782081878,
+    "routing": {
+      "n": 769,
+      "routed": 0,
+      "routed_correct": 0,
+      "precision": NaN,
+      "coverage": 0.0,
+      "fallback_rate": 1.0
+    },
+    "ci95": {
+      "accuracy": {
+        "estimate": 0.9089726918075423,
+        "lower": 0.8894343302990897,
+        "upper": 0.9284785435630689
+      },
+      "macro_f1": {
+        "estimate": 0.9398998284054685,
+        "lower": 0.9229083753172036,
+        "upper": 0.9537753924143858
+      },
+      "ece_raw": {
+        "estimate": 0.04440832249674899,
+        "lower": 0.028257152145643775,
+        "upper": 0.06505884265279598
+      },
+      "ece_calibrated": {
+        "estimate": 0.03209012782081878,
+        "lower": 0.016160552391069335,
+        "upper": 0.05262832449108756
+      },
+      "fallback_rate": {
+        "estimate": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      }
+    }
+  },
+  "routing_test": {
+    "realworld_plus_oos": {
+      "n": 1019,
+      "routed": 0,
+      "routed_correct": 0,
+      "precision": NaN,
+      "coverage": 0.0,
+      "fallback_rate": 1.0
+    },
+    "realworld_plus_oos_precision_ci95": {
+      "estimate": NaN,
+      "lower": NaN,
+      "upper": NaN
+    },
+    "oos": {
+      "n": 250,
+      "routed": 0,
+      "routed_correct": 0,
+      "precision": NaN,
+      "coverage": 0.0,
+      "fallback_rate": 1.0
+    },
+    "oos_fallback_rate_ci95": {
+      "estimate": 1.0,
+      "lower": 1.0,
+      "upper": 1.0
+    },
+    "oos_predicted_out_of_scope": 0.992,
+    "oos_answered": 1.0
+  },
+  "threshold_value": 1.0,
+  "threshold": {
+    "value": 1.0,
+    "qualified": false,
+    "reason": "no threshold routes >= 50 dev rows at precision >= 0.97",
+    "dev": {
+      "n": 492,
+      "routed": 0,
+      "routed_correct": 0,
+      "precision": NaN,
+      "coverage": 0.0,
+      "fallback_rate": 1.0
+    },
+    "sha256": "190c4c5bc013b5b0afe3919677046d9b7adc7e8522d2ac6de7e67d6467021bfd"
+  },
+  "calibration": {
+    "method": "isotonic",
+    "cv_ece": {
+      "none": 0.03070539419087152,
+      "isotonic": 0.016729058455646033
+    },
+    "fitted_on": [
+      "realworld_dev",
+      "oos_dev"
+    ],
+    "distinct_raw_values": 7,
+    "dev_answered": 0.9796747967479674
+  },
+  "logreg_same_rows": {
+    "realworld_test": {
+      "n": 769,
+      "accuracy": 0.9557867360208062,
+      "macro_f1": 0.9600823111595218,
+      "macro_f1_labels": [
+        "ACCOUNT",
+        "CARD_ORDER",
+        "CARD_PAYMENTS",
+        "CARD_PROBLEMS",
+        "CASH_ATM",
+        "FEES_EXCHANGE",
+        "IDENTITY",
+        "REFUNDS",
+        "SECURITY",
+        "TOP_UP",
+        "TRANSFERS"
+      ],
+      "predicted_out_of_scope": 0.0013003901170351106,
+      "per_topic": [
+        {
+          "topic": "ACCOUNT",
+          "support": 40,
+          "precision": 0.9512195121951219,
+          "recall": 0.975,
+          "f1": 0.9629629629629629
+        },
+        {
+          "topic": "CARD_ORDER",
+          "support": 120,
+          "precision": 0.95,
+          "recall": 0.95,
+          "f1": 0.95
+        },
+        {
+          "topic": "CARD_PAYMENTS",
+          "support": 70,
+          "precision": 0.9444444444444444,
+          "recall": 0.9714285714285714,
+          "f1": 0.9577464788732394
+        },
+        {
+          "topic": "CARD_PROBLEMS",
+          "support": 50,
+          "precision": 0.9795918367346939,
+          "recall": 0.96,
+          "f1": 0.9696969696969697
+        },
+        {
+          "topic": "CASH_ATM",
+          "support": 70,
+          "precision": 0.9305555555555556,
+          "recall": 0.9571428571428572,
+          "f1": 0.9436619718309859
+        },
+        {
+          "topic": "FEES_EXCHANGE",
+          "support": 80,
+          "precision": 0.9615384615384616,
+          "recall": 0.9375,
+          "f1": 0.9493670886075949
+        },
+        {
+          "topic": "IDENTITY",
+          "support": 50,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "topic": "REFUNDS",
+          "support": 20,
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561
+        },
+        {
+          "topic": "SECURITY",
+          "support": 60,
+          "precision": 0.9344262295081968,
+          "recall": 0.95,
+          "f1": 0.9421487603305785
+        },
+        {
+          "topic": "TOP_UP",
+          "support": 99,
+          "precision": 0.9894736842105263,
+          "recall": 0.9494949494949495,
+          "f1": 0.9690721649484536
+        },
+        {
+          "topic": "TRANSFERS",
+          "support": 110,
+          "precision": 0.944954128440367,
+          "recall": 0.9363636363636364,
+          "f1": 0.9406392694063926
+        }
+      ],
+      "answered": 1.0,
+      "ece_calibrated": 0.008650821600512079,
+      "routing": {
+        "n": 769,
+        "routed": 717,
+        "routed_correct": 701,
+        "precision": 0.9776847977684798,
+        "coverage": 0.9323797139141743,
+        "fallback_rate": 0.06762028608582571
+      },
+      "ci95": {
+        "accuracy": {
+          "estimate": 0.9557867360208062,
+          "lower": 0.9401820546163849,
+          "upper": 0.9687906371911573
+        },
+        "macro_f1": {
+          "estimate": 0.9600823111595218,
+          "lower": 0.9446814659702517,
+          "upper": 0.9723984500818234
+        },
+        "ece_calibrated": {
+          "estimate": 0.008650821600512079,
+          "lower": 0.007466558391327487,
+          "upper": 0.0254820991836853
+        },
+        "fallback_rate": {
+          "estimate": 0.06762028608582571,
+          "lower": 0.04941482444733425,
+          "upper": 0.08712613784135237
+        }
+      }
+    },
+    "routing_test": {
+      "realworld_plus_oos": {
+        "n": 1019,
+        "routed": 725,
+        "routed_correct": 701,
+        "precision": 0.9668965517241379,
+        "coverage": 0.7114818449460255,
+        "fallback_rate": 0.2885181550539745
+      },
+      "realworld_plus_oos_precision_ci95": {
+        "estimate": 0.9668965517241379,
+        "lower": 0.9540236387224788,
+        "upper": 0.9788165349457245
+      },
+      "oos": {
+        "n": 250,
+        "routed": 8,
+        "routed_correct": 0,
+        "precision": 0.0,
+        "coverage": 0.032,
+        "fallback_rate": 0.968
+      },
+      "oos_fallback_rate_ci95": {
+        "estimate": 0.968,
+        "lower": 0.944,
+        "upper": 0.988
+      },
+      "oos_predicted_out_of_scope": 0.948,
+      "oos_answered": 1.0
+    },
+    "threshold_value": 0.7547169811320755
+  },
+  "meta": {
+    "report_name": "llm-v1",
+    "eval_run_id": "9ad9ee3787ff44c1acf0fdcb083a004d",
+    "model": "openai/gpt-oss-20b",
+    "prompt_version": "classify_v1-9cdecc74c560",
+    "prompt_sha256": "9cdecc74c560a9e529e2cd58225f3ea2eb52050dceef2f893e7a5600175907b8",
+    "few_shot": 33,
+    "git_sha": "61d45c1def238328a3ec4dd32a93055e26121f13",
+    "seed": 42,
+    "n_bootstrap": 1000,
+    "fraction": 0.25,
+    "rows": {
+      "realworld_dev": 371,
+      "oos_dev": 121,
+      "realworld_test": 769,
+      "oos_test": 250
+    },
+    "batch_size": 50,
+    "api_requests": 0,
+    "api_tokens": 0,
+    "cache_dir": "data/cache/llm",
+    "cache_entries": 1540,
+    "command": "python -m support_query_router.evaluation.llm_eval --logreg-model-dir models/logreg-v3",
+    "compare_to": "reports/eval/logreg-v3.json",
+    "compare_run_id": "b8717f4d0117470fa72f19455a5bd0d3",
+    "logreg_sha256": "ab8d8134d224b50d8b64c1fcf82ff407e9dbaf980951410f5aa0132df837f888",
+    "data_md5": {
+      "data.b77_train.md5": "daddbc9009270a49619925edb401fb38",
+      "data.realworld_dev.md5": "4c9fe1cc8bf75c64df917b1edc227dd2",
+      "data.oos_dev.md5": "4fb132c36591bbb35afe5d904dc9e42a",
+      "data.realworld_test.md5": "e4ff4b449ed8ed5b7030b777a37c9015",
+      "data.oos_test.md5": "5422b634d4c92669dd5425dac4449db9"
+    }
+  }
+}

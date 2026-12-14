@@ -43,7 +43,7 @@ def write_threshold_entry(model: str, entry: dict[str, Any], path: Path = THRESH
     data[model] = sealed
     path.parent.mkdir(parents=True, exist_ok=True)
     body = yaml.safe_dump(data, sort_keys=False, default_flow_style=None, width=100)
-    path.write_text(HEADER + body, encoding="utf-8")
+    path.write_text(HEADER + body, encoding="utf-8", newline="\n")
     return str(sealed["sha256"])
 
 
