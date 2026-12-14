@@ -1,0 +1,348 @@
+{
+  "meta": {
+    "command": "python -m support_query_router.llm.jury",
+    "seed": 42,
+    "jurors": {
+      "groq": "openai/gpt-oss-120b",
+      "gemini": "gemini-3.5-flash-lite"
+    },
+    "prompt_version": "jury_v1-aad500d7f88f",
+    "api": "openai/gpt-oss-120b 10 requests, 34724 tokens (this run); gemini-3.5-flash-lite 10 requests, 28619 tokens (this run)",
+    "cache_dir": "data/cache/llm"
+  },
+  "audit": {
+    "rows": 500,
+    "per_juror": {
+      "groq": {
+        "answered": 500,
+        "matches_dataset": 448
+      },
+      "gemini": {
+        "answered": 500,
+        "matches_dataset": 431
+      }
+    },
+    "both_answered": 500,
+    "jurors_agree": 473,
+    "agreement_rate": 0.946,
+    "agreement_ci95": [
+      0.9225729387555679,
+      0.9626259015148662
+    ],
+    "consensus_differs_from_dataset": 45,
+    "noise_rate": 0.09513742071881606,
+    "noise_ci95": [
+      0.07186275124461175,
+      0.12493551467849562
+    ],
+    "differences_by_pair": [
+      [
+        "TOP_UP -> TRANSFERS",
+        9
+      ],
+      [
+        "CARD_ORDER -> SECURITY",
+        6
+      ],
+      [
+        "TRANSFERS -> FEES_EXCHANGE",
+        5
+      ],
+      [
+        "FEES_EXCHANGE -> TOP_UP",
+        4
+      ],
+      [
+        "TRANSFERS -> CARD_PAYMENTS",
+        4
+      ],
+      [
+        "CASH_ATM -> FEES_EXCHANGE",
+        2
+      ],
+      [
+        "CASH_ATM -> SECURITY",
+        2
+      ],
+      [
+        "ACCOUNT -> CARD_ORDER",
+        1
+      ],
+      [
+        "ACCOUNT -> OUT_OF_SCOPE",
+        1
+      ],
+      [
+        "CARD_PAYMENTS -> CARD_PROBLEMS",
+        1
+      ],
+      [
+        "CARD_PAYMENTS -> SECURITY",
+        1
+      ],
+      [
+        "CARD_PAYMENTS -> TOP_UP",
+        1
+      ],
+      [
+        "CARD_PROBLEMS -> CARD_ORDER",
+        1
+      ],
+      [
+        "CASH_ATM -> CARD_PAYMENTS",
+        1
+      ],
+      [
+        "FEES_EXCHANGE -> CARD_PAYMENTS",
+        1
+      ],
+      [
+        "FEES_EXCHANGE -> CARD_PROBLEMS",
+        1
+      ],
+      [
+        "FEES_EXCHANGE -> TRANSFERS",
+        1
+      ],
+      [
+        "IDENTITY -> OUT_OF_SCOPE",
+        1
+      ],
+      [
+        "SECURITY -> CARD_PAYMENTS",
+        1
+      ],
+      [
+        "TOP_UP -> CARD_PAYMENTS",
+        1
+      ]
+    ],
+    "differing_rows": [
+      {
+        "id": "b77-train-05629",
+        "dataset_topic": "TRANSFERS",
+        "jury_topic": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-09481",
+        "dataset_topic": "CASH_ATM",
+        "jury_topic": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-01862",
+        "dataset_topic": "TOP_UP",
+        "jury_topic": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-04018",
+        "dataset_topic": "CARD_ORDER",
+        "jury_topic": "SECURITY"
+      },
+      {
+        "id": "b77-train-08290",
+        "dataset_topic": "CASH_ATM",
+        "jury_topic": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-04484",
+        "dataset_topic": "SECURITY",
+        "jury_topic": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-07225",
+        "dataset_topic": "TRANSFERS",
+        "jury_topic": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-04077",
+        "dataset_topic": "CARD_ORDER",
+        "jury_topic": "SECURITY"
+      },
+      {
+        "id": "b77-train-01855",
+        "dataset_topic": "TOP_UP",
+        "jury_topic": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-07254",
+        "dataset_topic": "TRANSFERS",
+        "jury_topic": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-07309",
+        "dataset_topic": "TRANSFERS",
+        "jury_topic": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-01827",
+        "dataset_topic": "TOP_UP",
+        "jury_topic": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-05547",
+        "dataset_topic": "TRANSFERS",
+        "jury_topic": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-07218",
+        "dataset_topic": "TRANSFERS",
+        "jury_topic": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-09672",
+        "dataset_topic": "CARD_PAYMENTS",
+        "jury_topic": "TOP_UP"
+      },
+      {
+        "id": "b77-train-06856",
+        "dataset_topic": "CARD_PAYMENTS",
+        "jury_topic": "CARD_PROBLEMS"
+      },
+      {
+        "id": "b77-train-02960",
+        "dataset_topic": "FEES_EXCHANGE",
+        "jury_topic": "TOP_UP"
+      },
+      {
+        "id": "b77-train-04284",
+        "dataset_topic": "TOP_UP",
+        "jury_topic": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-04047",
+        "dataset_topic": "CARD_ORDER",
+        "jury_topic": "SECURITY"
+      },
+      {
+        "id": "b77-train-04026",
+        "dataset_topic": "CARD_ORDER",
+        "jury_topic": "SECURITY"
+      },
+      {
+        "id": "b77-train-04272",
+        "dataset_topic": "TOP_UP",
+        "jury_topic": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-03489",
+        "dataset_topic": "CARD_PAYMENTS",
+        "jury_topic": "SECURITY"
+      },
+      {
+        "id": "b77-train-07212",
+        "dataset_topic": "TRANSFERS",
+        "jury_topic": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-08979",
+        "dataset_topic": "FEES_EXCHANGE",
+        "jury_topic": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-07293",
+        "dataset_topic": "TRANSFERS",
+        "jury_topic": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-04056",
+        "dataset_topic": "CARD_ORDER",
+        "jury_topic": "SECURITY"
+      },
+      {
+        "id": "b77-train-01807",
+        "dataset_topic": "CARD_PROBLEMS",
+        "jury_topic": "CARD_ORDER"
+      },
+      {
+        "id": "b77-train-02981",
+        "dataset_topic": "FEES_EXCHANGE",
+        "jury_topic": "TOP_UP"
+      },
+      {
+        "id": "b77-train-00679",
+        "dataset_topic": "FEES_EXCHANGE",
+        "jury_topic": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-02983",
+        "dataset_topic": "FEES_EXCHANGE",
+        "jury_topic": "TOP_UP"
+      },
+      {
+        "id": "b77-train-01890",
+        "dataset_topic": "TOP_UP",
+        "jury_topic": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-02839",
+        "dataset_topic": "TRANSFERS",
+        "jury_topic": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-04027",
+        "dataset_topic": "CARD_ORDER",
+        "jury_topic": "SECURITY"
+      },
+      {
+        "id": "b77-train-02967",
+        "dataset_topic": "FEES_EXCHANGE",
+        "jury_topic": "CARD_PROBLEMS"
+      },
+      {
+        "id": "b77-train-06515",
+        "dataset_topic": "IDENTITY",
+        "jury_topic": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "b77-train-00833",
+        "dataset_topic": "CASH_ATM",
+        "jury_topic": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-01835",
+        "dataset_topic": "TOP_UP",
+        "jury_topic": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-02991",
+        "dataset_topic": "FEES_EXCHANGE",
+        "jury_topic": "TOP_UP"
+      },
+      {
+        "id": "b77-train-09876",
+        "dataset_topic": "ACCOUNT",
+        "jury_topic": "CARD_ORDER"
+      },
+      {
+        "id": "b77-train-08804",
+        "dataset_topic": "CASH_ATM",
+        "jury_topic": "SECURITY"
+      },
+      {
+        "id": "b77-train-01921",
+        "dataset_topic": "TOP_UP",
+        "jury_topic": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-09920",
+        "dataset_topic": "ACCOUNT",
+        "jury_topic": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "b77-train-01899",
+        "dataset_topic": "TOP_UP",
+        "jury_topic": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-01870",
+        "dataset_topic": "TOP_UP",
+        "jury_topic": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-08813",
+        "dataset_topic": "CASH_ATM",
+        "jury_topic": "SECURITY"
+      }
+    ]
+  }
+}
