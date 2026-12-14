@@ -24,7 +24,9 @@ services:
 
   qdrant:
     image: qdrant/qdrant:v1.20.3
-    # No host port: the api reaches qdrant on the compose network.
+    # Host port on 127.0.0.1 only, so `task index` can build the collection from the host.
+    ports:
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
     volumes:
       - qdrant_data:/qdrant/storage
     # The image has no curl or wget; bash's /dev/tcp asks /readyz for a 200.
