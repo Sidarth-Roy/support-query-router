@@ -213,8 +213,8 @@ def run(
         "audit": audit(rows["id"].tolist(), rows["topic"].tolist(), votes),
     }
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "jury_audit_v1.json").write_text(json.dumps(res, indent=2) + "\n", "utf-8")
-    (out_dir / "jury_audit_v1.md").write_text(render(res), encoding="utf-8")
+    for name, text in (("json", json.dumps(res, indent=2) + "\n"), ("md", render(res))):
+        (out_dir / f"jury_audit_v1.{name}").write_text(text, encoding="utf-8", newline="\n")
     print(f"jury: report {(out_dir / 'jury_audit_v1.md').as_posix()}", flush=True)
     return res
 
