@@ -1,0 +1,46 @@
+# Changelog
+
+## [0.2.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.1.0...support-query-router-v0.2.0) (2026-12-14)
+
+
+### Features
+
+* add /healthz API stub, hardened Dockerfile, compose stack and image CI ([7a8c12d](https://github.com/Sidarth-Roy/support-query-router/commit/7a8c12d2ec69cd086ec7ce7ec32dadebd9bbd5fa))
+* add Claude hooks, subagents and skills (T-103) ([9144284](https://github.com/Sidarth-Roy/support-query-router/commit/91442843301c28da95fc30e771497e44252a3c10))
+* add uv project skeleton, Taskfile, pre-commit and check-env (T-101) ([b3381c6](https://github.com/Sidarth-Roy/support-query-router/commit/b3381c6a086457ab56abd757b0a11bded1ebab3e))
+* **data:** Banking77 + CLINC150 pipeline for SPEC v1.1 (T-206) ([5d5663d](https://github.com/Sidarth-Roy/support-query-router/commit/5d5663d227fba4d248dea86c923dc9aa7cf32fd1))
+* **data:** Bitext ingest, taxonomy, dedupe, validation and grouped split (T-201) ([cde0cbb](https://github.com/Sidarth-Roy/support-query-router/commit/cde0cbb8f1fab71f15012e602ff66de298db59a9))
+* **data:** held-out out-of-scope dev intents; logreg v3 (T-207) ([#4](https://github.com/Sidarth-Roy/support-query-router/issues/4)) ([a5001da](https://github.com/Sidarth-Roy/support-query-router/commit/a5001daa3ff4f0e5c37e4babba34fb3bb3a80d0f))
+* **data:** real-world and out-of-scope eval sets from CLINC150 and tweets (T-202) ([43ce18a](https://github.com/Sidarth-Roy/support-query-router/commit/43ce18ac86b77f091e86a78b6570a4400ebac4e2))
+* **evaluation:** eval harness with dev-only calibration and R6.5 threshold (T-302) ([24bd4f9](https://github.com/Sidarth-Roy/support-query-router/commit/24bd4f9cdacfb92fecdfa2389da356a3ef772c95))
+* **kb:** Northwind Bank knowledge base and quality checks ([#31](https://github.com/Sidarth-Roy/support-query-router/issues/31)) ([140f6da](https://github.com/Sidarth-Roy/support-query-router/commit/140f6dab6a27c8402a8c70047e6b8555d069ae1e))
+* **llm:** two-model jury audit of Banking77 topic labels ([#34](https://github.com/Sidarth-Roy/support-query-router/issues/34)) ([241c992](https://github.com/Sidarth-Roy/support-query-router/commit/241c992963f9fbc35b767f3de193d9c35dadfac4))
+* **models:** Groq LLM classifier with dev-only calibration and eval report ([#32](https://github.com/Sidarth-Roy/support-query-router/issues/32)) ([0bc09c6](https://github.com/Sidarth-Roy/support-query-router/commit/0bc09c6a9a013003b07e4bb09c7b46473b8b92a0))
+* **models:** logreg baseline on bge-small embeddings with MLflow registry (T-301) ([1e4656e](https://github.com/Sidarth-Roy/support-query-router/commit/1e4656ee25bbf1e6e3815f1df0951b71d56c2a66))
+* **models:** logreg with an OUT_OF_SCOPE class on Banking77 (T-304) ([4132a3d](https://github.com/Sidarth-Roy/support-query-router/commit/4132a3db21098737c1978b36902b19ac25408e7b))
+* **serving:** POST /v1/classify with logreg ([#29](https://github.com/Sidarth-Roy/support-query-router/issues/29)) ([af87265](https://github.com/Sidarth-Roy/support-query-router/commit/af87265d53d0316a0cac3321d4c16859ebdc6fd9))
+
+
+### Bug Fixes
+
+* address P1 verification findings ([9cd26d3](https://github.com/Sidarth-Roy/support-query-router/commit/9cd26d3710b382c804187c705f023c8e7cbe5e40))
+* **data:** full stage deps; exclude travel_notification from oos_train (T-206) ([f6f7e85](https://github.com/Sidarth-Roy/support-query-router/commit/f6f7e856ac55aae099e5d63f00397f694d967353))
+* **data:** recompute dvc.lock code hashes from LF sources ([5b2c11d](https://github.com/Sidarth-Roy/support-query-router/commit/5b2c11d2238d132ecf514138d94e7cec5899cbb9))
+* **docker:** apply Debian security updates; drop redis/qdrant host ports ([cf5e1e6](https://github.com/Sidarth-Roy/support-query-router/commit/cf5e1e64b0f24aa0bce8bb1bffc90124773c7f06))
+* **evaluation:** report names the exact command that generated it ([20786d0](https://github.com/Sidarth-Roy/support-query-router/commit/20786d02c25add1dc76e95df3d619647eefd4c00))
+* **training:** training config can only set the candidate alias (T-304) ([0350840](https://github.com/Sidarth-Roy/support-query-router/commit/0350840a7c2155d7d5fbbe1cbd79c70eb556d2b5))
+
+
+### Documentation
+
+* add minimal-and-readable rule and no-attribution rule ([fb21a87](https://github.com/Sidarth-Roy/support-query-router/commit/fb21a87b5266b407d85dfd2bf7feef2ce2189eab))
+* add MkDocs Material site, Pages deploy, release-please and repo files (T-105) ([282aada](https://github.com/Sidarth-Roy/support-query-router/commit/282aadae295f865832018cbecd42d2ddeacca1d1))
+* add Run the API section to README ([#33](https://github.com/Sidarth-Roy/support-query-router/issues/33)) ([354ee12](https://github.com/Sidarth-Roy/support-query-router/commit/354ee120f479503c1a6609a91a566d97ae20bfb6))
+* add SPEC, CLAUDE.md, ADRs 0001-0013 and P0-P1 tickets ([c46c0a4](https://github.com/Sidarth-Roy/support-query-router/commit/c46c0a4808c4fe6e0b1873af8d91fe2590673672))
+* **eval:** logreg-v2 report and threshold on Banking77 + OOS (T-304) ([f3f6c53](https://github.com/Sidarth-Roy/support-query-router/commit/f3f6c538f641c4f53548667223ff41b482ea47ab))
+* logreg v2 results in README; mark T-206 and T-304 done ([2a17fd9](https://github.com/Sidarth-Roy/support-query-router/commit/2a17fd90c1fc600a32be1800c49f70c3eb6f2009))
+* mark T-101 done ([58ae16b](https://github.com/Sidarth-Roy/support-query-router/commit/58ae16b281e623da0d8c4b85f4a39ad839bb87bd))
+* phase 1-3 docs and fewer files ([#28](https://github.com/Sidarth-Roy/support-query-router/issues/28)) ([7f7dfc5](https://github.com/Sidarth-Roy/support-query-router/commit/7f7dfc5c02a5b5d17fca60318ac1c1898d684bc6))
+* SPEC v1.1 switches the domain to Banking77 with an OUT_OF_SCOPE class ([11ac586](https://github.com/Sidarth-Roy/support-query-router/commit/11ac586433088d8be3fbc0874899fded815fdf77))
+* SPEC v1.2 held-out out-of-scope dev intents (ADR 0017, T-207) ([af37480](https://github.com/Sidarth-Roy/support-query-router/commit/af374804f2a4d9c8337906a215773eff8c3f348d))
+* update P1 ticket statuses ([ba1a19f](https://github.com/Sidarth-Roy/support-query-router/commit/ba1a19f251a77942bd44a62bccad4bff28255281))
