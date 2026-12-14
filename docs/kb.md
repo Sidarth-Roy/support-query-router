@@ -35,7 +35,10 @@ does it stay within its topic, and does it contradict the fact sheet
 in one request, inside a request and token budget for the free tier. Answers are cached under
 `data/cache/llm/` by chunk text, so after a hand edit only the changed chunks are judged again.
 The report is `reports/data/kb_judge_v1.md` (counts, flagged chunk ids, the judge's notes).
-Fix flagged chunks by editing their Markdown, then rerun `task kb-judge` and `task kb-check`.
+Fix flagged chunks by editing their Markdown (and bump `version`), then rerun `task kb-judge`
+and `task kb-check`. The first run flagged 36 chunks (git history of the report); after hand
+edits to those and to one known odd chunk, the committed report shows 0 flagged. The fixes
+follow a narrow reading of the fact sheet (decision 0019).
 
 ## Index
 
