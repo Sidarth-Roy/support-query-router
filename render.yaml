@@ -9,7 +9,7 @@ services:
     runtime: image
     plan: free
     image:
-      url: ghcr.io/sidarth-roy/support-query-router-api:faad425b4ee2749e2e665ae52a22b27db3f3e6b4
+      url: ghcr.io/sidarth-roy/support-query-router-api:758b75e4cf5470846eb5e302f550e3df804eae6b
     healthCheckPath: /readyz
     envVars:
       - key: ENVIRONMENT
@@ -30,7 +30,7 @@ services:
     runtime: image
     plan: free
     image:
-      url: ghcr.io/sidarth-roy/support-query-router-api:faad425b4ee2749e2e665ae52a22b27db3f3e6b4
+      url: ghcr.io/sidarth-roy/support-query-router-api:758b75e4cf5470846eb5e302f550e3df804eae6b
     healthCheckPath: /readyz
     envVars:
       - key: ENVIRONMENT
