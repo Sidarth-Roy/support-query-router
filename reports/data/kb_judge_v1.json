@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "command": "task kb-judge",
+    "model": "openai/gpt-oss-120b",
+    "prompt_version": "kb_judge_v1-cb9007245df2",
+    "batch_size": 10,
+    "api": "31 requests, 113403 tokens"
+  },
+  "summary": {
+    "chunks": 306,
+    "judged": 306,
+    "not_one_topic": 6,
+    "contradiction": 31,
+    "flagged": [
+      {
+        "chunk_id": "account-006",
+        "one_topic": false,
+        "contradiction": false,
+        "note": "Content mainly about top\u2011up methods, which belongs to the TOP_UP topic"
+      },
+      {
+        "chunk_id": "account-007",
+        "one_topic": false,
+        "contradiction": false,
+        "note": "Mixes ATM fees, card\u2011payment fees and exchange fees, spanning multiple topics"
+      },
+      {
+        "chunk_id": "card_order-006",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "states expiry replacement is free, but fact sheet says replacement costs GBP\u202f5"
+      },
+      {
+        "chunk_id": "card_order-007",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "claims a second replacement can be ordered at no extra cost, contradicting the GBP\u202f5 replacement fee"
+      },
+      {
+        "chunk_id": "card_order-008",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "suggests cards can be shipped abroad (express only), but cards are only available to UK/EEA residents"
+      },
+      {
+        "chunk_id": "card_order-015",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States spare cards incur a fee, but fact sheet does not specify a fee for spare cards."
+      },
+      {
+        "chunk_id": "card_order-029",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrect limit for spare cards (states up to two, fact sheet allows up to three)."
+      },
+      {
+        "chunk_id": "card_order-033",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States first spare card is free, which is not in fact sheet."
+      },
+      {
+        "chunk_id": "card_order-045",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrect spare card limit (should be up to 3, not 2)."
+      },
+      {
+        "chunk_id": "card_payments-004",
+        "one_topic": false,
+        "contradiction": true,
+        "note": "Claims ATM limits affect tap\u2011to\u2011pay, which is inaccurate and mixes cash\u2011ATM topic."
+      },
+      {
+        "chunk_id": "card_problems-001",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrectly states a daily card spend limit of \u00a3500, which is not in the fact sheet."
+      },
+      {
+        "chunk_id": "card_problems-005",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions a non\u2011existent \u00a35,000 daily spending limit for debit cards."
+      },
+      {
+        "chunk_id": "card_problems-009",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Claims the first replacement card is free, but replacements cost \u00a35 (or \u00a310 express)."
+      },
+      {
+        "chunk_id": "cash_atm-013",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions a 0.3% foreign\u2011card fee for ATM withdrawals, which is not in the fact sheet."
+      },
+      {
+        "chunk_id": "cash_atm-016",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States a 0.3% foreign\u2011card fee may apply to ATM withdrawals, contradicting the fact sheet."
+      },
+      {
+        "chunk_id": "cash_atm-025",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions a 1% weekend markup on ATM withdrawals, which is not in the fact sheet."
+      },
+      {
+        "chunk_id": "cash_atm-026",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States a weekend markup on ATM cash withdrawals, contradicting the fact sheet."
+      },
+      {
+        "chunk_id": "cash_atm-027",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Claims a 1% weekend markup can affect ATM withdrawal rates, not covered by the fact sheet."
+      },
+      {
+        "chunk_id": "fees_exchange-004",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Suggests a weekday card\u2011payment fee can occur on foreign\u2011currency conversions, which contradicts the fact sheet."
+      },
+      {
+        "chunk_id": "fees_exchange-007",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrectly states a 0.5% fee applies to card payments after \u00a31,000 free limit."
+      },
+      {
+        "chunk_id": "fees_exchange-008",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Claims 0.5% fee on card payments over \u00a31,000, which is not in the fact sheet."
+      },
+      {
+        "chunk_id": "fees_exchange-010",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Describes free\u2011exchange limit as a rolling 30\u2011day window, but the fact sheet uses a calendar month."
+      },
+      {
+        "chunk_id": "fees_exchange-015",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions a weekend markup on currency exchanges, which is not in the fact sheet."
+      },
+      {
+        "chunk_id": "fees_exchange-018",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States exchange fees reset on a rolling month, contradicting the fact sheet\u2019s fixed calendar\u2011month reset."
+      },
+      {
+        "chunk_id": "fees_exchange-030",
+        "one_topic": false,
+        "contradiction": false,
+        "note": "Mixes card\u2011payment and ATM fee information, not solely FEES_EXCHANGE"
+      },
+      {
+        "chunk_id": "fees_exchange-031",
+        "one_topic": false,
+        "contradiction": false,
+        "note": "Combines exchange\u2011fee info with ATM\u2011withdrawal fee details"
+      },
+      {
+        "chunk_id": "identity-003",
+        "one_topic": false,
+        "contradiction": false,
+        "note": "Includes card and ATM fee limits, which belong to other topics"
+      },
+      {
+        "chunk_id": "refunds-005",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions a 1% weekend markup on refund currency conversion, which is not stated in the fact sheet."
+      },
+      {
+        "chunk_id": "refunds-007",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Claims a 1% weekend markup and delay for refunds, not covered by the fact sheet."
+      },
+      {
+        "chunk_id": "refunds-011",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States a weekend markup applies to refunds, which is not in the fact sheet."
+      },
+      {
+        "chunk_id": "refunds-015",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Contradicts fact sheet: refunds are not instant but take 5-10 working days"
+      },
+      {
+        "chunk_id": "top_up-025",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrect auto\u2011top\u2011up behavior: the app triggers a top\u2011up when balance falls below \u00a310, not a fixed \u00a310 top\u2011up amount."
+      },
+      {
+        "chunk_id": "transfers-002",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Introduces a 1% weekend exchange markup for transfers, which is not in the fact sheet."
+      },
+      {
+        "chunk_id": "transfers-011",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions recall fees for cancelled transfers, which are not defined in the fact sheet."
+      },
+      {
+        "chunk_id": "transfers-013",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "References a \"free international transfer\" allowance and a \u00a33 fee that contradicts the fact sheet."
+      },
+      {
+        "chunk_id": "transfers-016",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Applies weekend 1% markup and 0.5% exchange markup to transfers, which the fact sheet only defines for card payments."
+      }
+    ],
+    "unanswered": []
+  }
+}
