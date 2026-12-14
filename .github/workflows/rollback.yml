@@ -1,0 +1,73 @@
+name: rollback
+
+# Redeploys an earlier image, tagged with its git SHA, to one environment (SPEC R11.4, N10).
+# Same hook handling as deploy.yml: RENDER_DEPLOY_HOOK is an environment secret; never print it.
+# Staging: gh workflow run rollback.yml --ref main -f environment=staging -f sha=<sha>
+# Production: run it from a release tag (--ref support-query-router-vX.Y.Z), then approve.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full 40-character git SHA of the image to deploy
+        required: true
+        type: string
+      environment:
+        description: Where to deploy it
+        required: true
+        type: choice
+        options: [staging, production]
+
+permissions: {}
+
+env:
+  IMAGE: ghcr.io/sidarth-roy/support-query-router-api
+
+jobs:
+  staging:
+    if: inputs.environment == 'staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: staging
+    concurrency: deploy-staging
+    steps:
+      - name: Roll back Render staging
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::sha must be 40 lowercase hex characters"; exit 1; }
+          img=$(jq -rn --arg v "$IMAGE:$SHA" '$v|@uri')
+          # Trim stray whitespace from the pasted secret and check its shape (never printed).
+          hook=$(printf '%s' "$HOOK" | tr -d '[:space:]')
+          [[ "$hook" =~ ^https://api\.render\.com/deploy/srv-[A-Za-z0-9]+\?key=[A-Za-z0-9_-]+$ ]] || {
+            echo "::error::RENDER_DEPLOY_HOOK must look like https://api.render.com/deploy/srv-...?key=... (no quotes)"
+            exit 1
+          }
+          curl -fsS -o /dev/null -X POST "$hook&imgURL=$img"
+          echo "rollback requested: $IMAGE:$SHA"
+
+  production:
+    if: inputs.environment == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    concurrency: deploy-production
+    steps:
+      - name: Roll back Render prod
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::sha must be 40 lowercase hex characters"; exit 1; }
+          img=$(jq -rn --arg v "$IMAGE:$SHA" '$v|@uri')
+          # Trim stray whitespace from the pasted secret and check its shape (never printed).
+          hook=$(printf '%s' "$HOOK" | tr -d '[:space:]')
+          [[ "$hook" =~ ^https://api\.render\.com/deploy/srv-[A-Za-z0-9]+\?key=[A-Za-z0-9_-]+$ ]] || {
+            echo "::error::RENDER_DEPLOY_HOOK must look like https://api.render.com/deploy/srv-...?key=... (no quotes)"
+            exit 1
+          }
+          curl -fsS -o /dev/null -X POST "$hook&imgURL=$img"
+          echo "rollback requested: $IMAGE:$SHA"

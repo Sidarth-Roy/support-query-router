@@ -1,15 +1,18 @@
-"""render.yaml and deploy.yml stay in line with SPEC R11.1/R11.2 and the app."""
+"""render.yaml, deploy.yml and rollback.yml stay in line with SPEC R11.1/R11.2 and the app."""
 
 import re
 from pathlib import Path
 
+import pytest
 import yaml  # type: ignore[import-untyped]
 
 from support_query_router.serving.app import create_app
 
 ROOT = Path(__file__).resolve().parents[2]
 BLUEPRINT = yaml.safe_load((ROOT / "render.yaml").read_text(encoding="utf-8"))
-DEPLOY = (ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
+WORKFLOWS = ROOT / ".github" / "workflows"
+DEPLOY = (WORKFLOWS / "deploy.yml").read_text(encoding="utf-8")
+ROLLBACK = (WORKFLOWS / "rollback.yml").read_text(encoding="utf-8")
 SECRETS = {"API_KEY", "GROQ_API_KEY", "QDRANT_URL", "QDRANT_API_KEY"}
 IMAGE = "ghcr.io/sidarth-roy/support-query-router-api"
 
@@ -62,14 +65,34 @@ def test_production_trigger_matches_release_please_tags() -> None:
     assert f"refs/tags/{tag_prefix}" in DEPLOY
 
 
-def test_deploy_expressions_stay_out_of_scripts() -> None:
-    """`${{ }}` only in env:/if: lines, so no event field reaches a shell (script injection)."""
-    for line in DEPLOY.splitlines():
+@pytest.mark.parametrize("workflow", [DEPLOY, ROLLBACK])
+def test_expressions_stay_out_of_scripts(workflow: str) -> None:
+    """`${{ }}` only in env:/if: lines, so no input or event field reaches a shell (injection)."""
+    for line in workflow.splitlines():
         if "${{" in line:
             assert re.match(r"\s*(if:|[A-Z_]+:)", line), line
 
 
-def test_deploy_hook_image_is_always_ours() -> None:
-    uses = re.findall(r"imgURL=(\S+)", DEPLOY)
+@pytest.mark.parametrize("workflow", [DEPLOY, ROLLBACK])
+def test_deploy_hook_image_is_always_ours(workflow: str) -> None:
+    uses = re.findall(r"imgURL=(\S+)", workflow)
     assert uses and all(u.startswith('$img"') for u in uses)
-    assert f"IMAGE: {IMAGE}" in DEPLOY or f"IMAGE={IMAGE}" in DEPLOY
+    assert f"IMAGE: {IMAGE}" in workflow
+
+
+def test_rollback_is_manual_and_checks_sha_and_hook() -> None:
+    spec = yaml.safe_load(ROLLBACK)
+    trigger = spec[True]  # PyYAML reads the bare key `on` as True
+    assert set(trigger) == {"workflow_dispatch"}
+    inputs = trigger["workflow_dispatch"]["inputs"]
+    assert inputs["environment"]["options"] == ["staging", "production"]
+    assert spec["permissions"] == {}
+    jobs = spec["jobs"]
+    assert {j["environment"] for j in jobs.values()} == {"staging", "production"}
+    for job in jobs.values():
+        assert job["if"] == f"inputs.environment == '{job['environment']}'"
+        assert job["concurrency"] == f"deploy-{job['environment']}"
+        script = job["steps"][-1]["run"]
+        assert '[[ "$SHA" =~ ^[0-9a-f]{40}$ ]]' in script
+        assert "api\\.render\\.com/deploy/srv-" in script
+        assert "uses" not in str(job["steps"])
