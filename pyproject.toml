@@ -1,6 +1,6 @@
 [project]
 name = "support-query-router"
-version = "0.1.0"
+version = "0.2.0"
 description = "Routes customer-support questions to the right help documents before RAG retrieval, with a confidence fallback."
 authors = [
     { name = "Sidarth Roy" }
