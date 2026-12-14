@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.2.0...support-query-router-v0.3.0) (2026-12-14)
+
+
+### Features
+
+* **infra:** Render blueprint and deploy workflow (T-801) ([#40](https://github.com/Sidarth-Roy/support-query-router/issues/40)) ([b041159](https://github.com/Sidarth-Roy/support-query-router/commit/b0411596c22307a146ab5fd5c8906ebd1caf627c))
+
 ## [0.2.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.1.0...support-query-router-v0.2.0) (2026-12-14)
 
 
