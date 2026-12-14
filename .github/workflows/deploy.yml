@@ -40,7 +40,13 @@ jobs:
           set -euo pipefail
           [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::bad sha"; exit 1; }
           img=$(jq -rn --arg v "$IMAGE:$SHA" '$v|@uri')
-          curl -fsS -o /dev/null -X POST "$HOOK&imgURL=$img"
+          # Trim stray whitespace from the pasted secret and check its shape (never printed).
+          hook=$(printf '%s' "$HOOK" | tr -d '[:space:]')
+          [[ "$hook" =~ ^https://api\.render\.com/deploy/srv-[A-Za-z0-9]+\?key=[A-Za-z0-9_-]+$ ]] || {
+            echo "::error::RENDER_DEPLOY_HOOK must look like https://api.render.com/deploy/srv-...?key=... (no quotes)"
+            exit 1
+          }
+          curl -fsS -o /dev/null -X POST "$hook&imgURL=$img"
           echo "deploy requested: $IMAGE:$SHA"
 
   production:
@@ -71,5 +77,11 @@ jobs:
         run: |
           set -euo pipefail
           img=$(jq -rn --arg v "$IMAGE:$GITHUB_SHA" '$v|@uri')
-          curl -fsS -o /dev/null -X POST "$HOOK&imgURL=$img"
+          # Trim stray whitespace from the pasted secret and check its shape (never printed).
+          hook=$(printf '%s' "$HOOK" | tr -d '[:space:]')
+          [[ "$hook" =~ ^https://api\.render\.com/deploy/srv-[A-Za-z0-9]+\?key=[A-Za-z0-9_-]+$ ]] || {
+            echo "::error::RENDER_DEPLOY_HOOK must look like https://api.render.com/deploy/srv-...?key=... (no quotes)"
+            exit 1
+          }
+          curl -fsS -o /dev/null -X POST "$hook&imgURL=$img"
           echo "deploy requested: $IMAGE:$GITHUB_SHA"
