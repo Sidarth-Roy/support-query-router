@@ -1,0 +1,29 @@
+# Knowledge base
+
+`kb/<TOPIC>/*.md` holds about 300 help articles ("chunks") for the fictional Northwind Bank,
+one topic each (SPEC R7.1). `kb/questions.jsonl` holds 3-5 customer questions per chunk, the
+`kb_questions` gold set for the retrieval eval (R7.4a). Both are our own generated text (MIT).
+
+## How it was made
+
+`scripts/draft_kb.py` makes one Groq call (`openai/gpt-oss-120b`, JSON schema output) per
+Banking77 intent. Each call returns a few chunks for that intent plus their questions. Chunks per
+topic follow the topic's share of intents, with at least 15. A fixed fact sheet in the prompt
+keeps fees, limits and timings consistent across chunks.
+
+Responses are cached in `kb/.cache/` (git-ignored), keyed by model, prompt version, topic and
+index, so a rerun only rewrites the files. Change `PROMPT_VERSION` to draft new text.
+
+```sh
+uv run --env-file .env python scripts/draft_kb.py   # needs GROQ_API_KEY
+uv run python scripts/check_kb.py                    # R7.2 checks
+```
+
+## Checks
+
+`scripts/check_kb.py` (and `tests/unit/test_retrieval_kb_content.py`) fail on: bad front
+matter (`id, topic, title, version`), a topic not in `configs/taxonomy.yaml` or not matching
+its folder, fewer than 80 or more than 250 words, duplicate ids, real bank names, and chunks
+without 3-5 questions.
+
+Not done yet: the LLM-judge review (one topic, no contradictions) and the Qdrant index (R7.3).
