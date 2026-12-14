@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.3.0...support-query-router-v0.3.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deploy:** trim the deploy hook secret and fail with a clear message if it is malformed ([#44](https://github.com/Sidarth-Roy/support-query-router/issues/44)) ([ae50e56](https://github.com/Sidarth-Roy/support-query-router/commit/ae50e56a708eeff669cc251666592efbae1a6a5d))
+
 ## [0.3.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.2.0...support-query-router-v0.3.0) (2026-12-14)
 
 
