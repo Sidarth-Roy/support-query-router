@@ -20,5 +20,6 @@ One line of context and the choice for each decision. Numbers are kept so "ADR N
 | 0017 | `oos_dev` holds out whole non-banking intents so its out-of-scope share matches test. Decided after seeing the v2 test result | v2 dev set had 6% out-of-scope vs 24.5% on test |
 | 0018 | Slim stack: in-process cache, `render.yaml`, local MLflow; no DagsHub, Upstash, Grafana Cloud, Terraform, docs site | Bare minimum that meets the SPEC |
 | 0020 | The served `logreg.json` is a GitHub Release asset (`model-logreg-v3`), pinned by tag and sha256 in `docker/model.lock`; CI verifies it and bakes it into the image | Model file stays out of git; the image is reproducible and checked |
+| 0021 | Deploy by Render deploy hook with `imgURL` set to the SHA image; staging after `image.yml` on `main`, prod from a release tag with owner approval; health check `/readyz` | Same image in both, no rebuild; `/readyz` needs only the model, not Qdrant |
 
 New decision: add a row (next number). Keep it to one line each.

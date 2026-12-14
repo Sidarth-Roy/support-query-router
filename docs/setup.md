@@ -6,8 +6,22 @@ One-off steps only the repo owner can do.
 2. **Keys.** Copy `.env.example` to `.env` (git-ignored) and fill in the values. Add the same names as GitHub secrets when a workflow needs them. Never paste a key into a chat, issue or commit.
 3. **Kaggle.** Save the API token as `%USERPROFILE%\.kaggle\access_token`.
 4. **Protect `main`.** Ruleset: require a PR, passing checks and linear history; block force pushes. Allow squash merge only.
-5. **Environments.** `staging` (branch `main`) and `production` (tags `v*`, owner approval).
+5. **Environments.** `staging` (branch `main`) and `production` (tags `support-query-router-v*`, owner approval). Release tags look like `support-query-router-v0.2.0`.
 6. **Check.** `task check-env` lists which keys are set without printing any value.
+
+## Deploy to Render (P8)
+
+Free plan only: stop if Render asks for a card. Guides: [Blueprints](https://render.com/docs/blueprint-spec), [deploy hooks](https://render.com/docs/deploy-hooks).
+
+1. **Image.** Wait for `image.yml` to push a first image from `main`. In GitHub (Packages > `support-query-router-api` > Package settings) set the visibility to **Public**, so Render pulls it without credentials.
+2. **Pin the first image.** Put that image's full SHA tag in both `image.url` lines of `render.yaml` (one small PR). Render checks the image exists when the service is created.
+3. **Connect.** In Render, connect your GitHub account (only this repo is needed).
+4. **Blueprint.** New > Blueprint, pick this repo. Render reads `render.yaml` and creates `support-query-router-staging` and `support-query-router-prod`.
+5. **Secrets.** Render asks once for the `sync: false` values of each service: `API_KEY`, `GROQ_API_KEY`, `QDRANT_URL`, `QDRANT_API_KEY`. Use a different `API_KEY` per service. Later Blueprint syncs never change them; edit them in the service's Environment page.
+6. **Deploy hooks.** For each service, copy Settings > Deploy Hook into the secret `RENDER_DEPLOY_HOOK` of the matching GitHub environment (`staging` or `production`). Store it as an environment secret only, never a repository secret, and keep the environment rules: `staging` deploys only from `main`; `production` only from `support-query-router-v*` tags, with you as required reviewer. These rules are what stop a modified workflow on another branch from reading the hook. The hook URL is a secret: regenerate it in Render if it leaks.
+7. **Staging** then deploys itself after each green `image.yml` run on `main` (workflow `deploy`).
+8. **Production** deploys when a release tag is pushed and you approve the `production` environment. Tags made by release-please with the default `GITHUB_TOKEN` do not start workflows, so start it from the tag: `gh workflow run deploy.yml --ref support-query-router-vX.Y.Z`, then approve.
+9. **Check.** `curl https://<service>.onrender.com/readyz` returns `{"status":"ready"}`. Free services sleep after 15 minutes idle; the first request takes about a minute.
 
 ## Costs
 
