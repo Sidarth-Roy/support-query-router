@@ -24,6 +24,7 @@ import httpx
 import yaml  # type: ignore[import-untyped]
 
 from support_query_router.data.taxonomy import load_taxonomy
+from support_query_router.retrieval.facts import FACTS
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
 MODEL = "openai/gpt-oss-120b"
@@ -33,29 +34,6 @@ MIN_PER_TOPIC = 15
 KB_DIR = Path("kb")
 CACHE_DIR = KB_DIR / ".cache"
 LOW_TOKENS = 3000  # wait for the per-minute token window to reset below this
-
-FACTS = """\
-Northwind Bank is a fictional app-based retail bank. Use these facts and never contradict them:
-- Accounts: opened in the app; minimum age 18 (16-17 with a linked parent account). Home
-  currency GBP; the app holds 30 currencies. Available to residents of the UK and EEA.
-- Cards: Visa debit cards. First physical card free, replacement GBP 5, delivered in 3-5
-  working days (express 1-2 days, GBP 10). Up to 3 spare cards. Virtual cards are free and
-  ready instantly; disposable virtual cards renew their number after each payment.
-- Card payments: pending payments settle within 1-7 days; a merchant may hold funds up to
-  14 days. Disputes within 120 days of the payment.
-- Fees: no fee on card payments in any currency on weekdays; 1% exchange markup at weekends.
-  Exchanges in the app use the interbank rate; free up to GBP 1,000 a month, then 0.5%.
-- Cash: free ATM withdrawals up to GBP 200 a month, then 2%. Daily ATM limit GBP 500.
-- Top-ups: by bank transfer (free, 1-2 working days), debit card (instant, free; 0.3% for
-  cards issued outside the UK/EEA), or cash at partner shops (GBP 1). Max balance
-  GBP 50,000; auto top-up from GBP 10.
-- Transfers: UK transfers usually instant, up to 2 hours; SEPA 1 working day; SWIFT 1-5
-  working days, GBP 3 fee. A pending transfer can be cancelled until it is sent.
-- Refunds: merchant refunds show in 5-10 working days.
-- Security: freeze the card in the app; 24/7 support chat; PIN blocked after 3 wrong
-  tries, unblocked at any ATM or in the app; the bank never asks for a full PIN or passcode.
-- Identity: photo ID plus a selfie, usually checked within 1 hour, at most 2 working days.
-  Source-of-funds documents may be requested for large deposits."""
 
 PROMPT = """{facts}
 
