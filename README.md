@@ -34,6 +34,49 @@ curl http://127.0.0.1:8000/healthz    # 5. {"status":"ok"}
 
 `task down` stops the stack. Without Docker: `uv run uvicorn support_query_router.serving.app:app --port 8000`. Checks: `task all` (lint, types, tests). Commit hooks: run `uv run pre-commit install` once. How this setup works: [learning notes](docs/learning.md).
 
+## Run the API
+
+1. Build the model file. `task export` copies the registered logreg (the version in `configs/thresholds.yaml`) to `models/serving/logreg.json`. Without it the API starts, but `/readyz` and `/v1/classify` return 503.
+2. Set `API_KEY` in `.env`. If it is empty or `changeme`, every `/v1/classify` call gets 401.
+3. Start it: `task up` (Docker Compose, bakes the model file into the image; `task down` stops it), or `uv run uvicorn support_query_router.serving.app:app --port 8000`.
+
+```bash
+curl -X POST http://127.0.0.1:8000/v1/classify \
+  -H "X-API-Key: <your-api-key>" -H "Content-Type: application/json" \
+  -d '{"query": "My card was charged twice"}'
+```
+
+The response has `topic`, `confidence`, `routed`, `threshold`, `model`, `model_version`, `request_id` and `latency_ms`. Send `X-Request-ID` to set your own request ID. The schema is at `/docs` while the API runs.
+
+Settings (environment variables or `.env`):
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `API_KEY` | unset | Key clients send in `X-API-Key` |
+| `DEFAULT_MODEL` | `logreg` | Model used when the request names none |
+| `MODEL_DIR` | `models/serving` | Folder with `logreg.json` |
+| `THRESHOLDS_PATH` | `configs/thresholds.yaml` | Routing thresholds and calibration |
+| `RATE_LIMIT_PER_MINUTE` | `30` | Requests per minute per key |
+| `CACHE_SIZE` | `1000` | Cached answers (0 turns the cache off) |
+| `CACHE_TTL_S` | `86400` | Seconds a cached answer lives |
+| `LOG_LEVEL` | `INFO` | Log level |
+| `API_PORT` | `8000` | Host port (Compose only) |
+
+The image sets `MODEL_DIR` and `THRESHOLDS_PATH` itself; leave them out of `.env` when using Docker.
+
+Errors use [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `application/problem+json` bodies:
+
+| Code | When |
+|---|---|
+| 401 | `X-API-Key` missing or wrong |
+| 411 | POST without `Content-Length` |
+| 413 | Body over 16 KB |
+| 422 | Invalid body (empty `query`, over 512 characters, unknown field or model) |
+| 429 | Rate limit hit; wait `Retry-After` seconds |
+| 503 | Requested model not loaded |
+
+Changed the API? Refresh the OpenAPI snapshot in the same PR: `UPDATE_OPENAPI_SNAPSHOT=1 uv run pytest tests/unit/test_serving_openapi.py`.
+
 ## Links
 
 [SPEC.md](SPEC.md) (requirements) · [decisions](docs/decisions.md) · [issues](https://github.com/Sidarth-Roy/support-query-router/issues) · [dataset card](docs/dataset-card.md) · [learning notes](docs/learning.md) · [setup and costs](docs/setup.md) · [CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md)
