@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import math
+import subprocess
 import sys
 from collections import Counter
 from collections.abc import Mapping, Sequence
@@ -56,6 +57,18 @@ def render_prompt(template: str, taxonomy: Taxonomy) -> str:
         for t in taxonomy.topics
     )
     return template.replace("{{topics}}", topics)
+
+
+def _git_sha() -> str:
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],  # noqa: S607
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return "unknown"
+    return out.stdout.strip() or "unknown"
 
 
 def prompt_version(system: str) -> str:
@@ -117,6 +130,11 @@ def audit(
             key=lambda kv: (-kv[1], kv[0]),
         ),
         "differing_rows": differs,
+        "juror_disagreements": [
+            {"id": i, "dataset_topic": t, **{j: votes[j][k] for j in JURORS}}
+            for k, (i, t, ok, x) in enumerate(zip(ids, truth, both, agree, strict=True))
+            if ok and not x
+        ],
     }
 
 
@@ -139,7 +157,10 @@ def render(res: dict[str, Any]) -> str:
         "dataset label.",
         "- A judgement counts only if both jurors agree (R5.8). The dataset label is a "
         "Banking77 intent mapped to its topic (`configs/taxonomy.yaml`).",
-        f"- API usage: {meta['api']}. Answers cached under `{meta['cache_dir']}`.",
+        f"- Data: `b77_train.parquet` md5 `{meta.get('data_md5', '?')}` (as in `dvc.lock`), "
+        f"git `{meta.get('git_sha', '?')}`.",
+        f"- API usage: {meta['api']} (a rerun from the cache reports 0). Answers cached under "
+        f"`{meta['cache_dir']}`.",
         "",
         "| measure | value |",
         "|---|---|",
@@ -156,7 +177,8 @@ def render(res: dict[str, Any]) -> str:
         f"| agreement rate [95% Wilson CI] | {au['agreement_rate']:.3f} [{lo:.3f}, {hi:.3f}] |",
         f"| kept judgements that differ from the dataset label | "
         f"{au['consensus_differs_from_dataset']} |",
-        f"| estimated topic-label noise [95% Wilson CI] | {au['noise_rate']:.3f} "
+        "| share of kept judgements that differ (candidate errors) [95% Wilson CI] | "
+        f"{au['noise_rate']:.3f} "
         f"[{nlo:.3f}, {nhi:.3f}] |",
         "",
         "Differences (dataset topic -> jury topic):",
@@ -165,12 +187,18 @@ def render(res: dict[str, Any]) -> str:
         "|---|---|",
     ]
     lines += [f"| {pair} | {n} |" for pair, n in au["differences_by_pair"]] or ["| none | 0 |"]
+    lines += ["", "Differences by Banking77 intent:", "", "| intent | rows |", "|---|---|"]
+    lines += [f"| {i} | {n} |" for i, n in au.get("differences_by_intent", [])] or ["| none | 0 |"]
     lines += [
         "",
         "A difference is a candidate label error, or a query that fits two topics; it is not "
-        "proof that the dataset is wrong. Row IDs are listed in the JSON file. The noise "
-        "estimate covers rows the jurors agree on only, so rows that are hard for both "
-        "models are under-represented.",
+        "proof that the dataset is wrong. Differences cluster in a few intents, which points "
+        "at intent-to-topic mapping choices in `configs/taxonomy.yaml` more than at "
+        "wrong labels on single rows. The CI covers sampling error only and treats the jury "
+        "consensus as "
+        "correct. It covers rows the jurors agree on, so rows hard for both models are "
+        "under-represented. Each request held 50 queries, so an uncached answer can depend "
+        "on its batch. Row IDs are listed in the JSON file.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -185,7 +213,8 @@ def run(
     command: str,
     max_requests: int = 40,
 ) -> dict[str, Any]:
-    rows = sample(pd.read_parquet(data_dir / "b77_train.parquet"), size, seed)
+    data_file = data_dir / "b77_train.parquet"
+    rows = sample(pd.read_parquet(data_file), size, seed)
     texts = rows["text"].tolist()
     system = render_prompt(PROMPT_PATH.read_text(encoding="utf-8"), load_taxonomy())
     version = prompt_version(system)
@@ -207,11 +236,20 @@ def run(
             "seed": seed,
             "jurors": JURORS,
             "prompt_version": version,
-            "api": "; ".join(f"{JURORS[j]} {u} (this run)" for j, u in api.items()),
+            "api": "; ".join(f"{JURORS[j]} {u}" for j, u in api.items()),
             "cache_dir": cache_dir.as_posix(),
+            "data_md5": hashlib.md5(data_file.read_bytes(), usedforsecurity=False).hexdigest(),
+            "git_sha": _git_sha(),
+            "batch_size": 50,  # the collect() default
         },
         "audit": audit(rows["id"].tolist(), rows["topic"].tolist(), votes),
     }
+    if "intent" in rows:
+        intent = dict(zip(rows["id"], rows["intent"], strict=True))
+        counts = Counter(intent[d["id"]] for d in res["audit"]["differing_rows"])
+        res["audit"]["differences_by_intent"] = sorted(
+            counts.items(), key=lambda kv: (-kv[1], kv[0])
+        )
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, text in (("json", json.dumps(res, indent=2) + "\n"), ("md", render(res))):
         (out_dir / f"jury_audit_v1.{name}").write_text(text, encoding="utf-8", newline="\n")

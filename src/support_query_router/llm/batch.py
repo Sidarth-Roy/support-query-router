@@ -42,7 +42,7 @@ def by_id(data: Mapping[str, Any], n: int) -> list[dict[str, Any] | None]:
     seen: set[int] = set()
     for item in data.get("answers", []):
         i = item.get("id") if isinstance(item, dict) else None
-        if not isinstance(i, int) or not 1 <= i <= n or i in seen:
+        if not isinstance(i, int) or isinstance(i, bool) or not 1 <= i <= n or i in seen:
             continue
         seen.add(i)
         out[i - 1] = {k: v for k, v in item.items() if k != "id"}

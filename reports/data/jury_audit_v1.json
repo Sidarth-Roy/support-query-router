@@ -7,8 +7,11 @@
       "gemini": "gemini-3.5-flash-lite"
     },
     "prompt_version": "jury_v1-aad500d7f88f",
-    "api": "openai/gpt-oss-120b 10 requests, 34724 tokens (this run); gemini-3.5-flash-lite 10 requests, 28619 tokens (this run)",
-    "cache_dir": "data/cache/llm"
+    "api": "openai/gpt-oss-120b 10 requests, 34724 tokens; gemini-3.5-flash-lite 10 requests, 28619 tokens",
+    "cache_dir": "data/cache/llm",
+    "data_md5": "daddbc9009270a49619925edb401fb38",
+    "git_sha": "d79ffc2",
+    "batch_size": 50
   },
   "audit": {
     "rows": 500,
@@ -343,6 +346,252 @@
         "dataset_topic": "CASH_ATM",
         "jury_topic": "SECURITY"
       }
+    ],
+    "juror_disagreements": [
+      {
+        "id": "b77-train-03813",
+        "dataset_topic": "IDENTITY",
+        "groq": "OUT_OF_SCOPE",
+        "gemini": "IDENTITY"
+      },
+      {
+        "id": "b77-train-03515",
+        "dataset_topic": "CARD_PAYMENTS",
+        "groq": "CARD_PAYMENTS",
+        "gemini": "SECURITY"
+      },
+      {
+        "id": "b77-train-08913",
+        "dataset_topic": "CASH_ATM",
+        "groq": "CARD_PAYMENTS",
+        "gemini": "SECURITY"
+      },
+      {
+        "id": "b77-train-00739",
+        "dataset_topic": "CASH_ATM",
+        "groq": "CASH_ATM",
+        "gemini": "TOP_UP"
+      },
+      {
+        "id": "b77-train-04117",
+        "dataset_topic": "CARD_ORDER",
+        "groq": "CARD_ORDER",
+        "gemini": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-07236",
+        "dataset_topic": "TRANSFERS",
+        "groq": "TRANSFERS",
+        "gemini": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-04630",
+        "dataset_topic": "CASH_ATM",
+        "groq": "CASH_ATM",
+        "gemini": "CARD_ORDER"
+      },
+      {
+        "id": "b77-train-08872",
+        "dataset_topic": "CASH_ATM",
+        "groq": "CASH_ATM",
+        "gemini": "SECURITY"
+      },
+      {
+        "id": "b77-train-03537",
+        "dataset_topic": "CARD_PAYMENTS",
+        "groq": "CARD_PAYMENTS",
+        "gemini": "SECURITY"
+      },
+      {
+        "id": "b77-train-02366",
+        "dataset_topic": "CASH_ATM",
+        "groq": "ACCOUNT",
+        "gemini": "CASH_ATM"
+      },
+      {
+        "id": "b77-train-05247",
+        "dataset_topic": "CARD_PAYMENTS",
+        "groq": "CARD_PAYMENTS",
+        "gemini": "CARD_ORDER"
+      },
+      {
+        "id": "b77-train-09174",
+        "dataset_topic": "TOP_UP",
+        "groq": "TOP_UP",
+        "gemini": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-05079",
+        "dataset_topic": "CASH_ATM",
+        "groq": "CASH_ATM",
+        "gemini": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-08792",
+        "dataset_topic": "CASH_ATM",
+        "groq": "CASH_ATM",
+        "gemini": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-06777",
+        "dataset_topic": "CARD_PAYMENTS",
+        "groq": "CARD_PAYMENTS",
+        "gemini": "REFUNDS"
+      },
+      {
+        "id": "b77-train-04280",
+        "dataset_topic": "TOP_UP",
+        "groq": "TOP_UP",
+        "gemini": "TRANSFERS"
+      },
+      {
+        "id": "b77-train-01821",
+        "dataset_topic": "TOP_UP",
+        "groq": "TRANSFERS",
+        "gemini": "FEES_EXCHANGE"
+      },
+      {
+        "id": "b77-train-05493",
+        "dataset_topic": "REFUNDS",
+        "groq": "OUT_OF_SCOPE",
+        "gemini": "CARD_ORDER"
+      },
+      {
+        "id": "b77-train-00210",
+        "dataset_topic": "CARD_ORDER",
+        "groq": "CARD_PROBLEMS",
+        "gemini": "CARD_ORDER"
+      },
+      {
+        "id": "b77-train-01571",
+        "dataset_topic": "IDENTITY",
+        "groq": "OUT_OF_SCOPE",
+        "gemini": "ACCOUNT"
+      },
+      {
+        "id": "b77-train-05926",
+        "dataset_topic": "CARD_PAYMENTS",
+        "groq": "CARD_PAYMENTS",
+        "gemini": "CARD_PROBLEMS"
+      },
+      {
+        "id": "b77-train-05054",
+        "dataset_topic": "CASH_ATM",
+        "groq": "CASH_ATM",
+        "gemini": "CARD_PROBLEMS"
+      },
+      {
+        "id": "b77-train-01295",
+        "dataset_topic": "CARD_PROBLEMS",
+        "groq": "CARD_PROBLEMS",
+        "gemini": "SECURITY"
+      },
+      {
+        "id": "b77-train-07383",
+        "dataset_topic": "TRANSFERS",
+        "groq": "TRANSFERS",
+        "gemini": "OUT_OF_SCOPE"
+      },
+      {
+        "id": "b77-train-05877",
+        "dataset_topic": "CARD_PAYMENTS",
+        "groq": "CARD_PAYMENTS",
+        "gemini": "CARD_PROBLEMS"
+      },
+      {
+        "id": "b77-train-02755",
+        "dataset_topic": "TRANSFERS",
+        "groq": "TRANSFERS",
+        "gemini": "CARD_PAYMENTS"
+      },
+      {
+        "id": "b77-train-06087",
+        "dataset_topic": "TRANSFERS",
+        "groq": "TRANSFERS",
+        "gemini": "CARD_PAYMENTS"
+      }
+    ],
+    "differences_by_intent": [
+      [
+        "top_up_by_bank_transfer_charge",
+        8
+      ],
+      [
+        "get_physical_card",
+        6
+      ],
+      [
+        "transfer_fee_charged",
+        6
+      ],
+      [
+        "supported_cards_and_currencies",
+        5
+      ],
+      [
+        "cash_withdrawal_not_recognised",
+        2
+      ],
+      [
+        "country_support",
+        2
+      ],
+      [
+        "declined_transfer",
+        2
+      ],
+      [
+        "topping_up_by_card",
+        2
+      ],
+      [
+        "apple_pay_or_google_pay",
+        1
+      ],
+      [
+        "card_payment_not_recognised",
+        1
+      ],
+      [
+        "cash_withdrawal_charge",
+        1
+      ],
+      [
+        "compromised_card",
+        1
+      ],
+      [
+        "contactless_not_working",
+        1
+      ],
+      [
+        "exchange_charge",
+        1
+      ],
+      [
+        "extra_charge_on_statement",
+        1
+      ],
+      [
+        "pending_cash_withdrawal",
+        1
+      ],
+      [
+        "reverted_card_payment?",
+        1
+      ],
+      [
+        "transfer_not_received_by_recipient",
+        1
+      ],
+      [
+        "verify_source_of_funds",
+        1
+      ],
+      [
+        "wrong_exchange_rate_for_cash_withdrawal",
+        1
+      ]
     ]
   }
 }
