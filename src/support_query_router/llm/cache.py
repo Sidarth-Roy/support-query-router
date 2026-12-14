@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -30,8 +31,11 @@ class DiskCache:
         path = self._path(model, prompt_version, text)
         if not path.is_file():
             return None
-        answer: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))["answer"]
-        return answer
+        try:
+            answer = json.loads(path.read_text(encoding="utf-8"))["answer"]
+        except (ValueError, KeyError, TypeError):
+            return None  # a half-written file from an interrupted run counts as a miss
+        return answer if isinstance(answer, dict) else None
 
     def put(self, model: str, prompt_version: str, text: str, answer: dict[str, Any]) -> None:
         path = self._path(model, prompt_version, text)
@@ -42,7 +46,9 @@ class DiskCache:
             "text_sha256": text_hash(text),
             "answer": answer,
         }
-        path.write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        os.replace(tmp, path)  # atomic, so readers never see a partial file
 
     def size(self) -> int:
         return sum(1 for _ in self.root.glob("*/*.json")) if self.root.is_dir() else 0

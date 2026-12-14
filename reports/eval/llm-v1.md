@@ -68,6 +68,15 @@ Threshold t = 1.0000 (NOT qualified; no threshold routes >= 50 dev rows at preci
 
 Isotonic map on self-reported confidence; dev ECE before 0.031, 5-fold CV ECE after 0.017. realworld_test ECE before 0.044 [0.028, 0.065], after 0.032 [0.016, 0.053]. Distinct self-reported confidence values on dev: 7.
 
+## Reading these results
+
+- **Why it always falls back:** R6.5 needs at least 50 routed dev rows at precision >= 0.97. On a 25% dev sample that is like needing 200 rows on the full dev set, and the model reports only 7 distinct confidence values. So "no threshold qualifies" is partly a result of the sample size and coarse confidences, not only of accuracy.
+- **Calibration map:** fitted on all answered dev rows, including OUT_OF_SCOPE answers, which are never routed. Serving sends one query per request, while these answers came from 50-query batches, so served confidences may differ.
+- **ECE:** 0.032 meets the target as a point estimate, but its CI [0.016, 0.053] crosses 0.05.
+- **oos_test to fallback = 1.000** holds only because every row falls back.
+- **Serving:** the threshold is unqualified, so the API never routes on this model, even at confidence 1.0 (`is_routed(..., qualified=False)`).
+- **Cache:** one prompt version (`classify_v1`) was ever sent to Groq; the cache holds a few more entries than this run's sample because an earlier run on the same prompt stopped partway.
+
 ## Data
 
 | file | md5 (DVC) |

@@ -112,9 +112,19 @@ def test_post_json_gives_up_after_the_retry() -> None:
 
 
 def test_post_json_does_not_retry_client_errors() -> None:
-    client, seen = _client([httpx.Response(400, text="bad schema")])
-    with pytest.raises(http.LlmError, match="400: bad schema"):
+    client, seen = _client(
+        [
+            httpx.Response(
+                400,
+                json={
+                    "error": {"code": "json_validate_failed", "message": "echoes the user query"}
+                },
+            )
+        ]
+    )
+    with pytest.raises(http.LlmError, match="HTTP 400 \\(json_validate_failed\\)") as err:
         _post(client, Clock())
+    assert "user query" not in str(err.value)  # provider messages can echo the query
     assert len(seen) == 1
 
 
@@ -188,3 +198,30 @@ def test_cached_answers_only_asks_for_missing(tmp_path: Path) -> None:
     assert out == [{"t": "cached"}, {"t": "fresh"}, None, {"t": "fresh"}]
     assert batch.cached_answers(["a", "b"], cache, "m", "v", ask) == out[:2]
     assert len(asked) == 1  # a rerun makes no call
+
+
+def test_cache_treats_a_partial_file_as_a_miss(tmp_path: Path) -> None:
+    cache = DiskCache(tmp_path)
+    cache.put("m", "v1", "q", {"topic": "ACCOUNT", "confidence": 0.9})
+    path = next(tmp_path.glob("*/*.json"))
+    path.write_text('{"answer": {"top', encoding="utf-8")
+    assert cache.get("m", "v1", "q") is None
+    assert not list(tmp_path.glob("*/*.tmp"))
+
+
+def test_by_id_rejects_bool_ids() -> None:
+    assert batch.by_id({"answers": [{"id": True, "topic": "ACCOUNT"}]}, 1) == [None]
+
+
+def test_post_json_enforces_a_wall_clock_deadline() -> None:
+    import time as _time
+
+    class Slow:
+        def post(self, *args: object, **kwargs: object) -> httpx.Response:
+            _time.sleep(1.0)
+            return httpx.Response(200, json={})
+
+    start = _time.monotonic()
+    with pytest.raises(http.LlmError):
+        http.post_json(Slow(), "https://x", {}, {}, deadline_s=0.2, retries=0)  # type: ignore[arg-type]
+    assert _time.monotonic() - start < 0.8

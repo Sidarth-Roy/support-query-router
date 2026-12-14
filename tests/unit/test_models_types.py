@@ -53,3 +53,9 @@ def test_out_of_scope_is_never_routed() -> None:
     assert not is_routed(oos, 0.0)
     hit = Prediction(topic=Label.REFUNDS, confidence=0.8, model_name="logreg", model_version="1")
     assert is_routed(hit, 0.8) and not is_routed(hit, 0.81)
+
+
+def test_unqualified_threshold_never_routes() -> None:
+    sure = Prediction(topic=Label.ACCOUNT, confidence=1.0, model_name="llm", model_version="v")
+    assert is_routed(sure, 1.0)
+    assert not is_routed(sure, 1.0, qualified=False)
