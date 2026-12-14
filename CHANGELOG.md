@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.3.1...support-query-router-v0.4.0) (2026-12-14)
+
+
+### Features
+
+* index the KB in Qdrant and add the KB judge review (T-205b) ([#36](https://github.com/Sidarth-Roy/support-query-router/issues/36)) ([4274e5e](https://github.com/Sidarth-Roy/support-query-router/commit/4274e5ef93d2e0f35b50cee5248aacb03bf5da3b))
+
 ## [0.3.1](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.3.0...support-query-router-v0.3.1) (2026-12-14)
 
 
