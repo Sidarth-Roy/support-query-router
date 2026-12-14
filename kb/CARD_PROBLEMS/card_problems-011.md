@@ -1,7 +1,7 @@
 ---
 id: card_problems-011
 topic: CARD_PROBLEMS
-title: Fees and limits for replacing a card swallowed by an ATM
-version: 1
+title: Fees for replacing a card swallowed by an ATM
+version: 2
 ---
-The first replacement card you receive after an ATM swallows your debit card is free of charge. If you have already replaced a card before (for loss, theft, or damage), any additional replacement will cost £5 each. Express delivery incurs a £10 surcharge on top of the free first replacement. There is no limit to how many times you can request a replacement, but each non-first replacement will be charged. Keep in mind that you can have up to three spare cards linked to your account at any time; these spare cards are not considered replacements and do not incur fees. If you need a temporary solution while waiting, you can generate a virtual card at no cost.
+A new card after an ATM swallows yours is a replacement, and every replacement costs £5, the first one included. It arrives in 3-5 working days; express delivery in 1-2 working days costs £10 instead. There is no limit to how many replacements you can order. Before you order, freeze the swallowed card in the app so nobody can use it if the ATM operator hands it to someone else. Spare cards are different: you can hold up to three at any time, and one of them can stand in while the replacement is on its way. You can also create a virtual card for free in the app and use it straight away for online payments.

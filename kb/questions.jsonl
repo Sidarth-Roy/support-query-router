@@ -1,5 +1,5 @@
 {"chunk_id": "account-001", "topic": "ACCOUNT", "question": "why hasn't my cash deposit shown up yet?"}
-{"chunk_id": "account-001", "topic": "ACCOUNT", "question": "my cheque still says pending after a couple of days"}
+{"chunk_id": "account-001", "topic": "ACCOUNT", "question": "my cash top-up from the shop still says pending, why?"}
 {"chunk_id": "account-001", "topic": "ACCOUNT", "question": "when will the money I put in at a shop appear in my account?"}
 {"chunk_id": "account-001", "topic": "ACCOUNT", "question": "deposit still not in my balance, what's going on?"}
 {"chunk_id": "account-002", "topic": "ACCOUNT", "question": "how many days does a cash deposit need?"}
@@ -7,11 +7,11 @@
 {"chunk_id": "account-002", "topic": "ACCOUNT", "question": "does a weekend delay my deposit?"}
 {"chunk_id": "account-002", "topic": "ACCOUNT", "question": "what's the usual time for a shop cash top-up to show?"}
 {"chunk_id": "account-003", "topic": "ACCOUNT", "question": "do I get charged for putting cash in the app?"}
-{"chunk_id": "account-003", "topic": "ACCOUNT", "question": "is there a fee for cheque deposits?"}
+{"chunk_id": "account-003", "topic": "ACCOUNT", "question": "is the £1 cash fee charged every time?"}
 {"chunk_id": "account-003", "topic": "ACCOUNT", "question": "how much can I deposit before hitting a limit?"}
 {"chunk_id": "account-003", "topic": "ACCOUNT", "question": "why was part of my cash deposit taken as a fee?"}
 {"chunk_id": "account-004", "topic": "ACCOUNT", "question": "my cash deposit still isn't there after a few days, what now?"}
-{"chunk_id": "account-004", "topic": "ACCOUNT", "question": "cheque deposit missing, how can I fix it?"}
+{"chunk_id": "account-004", "topic": "ACCOUNT", "question": "the shop took my cash but it's not in my account, help"}
 {"chunk_id": "account-004", "topic": "ACCOUNT", "question": "where do I see a failed deposit in the app?"}
 {"chunk_id": "account-004", "topic": "ACCOUNT", "question": "need help tracing a cash top-up that didn't show up"}
 {"chunk_id": "account-005", "topic": "ACCOUNT", "question": "Can I sign up for an account from anywhere in Europe?"}
@@ -21,11 +21,11 @@
 {"chunk_id": "account-006", "topic": "ACCOUNT", "question": "What currency is my account in?"}
 {"chunk_id": "account-006", "topic": "ACCOUNT", "question": "How many currencies can I keep in the app?"}
 {"chunk_id": "account-006", "topic": "ACCOUNT", "question": "Is there a maximum balance on my account?"}
-{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "Can I hold euros without opening a second account?"}
+{"chunk_id": "account-006", "topic": "ACCOUNT", "question": "can i keep dollars and euros in the same account?"}
 {"chunk_id": "account-007", "topic": "ACCOUNT", "question": "Can I open an account if I live in France?"}
 {"chunk_id": "account-007", "topic": "ACCOUNT", "question": "Is the account only for UK residents?"}
 {"chunk_id": "account-007", "topic": "ACCOUNT", "question": "What happens to my account if I move outside Europe?"}
-{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "Can I use my card when travelling outside the EEA?"}
+{"chunk_id": "account-007", "topic": "ACCOUNT", "question": "will my card work if i go on holiday to the US?"}
 {"chunk_id": "account-008", "topic": "ACCOUNT", "question": "Why can't I create an account from my current country?"}
 {"chunk_id": "account-008", "topic": "ACCOUNT", "question": "I moved to the UK - how do I update my address?"}
 {"chunk_id": "account-008", "topic": "ACCOUNT", "question": "My ID verification failed, what should I do?"}
@@ -91,8 +91,8 @@
 {"chunk_id": "card_order-007", "topic": "CARD_ORDER", "question": "Can I get another card if the first replacement got lost?"}
 {"chunk_id": "card_order-007", "topic": "CARD_ORDER", "question": "What can I use while waiting for my expiring card to be replaced?"}
 {"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "How early can I order a new card before my current one expires?"}
-{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "Does ordering a replacement card affect my spare-card limit?"}
-{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "Can I get a free replacement if my card is damaged near expiry?"}
+{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "will a new card for my expiring one use up one of my spares?"}
+{"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "my card broke a week before it expires, what do i do?"}
 {"chunk_id": "card_order-008", "topic": "CARD_ORDER", "question": "What if I live outside the UK and need a replacement for an expiring card?"}
 {"chunk_id": "card_order-009", "topic": "CARD_ORDER", "question": "How do I get my first debit card?"}
 {"chunk_id": "card_order-009", "topic": "CARD_ORDER", "question": "Where do I order a physical card in the app?"}

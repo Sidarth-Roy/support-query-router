@@ -1,7 +1,7 @@
 ---
 id: account-004
 topic: ACCOUNT
-title: What to do if your cash or cheque deposit is still missing after the expected time
-version: 1
+title: What to do if your cash deposit is still missing after the expected time
+version: 2
 ---
-If the expected processing time has passed and the deposit is still not in your balance, first open the app and go to *Transactions* → *Pending* to see if the deposit is listed. If it shows *Failed* or *Missing*, use the in-app chat to contact 24/7 support and provide the receipt from the partner shop or the cheque image. Support will trace the deposit and, if necessary, file a manual investigation with the partner. While the investigation is underway, you can still use other features of your account, but the deposited amount will not be available until the issue is resolved. Keep any physical receipts until the deposit is confirmed.
+A cash deposit at a partner shop should be in your balance by the end of the next working day at the latest. If that time has passed, open the app and go to *Transactions* and then *Pending* to see whether the deposit is listed. If it shows *Failed* or is missing, use the in-app chat to contact 24/7 support and send a photo of the receipt the shop gave you. Support will trace the deposit with the partner and, if needed, open an investigation. While it is underway you can use the rest of your account as normal, but the deposited amount will not be available until the issue is resolved. Keep the paper receipt until the money shows in your balance.
