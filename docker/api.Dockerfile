@@ -29,6 +29,7 @@ RUN /app/.venv/bin/python -c "import sys; from fastembed import TextEmbedding; \
 TextEmbedding(sys.argv[1], cache_dir='/app/models/fastembed')" "$EMBEDDING_MODEL"
 
 FROM ${PYTHON_IMAGE} AS runtime
+LABEL org.opencontainers.image.source=https://github.com/Sidarth-Roy/support-query-router
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \

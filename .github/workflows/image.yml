@@ -42,7 +42,10 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          . docker/model.lock
+          # Read the pin as data, never run it as a script.
+          MODEL_TAG=$(sed -n 's/^MODEL_TAG=//p' docker/model.lock)
+          MODEL_SHA256=$(sed -n 's/^MODEL_SHA256=//p' docker/model.lock)
+          [[ "$MODEL_TAG" =~ ^[A-Za-z0-9._-]+$ && "$MODEL_SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::bad docker/model.lock"; exit 1; }
           if ! gh release view "$MODEL_TAG" --json assets -q '.assets[].name' | grep -qx logreg.json; then
             if [ "$EVENT" = "pull_request" ]; then
               echo "::warning::release $MODEL_TAG with logreg.json not found; building without the model (/readyz will be 503)"
