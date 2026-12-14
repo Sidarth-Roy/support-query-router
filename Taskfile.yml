@@ -74,3 +74,13 @@ tasks:
     desc: Export the registered logreg into models/serving/ for the API image
     cmds:
       - uv run --group pipeline python -m support_query_router.serving.export
+
+  kb-check:
+    desc: Check the knowledge base (front matter, topics, lengths, ids, banned names)
+    cmds:
+      - uv run python scripts/check_kb.py
+
+  kb-draft:
+    desc: Regenerate the knowledge base from the cached Groq responses (needs GROQ_API_KEY for new calls)
+    cmds:
+      - uv run python scripts/draft_kb.py
