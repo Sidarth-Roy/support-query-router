@@ -26,4 +26,23 @@ matter (`id, topic, title, version`), a topic not in `configs/taxonomy.yaml` or 
 its folder, fewer than 80 or more than 250 words, duplicate ids, real bank names, and chunks
 without 3-5 questions.
 
-Not done yet: the LLM-judge review (one topic, no contradictions) and the Qdrant index (R7.3).
+## LLM-judge review
+
+`task kb-judge` (`src/support_query_router/retrieval/judge.py`) asks Groq `openai/gpt-oss-120b`
+(temperature 0, prompt `prompts/kb_judge_v1.md`, strict JSON schema) two questions per chunk:
+does it stay within its topic, and does it contradict the fact sheet
+(`src/support_query_router/retrieval/facts.py`, the same one `draft_kb.py` uses)? Ten chunks go
+in one request, inside a request and token budget for the free tier. Answers are cached under
+`data/cache/llm/` by chunk text, so after a hand edit only the changed chunks are judged again.
+The report is `reports/data/kb_judge_v1.md` (counts, flagged chunk ids, the judge's notes).
+Fix flagged chunks by editing their Markdown, then rerun `task kb-judge` and `task kb-check`.
+
+## Index
+
+`task index` (`scripts/index_kb.py`) rebuilds the Qdrant collection `kb` (SPEC R7.3): one 384-d
+cosine vector per chunk (title + body, `BAAI/bge-small-en-v1.5`, the classifier's embedding
+model), payload `{topic, chunk_id, title}` and a keyword payload index on `topic`. Point ids are
+UUIDs derived from the chunk id, so a rebuild is repeatable. It reads `QDRANT_URL` (default
+`http://localhost:6333`) and `QDRANT_API_KEY`. `retrieval.index.search(client, embedder, query,
+topic=None, k=5)` returns the top chunks, filtered to one topic when given. Unit tests use
+qdrant-client's in-memory mode, so CI needs no server.
