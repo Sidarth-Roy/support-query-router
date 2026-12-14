@@ -14,6 +14,7 @@ concurrency:
 
 env:
   IMAGE: support-query-router-api:ci
+  REPO_IMAGE: ghcr.io/sidarth-roy/support-query-router-api  # GHCR names must be lowercase
   MAX_MEM_MB: "450"   # SPEC N2
   MAX_SIZE_MB: "400"  # SPEC N3 (compressed)
 
@@ -31,6 +32,33 @@ jobs:
         with:
           dockerfile: docker/api.Dockerfile
           failure-threshold: warning
+
+      # The model file is a release asset pinned in docker/model.lock (tag + sha256).
+      # PRs build without it if the release is not published yet; main always needs it.
+      - name: Fetch pinned model
+        id: model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          # Read the pin as data, never run it as a script.
+          MODEL_TAG=$(sed -n 's/^MODEL_TAG=//p' docker/model.lock)
+          MODEL_SHA256=$(sed -n 's/^MODEL_SHA256=//p' docker/model.lock)
+          [[ "$MODEL_TAG" =~ ^[A-Za-z0-9._-]+$ && "$MODEL_SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::bad docker/model.lock"; exit 1; }
+          if ! gh release view "$MODEL_TAG" --json assets -q '.assets[].name' | grep -qx logreg.json; then
+            if [ "$EVENT" = "pull_request" ]; then
+              echo "::warning::release $MODEL_TAG with logreg.json not found; building without the model (/readyz will be 503)"
+              echo "present=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::error::release $MODEL_TAG with logreg.json not found"
+            exit 1
+          fi
+          mkdir -p models/serving
+          gh release download "$MODEL_TAG" -p logreg.json -D models/serving
+          echo "$MODEL_SHA256  models/serving/logreg.json" | sha256sum -c -
+          echo "present=true" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
@@ -57,7 +85,8 @@ jobs:
         run: |
           set -euo pipefail
           raw=$(docker image inspect "$IMAGE" --format '{{.Size}}')
-          gz=$(docker save "$IMAGE" | gzip | wc -c)
+          docker save "$IMAGE" | gzip > image.tar.gz
+          gz=$(wc -c < image.tar.gz)
           echo "uncompressed: $((raw / 1000000)) MB"
           echo "compressed (docker save | gzip): $((gz / 1000000)) MB (limit ${MAX_SIZE_MB} MB)"
           if [ "$((gz / 1000000))" -gt "$MAX_SIZE_MB" ]; then
@@ -65,7 +94,9 @@ jobs:
             exit 1
           fi
 
-      - name: Memory check
+      - name: Readiness and memory check
+        env:
+          MODEL_PRESENT: ${{ steps.model.outputs.present }}
         run: |
           set -euo pipefail
           docker run -d --name api -p 8000:8000 "$IMAGE"
@@ -76,6 +107,10 @@ jobs:
           done
           echo
           [ "${ok:-0}" = "1" ] || { echo "::error::/healthz never became ready"; exit 1; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/readyz)
+          want=$([ "$MODEL_PRESENT" = "true" ] && echo 200 || echo 503)
+          echo "/readyz: $code (want $want)"
+          [ "$code" = "$want" ] || { echo "::error::/readyz returned $code, want $want"; exit 1; }
           sleep 2
           usage=$(docker stats --no-stream --format '{{.MemUsage}}' api | awk -F' / ' '{print $1}')
           echo "memory usage: $usage (limit ${MAX_MEM_MB} MB)"
@@ -89,3 +124,42 @@ jobs:
             echo "::error::memory ${mb} MB exceeds ${MAX_MEM_MB} MB"
             exit 1
           fi
+
+      # Hand the tested image to the push job, so the pushed image is the one tested (R11.1).
+      - name: Upload image
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image
+          path: image.tar.gz
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  push:
+    if: github.event_name == 'push'
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push image tagged with the git SHA
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          docker load -i image.tar.gz
+          docker tag "$IMAGE" "$REPO_IMAGE:$SHA"
+          docker push "$REPO_IMAGE:$SHA"

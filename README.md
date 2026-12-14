@@ -75,6 +75,19 @@ Errors use [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `application/probl
 | 429 | Rate limit hit; wait `Retry-After` seconds |
 | 503 | Requested model not loaded |
 
+## Release model and image
+
+The model file is not in git. The owner publishes it as a GitHub Release asset, and `docker/model.lock` pins the release tag and the file's sha256:
+
+```bash
+task export
+gh release create model-logreg-v3 models/serving/logreg.json --title "Model: logreg v3" --notes "logreg v3, see reports/eval/logreg-v3.md"
+```
+
+CI (`image.yml`) downloads that asset, fails if the sha256 differs, bakes it in and checks `/readyz` returns 200. PRs build only (if the release is missing, a PR builds without the model and warns; `main` fails). Each push to `main` publishes `ghcr.io/sidarth-roy/support-query-router-api:<git sha>`.
+
+New model: run `task export`, publish it under a new tag (e.g. `model-logreg-v4`), then put the new tag and `sha256sum models/serving/logreg.json` in `docker/model.lock` in a PR.
+
 Changed the API? Refresh the OpenAPI snapshot in the same PR: `UPDATE_OPENAPI_SNAPSHOT=1 uv run pytest tests/unit/test_serving_openapi.py`.
 
 ## Links
