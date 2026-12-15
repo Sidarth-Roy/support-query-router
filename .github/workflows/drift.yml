@@ -1,0 +1,54 @@
+# Weekly drift report (SPEC R12.5, decision 0022). Until query logging exists the batch is a
+# seeded realworld_dev sample, so the result only changes when the data, model or code change.
+# The report is uploaded as an artifact; the job fails on major drift (PSI >= 0.25).
+name: drift
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drift
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: arduino/setup-task@c0bc642852239c2689f73f4ea6459c29405f3c52 # v3.0.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: task install
+
+      # Public datasets pinned by revision and sha256 in params.yaml; no DVC remote needed.
+      - run: task repro
+
+      - name: Fetch pinned model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          MODEL_TAG=$(sed -n 's/^MODEL_TAG=//p' docker/model.lock)
+          MODEL_SHA256=$(sed -n 's/^MODEL_SHA256=//p' docker/model.lock)
+          [[ "$MODEL_TAG" =~ ^[A-Za-z0-9._-]+$ && "$MODEL_SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::bad docker/model.lock"; exit 1; }
+          gh release download "$MODEL_TAG" -p logreg.json -D models/serving
+          echo "$MODEL_SHA256  models/serving/logreg.json" | sha256sum -c -
+
+      - name: Drift report
+        run: uv run --frozen --group pipeline python -m support_query_router.monitoring.drift
+
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: drift-report
+          path: reports/drift/
+          if-no-files-found: warn
