@@ -1,0 +1,131 @@
+{
+  "kb": {
+    "chunks": 306,
+    "kb_sha256": "ee5593f1de8dcd000377a57b7bcb9d52115c6636f438b83fffad90b539dd141f",
+    "questions": 1224,
+    "questions_sha256": "f01949bf5c2d3de8e602c431197cc1d8146896e79f6615fb8bee5cc7d9a58304"
+  },
+  "config": {
+    "seed": 42,
+    "n_bootstrap": 1000,
+    "recall_k": 5,
+    "mrr_k": 10
+  },
+  "classifier": {
+    "model": "logreg",
+    "version": "1",
+    "threshold": 0.7547169811320755,
+    "qualified": true,
+    "thresholds_sha256": "9f209824a6b6daa6170a827a6dd4cbc535dab25b23083726227180a40c18d110",
+    "topic_accuracy": 0.7450980392156863,
+    "routed_share": 0.7843137254901961,
+    "out_of_scope_share": 0.00980392156862745
+  },
+  "strategies": {
+    "unfiltered": {
+      "description": "no topic filter",
+      "filtered_share": 0.0,
+      "recall_at_5": {
+        "estimate": 0.7565359477124183,
+        "lower": 0.7328431372549019,
+        "upper": 0.7802491830065359
+      },
+      "mrr_at_10": {
+        "estimate": 0.5470046815022305,
+        "lower": 0.5244274561676523,
+        "upper": 0.5679909255368815
+      },
+      "recall_at_5_gain": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      }
+    },
+    "gold_topic": {
+      "description": "filter by the question's own topic (upper bound)",
+      "filtered_share": 1.0,
+      "recall_at_5": {
+        "estimate": 0.8480392156862745,
+        "lower": 0.8292279411764707,
+        "upper": 0.869281045751634
+      },
+      "mrr_at_10": {
+        "estimate": 0.6261165577342047,
+        "lower": 0.6044233630952381,
+        "upper": 0.6469579718461457
+      },
+      "recall_at_5_gain": {
+        "estimate": 0.0915032679738562,
+        "lower": 0.07516339869281045,
+        "upper": 0.10866013071895425
+      }
+    },
+    "logreg_fallback": {
+      "description": "logreg, filter only when routed (t = 0.7547), else unfiltered",
+      "filtered_share": 0.7843137254901961,
+      "recall_at_5": {
+        "estimate": 0.6952614379084967,
+        "lower": 0.6699346405228758,
+        "upper": 0.7222222222222222
+      },
+      "mrr_at_10": {
+        "estimate": 0.5044137099284157,
+        "lower": 0.4817090887280839,
+        "upper": 0.5265477568342151
+      },
+      "recall_at_5_gain": {
+        "estimate": -0.061274509803921566,
+        "lower": -0.0784313725490196,
+        "upper": -0.04330065359477124
+      }
+    },
+    "logreg_no_fallback": {
+      "description": "logreg, always filter by the predicted topic; OUT_OF_SCOPE searches unfiltered",
+      "filtered_share": 0.9901960784313726,
+      "recall_at_5": {
+        "estimate": 0.6241830065359477,
+        "lower": 0.597201797385621,
+        "upper": 0.6519607843137255
+      },
+      "mrr_at_10": {
+        "estimate": 0.45300796244423697,
+        "lower": 0.42989242919389975,
+        "upper": 0.4771135410182592
+      },
+      "recall_at_5_gain": {
+        "estimate": -0.1323529411764706,
+        "lower": -0.1560661764705882,
+        "upper": -0.10866013071895425
+      }
+    },
+    "llm_fallback": {
+      "description": "llm with fallback: threshold unqualified (R6.5), never routes, so unfiltered",
+      "filtered_share": 0.0,
+      "recall_at_5": {
+        "estimate": 0.7565359477124183,
+        "lower": 0.7328431372549019,
+        "upper": 0.7802491830065359
+      },
+      "mrr_at_10": {
+        "estimate": 0.5470046815022305,
+        "lower": 0.5244274561676523,
+        "upper": 0.5679909255368815
+      },
+      "recall_at_5_gain": {
+        "estimate": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      }
+    }
+  },
+  "not_run": [
+    "llm without fallback: needs live Groq calls on every kb question (none are cached); not run here.",
+    "R7.4(b): jury relevance on realworld_test (and the SPEC 10.1 recall@5 gain target measured there) is not run yet.",
+    "encoder with and without fallback: the encoder is not built yet (P5)."
+  ],
+  "report_name": "retrieval-v1",
+  "command": "python -m support_query_router.evaluation.retrieval_eval",
+  "git_sha": "4f876b643009a33ad92acb4f0e48e82bcaef4420",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "run_id": "07618907e96148089a333c51daf50d4e"
+}
