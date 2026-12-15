@@ -199,8 +199,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         "result": compare(ref, cur),
     }
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / f"{args.name}.json").write_text(json.dumps(report, indent=2) + "\n", "utf-8")
-    (args.out / f"{args.name}.md").write_text(to_markdown(report), "utf-8")
+    (args.out / f"{args.name}.json").write_text(
+        json.dumps(report, indent=2) + "\n", "utf-8", newline="\n"
+    )
+    (args.out / f"{args.name}.md").write_text(to_markdown(report), "utf-8", newline="\n")
     majors = [k for k, v in report["result"]["psi"].items() if v["status"] == "major"]
     print(f"wrote {args.out / args.name}.md; major drift: {', '.join(majors) or 'none'}")
     return 1 if majors else 0
