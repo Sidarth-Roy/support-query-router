@@ -1,4 +1,4 @@
-"""FastAPI application: /healthz, /readyz and POST /v1/classify (SPEC section 8)."""
+"""FastAPI application: /healthz, /readyz, /metrics and POST /v1/classify (SPEC section 8)."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from support_query_router import __version__
 from support_query_router.models.types import Label, ModelName, Prediction, is_routed
+from support_query_router.serving import telemetry
 from support_query_router.serving.bundle import BUNDLE_FILE, ServedModel, load_logreg
 from support_query_router.serving.limits import RateLimiter, TTLCache
 from support_query_router.serving.settings import Settings
@@ -179,17 +180,19 @@ def create_app(
         text = " ".join(body.query.split())
         key = (text, name, served.version, served.thresholds_hash)
         cache: TTLCache[Prediction] = request.app.state.cache
-        prediction = cache.get(key)
+        cached = prediction = cache.get(key)
         if prediction is None:
             predictions = served.classifier.predict([text])
             if not predictions:
                 raise HTTPException(504, f"model {name!r} returned no prediction")
             prediction = predictions[0]
             cache.put(key, prediction)
+        routed = served.qualified and is_routed(prediction, served.threshold)
+        telemetry.record(request, name, prediction, routed, hit=cached is not None)
         return ClassifyResponse(
             topic=prediction.topic,
             confidence=prediction.confidence,
-            routed=served.qualified and is_routed(prediction, served.threshold),
+            routed=routed,
             threshold=served.threshold,
             model=name,
             model_version=prediction.model_version,
@@ -197,6 +200,7 @@ def create_app(
             latency_ms=round((time.perf_counter() - start) * 1000, 3),
         )
 
+    telemetry.install(app, enabled=resolved.metrics_enabled)
     return app
 
 

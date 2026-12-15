@@ -60,6 +60,7 @@ Settings (environment variables or `.env`):
 | `CACHE_SIZE` | `1000` | Cached answers (0 turns the cache off) |
 | `CACHE_TTL_S` | `86400` | Seconds a cached answer lives |
 | `LOG_LEVEL` | `INFO` | Log level |
+| `METRICS_ENABLED` | `true` | Serve Prometheus metrics at `/metrics` (`false` on Render) |
 | `API_PORT` | `8000` | Host port (Compose only) |
 
 The image sets `MODEL_DIR` and `THRESHOLDS_PATH` itself; leave them out of `.env` when using Docker.
