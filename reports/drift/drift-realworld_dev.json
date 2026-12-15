@@ -1,0 +1,80 @@
+{
+  "inputs": {
+    "command": "python -m support_query_router.monitoring.drift",
+    "reference": [
+      "data/processed/b77_train.parquet"
+    ],
+    "current": [
+      "data/processed/realworld_dev.parquet"
+    ],
+    "reference_n": 3000,
+    "current_n": 500,
+    "seed": 42,
+    "model_version": "1",
+    "md5": {
+      "data/processed/b77_train.parquet": "daddbc9009270a49619925edb401fb38",
+      "data/processed/realworld_dev.parquet": "4c9fe1cc8bf75c64df917b1edc227dd2",
+      "models/serving/logreg.json": "f614574ac579bd751a08138d6a66031b"
+    }
+  },
+  "result": {
+    "psi": {
+      "query_length": {
+        "value": 0.0141,
+        "status": "stable"
+      },
+      "embedding_centroid_similarity": {
+        "value": 0.013,
+        "status": "stable"
+      },
+      "predicted_topic_mix": {
+        "value": 0.0312,
+        "status": "stable"
+      },
+      "confidence": {
+        "value": 0.0213,
+        "status": "stable"
+      }
+    },
+    "summary": {
+      "reference": {
+        "mean_query_length": 12.1,
+        "mean_confidence": 0.9649,
+        "fallback_rate": 0.047,
+        "topic_share": {
+          "ACCOUNT": 0.0523,
+          "CARD_ORDER": 0.16,
+          "CARD_PAYMENTS": 0.1107,
+          "CARD_PROBLEMS": 0.0293,
+          "CASH_ATM": 0.1057,
+          "FEES_EXCHANGE": 0.111,
+          "IDENTITY": 0.0557,
+          "REFUNDS": 0.034,
+          "SECURITY": 0.065,
+          "TOP_UP": 0.117,
+          "TRANSFERS": 0.159,
+          "OUT_OF_SCOPE": 0.0003
+        }
+      },
+      "current": {
+        "mean_query_length": 12.02,
+        "mean_confidence": 0.9458,
+        "fallback_rate": 0.09,
+        "topic_share": {
+          "ACCOUNT": 0.058,
+          "CARD_ORDER": 0.128,
+          "CARD_PAYMENTS": 0.11,
+          "CARD_PROBLEMS": 0.03,
+          "CASH_ATM": 0.108,
+          "FEES_EXCHANGE": 0.11,
+          "IDENTITY": 0.058,
+          "REFUNDS": 0.038,
+          "SECURITY": 0.052,
+          "TOP_UP": 0.138,
+          "TRANSFERS": 0.164,
+          "OUT_OF_SCOPE": 0.006
+        }
+      }
+    }
+  }
+}
