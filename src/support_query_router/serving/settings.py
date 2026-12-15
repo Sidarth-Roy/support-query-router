@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = Field(default=30, ge=1)
     cache_size: int = Field(default=1000, ge=0)
     cache_ttl_s: float = Field(default=24 * 3600, gt=0)
+    metrics_enabled: bool = True  # False: /metrics is not mounted (404)
 
     @field_validator("log_level", mode="before")
     @classmethod

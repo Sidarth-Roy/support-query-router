@@ -200,7 +200,7 @@ def create_app(
             latency_ms=round((time.perf_counter() - start) * 1000, 3),
         )
 
-    telemetry.install(app)
+    telemetry.install(app, enabled=resolved.metrics_enabled)
     return app
 
 
