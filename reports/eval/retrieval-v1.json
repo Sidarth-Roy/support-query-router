@@ -1,7 +1,7 @@
 {
   "kb": {
     "chunks": 306,
-    "kb_sha256": "00367e8061eb0cf71c95097b5f25accee14345ad0f1f9979c0f8e6b874909871",
+    "kb_sha256": "10b42b0225cfc6a69ac7895c3f17bc860498c6ba4a5e87599de584b96bdcd451",
     "questions": 1224,
     "questions_sha256": "b5b19d6468f4c574ea0018dea0c7365188d34203bcc9ae132ccf06dc6b7fd720"
   },
@@ -215,8 +215,8 @@
     "recall_by_routing": {
       "routed_correct": {
         "n": 797,
-        "recall_at_5_logreg_fallback": 0.8180677540777918,
-        "recall_at_5_unfiltered": 0.7892095357590966
+        "recall_at_5_logreg_fallback": 0.8168130489335006,
+        "recall_at_5_unfiltered": 0.7879548306148055
       },
       "routed_wrong": {
         "n": 164,
@@ -235,14 +235,14 @@
       "description": "no topic filter",
       "filtered_share": 0.0,
       "recall_at_5": {
-        "estimate": 0.7549019607843137,
-        "lower": 0.7246527777777778,
-        "upper": 0.7818831699346405
+        "estimate": 0.7540849673202614,
+        "lower": 0.7230392156862745,
+        "upper": 0.7818627450980392
       },
       "mrr_at_10": {
-        "estimate": 0.5429365727772589,
-        "lower": 0.5129741966230936,
-        "upper": 0.5729418167730055
+        "estimate": 0.543684186637618,
+        "lower": 0.5141873670764602,
+        "upper": 0.5734022104212055
       },
       "recall_at_5_gain": {
         "estimate": 0.0,
@@ -254,14 +254,14 @@
       "description": "filter by the question's own topic (upper bound)",
       "filtered_share": 1.0,
       "recall_at_5": {
-        "estimate": 0.8464052287581699,
-        "lower": 0.8186070261437909,
-        "upper": 0.8725490196078431
+        "estimate": 0.8455882352941176,
+        "lower": 0.8178104575163399,
+        "upper": 0.8717320261437909
       },
       "mrr_at_10": {
-        "estimate": 0.6217796840958606,
-        "lower": 0.5930175831906837,
-        "upper": 0.6512876157407408
+        "estimate": 0.6225159508247744,
+        "lower": 0.5934529888344227,
+        "upper": 0.6520886745902065
       },
       "recall_at_5_gain": {
         "estimate": 0.0915032679738562,
@@ -273,14 +273,14 @@
       "description": "logreg, filter only when routed (t = 0.7547), else unfiltered",
       "filtered_share": 0.7851307189542484,
       "recall_at_5": {
-        "estimate": 0.6911764705882353,
-        "lower": 0.6601307189542484,
-        "upper": 0.7205882352941176
+        "estimate": 0.690359477124183,
+        "lower": 0.6593137254901961,
+        "upper": 0.7197712418300654
       },
       "mrr_at_10": {
-        "estimate": 0.4998544325137461,
-        "lower": 0.4702665279074593,
-        "upper": 0.5273556482778297
+        "estimate": 0.50059069924266,
+        "lower": 0.4710121884401909,
+        "upper": 0.5278977899029982
       },
       "recall_at_5_gain": {
         "estimate": -0.06372549019607843,
@@ -292,14 +292,14 @@
       "description": "logreg, always filter by the predicted topic; OUT_OF_SCOPE searches unfiltered",
       "filtered_share": 0.9901960784313726,
       "recall_at_5": {
-        "estimate": 0.6225490196078431,
+        "estimate": 0.6217320261437909,
         "lower": 0.5898692810457516,
-        "upper": 0.6552287581699346
+        "upper": 0.6536151960784313
       },
       "mrr_at_10": {
-        "estimate": 0.4486996187363835,
-        "lower": 0.4199911654476606,
-        "upper": 0.47691993464052285
+        "estimate": 0.4490273887332711,
+        "lower": 0.42040412808641975,
+        "upper": 0.4777495720510427
       },
       "recall_at_5_gain": {
         "estimate": -0.1323529411764706,
@@ -311,14 +311,14 @@
       "description": "llm with fallback: threshold unqualified (R6.5), never routes, so unfiltered",
       "filtered_share": 0.0,
       "recall_at_5": {
-        "estimate": 0.7549019607843137,
-        "lower": 0.7246527777777778,
-        "upper": 0.7818831699346405
+        "estimate": 0.7540849673202614,
+        "lower": 0.7230392156862745,
+        "upper": 0.7818627450980392
       },
       "mrr_at_10": {
-        "estimate": 0.5429365727772589,
-        "lower": 0.5129741966230936,
-        "upper": 0.5729418167730055
+        "estimate": 0.543684186637618,
+        "lower": 0.5141873670764602,
+        "upper": 0.5734022104212055
       },
       "recall_at_5_gain": {
         "estimate": 0.0,
@@ -334,8 +334,8 @@
   ],
   "report_name": "retrieval-v1",
   "command": "python -m support_query_router.evaluation.retrieval_eval",
-  "git_sha": "acbc77dbc49ff2d3f7b37822a111b897c29aef59",
+  "git_sha": "f741e72a02beae5435f8844e3ca4396fd59048b5",
   "git_dirty": false,
   "embedding_model": "BAAI/bge-small-en-v1.5",
-  "run_id": "4bf4f9205f454cdeb42d53f92d4a4524"
+  "run_id": "4d80538402f04d7b9d925fecc575b4f2"
 }
