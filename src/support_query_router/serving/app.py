@@ -1,4 +1,4 @@
-"""FastAPI application: /healthz, /readyz, /metrics, POST /v1/classify and /v1/search (SPEC section 8)."""
+"""FastAPI app: /healthz, /readyz, /metrics, POST /v1/classify and /v1/search (SPEC section 8)."""
 
 from __future__ import annotations
 
@@ -22,8 +22,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from support_query_router import __version__
 from support_query_router.models.logreg import LogregClassifier
 from support_query_router.models.types import Label, ModelName, Prediction, is_routed
-from support_query_router.serving import telemetry
 from support_query_router.retrieval.index import search as search_index
+from support_query_router.serving import telemetry
 from support_query_router.serving.bundle import BUNDLE_FILE, ServedModel, load_logreg
 from support_query_router.serving.kb_index import KbIndex, load_index
 from support_query_router.serving.limits import RateLimiter, TTLCache

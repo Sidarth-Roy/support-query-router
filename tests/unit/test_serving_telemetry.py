@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from fastapi.testclient import TestClient
-from test_serving_app import client, post
+from test_serving_app import client, post, three_dims  # noqa: F401  (autouse: 3-d test vectors)
 
 
 def value(c: TestClient, name: str, **labels: str) -> float:
