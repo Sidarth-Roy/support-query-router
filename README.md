@@ -38,7 +38,7 @@ curl http://127.0.0.1:8000/healthz    # 5. {"status":"ok"}
 
 1. Build the model file. `task export` copies the registered logreg (the version in `configs/thresholds.yaml`) to `models/serving/logreg.json`. Without it the API starts, but `/readyz`, `/v1/classify` and `/v1/search` return 503.
 2. Set `API_KEY` in `.env`. If it is empty or `changeme`, every `/v1/*` call gets 401.
-3. The KB index. With `QDRANT_URL` set (Compose sets it), the API searches that server's `kb` collection: build it once with `task index`. Without it, the API indexes `kb/` in memory at startup (Qdrant local mode, as on Render). `/readyz` is 200 only when the model is loaded and the index has one point per chunk.
+3. The KB index. With `QDRANT_URL` set (Compose sets it), the API searches that server's `kb` collection: build it once with `task index`. Without it, the API loads `kb/` into an in-memory index at startup (Qdrant local mode, as on Render), using vectors the image build embeds into `kb_vectors.npz`; without that file it embeds the KB itself, which is slow. `/readyz` is 200 only when the model is loaded and the index has one point per chunk.
 4. Start it: `task up` (Docker Compose, bakes the model file into the image; `task down` stops it), or `uv run uvicorn support_query_router.serving.app:app --port 8000`.
 
 ```bash
@@ -63,13 +63,14 @@ Settings (environment variables or `.env`):
 | `CACHE_SIZE` | `1000` | Cached answers (0 turns the cache off) |
 | `CACHE_TTL_S` | `86400` | Seconds a cached answer lives |
 | `KB_DIR` | `kb` | Knowledge base chunks |
+| `KB_VECTORS` | `models/serving/kb_vectors.npz` | KB vectors from `python -m support_query_router.serving.kb_index kb <file>` |
 | `QDRANT_URL` | unset | Qdrant server with the `kb` collection; unset builds the index in process |
 | `QDRANT_API_KEY` | unset | Key for that server |
 | `LOG_LEVEL` | `INFO` | Log level |
 | `METRICS_ENABLED` | `true` | Serve Prometheus metrics at `/metrics` (`false` on Render) |
 | `API_PORT` | `8000` | Host port (Compose only) |
 
-The image sets `MODEL_DIR`, `THRESHOLDS_PATH` and `KB_DIR` itself; leave them out of `.env` when using Docker.
+The image sets `MODEL_DIR`, `THRESHOLDS_PATH`, `KB_DIR` and `KB_VECTORS` itself; leave them out of `.env` when using Docker.
 
 Errors use [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `application/problem+json` bodies:
 

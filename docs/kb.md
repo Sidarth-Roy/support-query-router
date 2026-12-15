@@ -66,4 +66,4 @@ UUIDs derived from the chunk id, so a rebuild is repeatable. It reads `QDRANT_UR
 use an `https://` URL, so the API key is never sent in clear text. `retrieval.index.search(client, embedder, query,
 topic=None, k=5)` returns the top chunks, filtered to one topic when given. Unit tests use
 qdrant-client's in-memory mode, so CI needs no server. The API uses the same mode when
-`QDRANT_URL` is unset (as on Render): it indexes `kb/` at startup (decision 0023).
+`QDRANT_URL` is unset (as on Render): it loads `kb/` at startup with vectors embedded at image build (decision 0023).

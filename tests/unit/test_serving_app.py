@@ -17,6 +17,7 @@ from support_query_router.models.types import Prediction
 from support_query_router.retrieval import index as index_module
 from support_query_router.serving import bundle as bundle_module
 from support_query_router.serving import export
+from support_query_router.serving import kb_index as kb_index_module
 from support_query_router.serving.app import create_app, index_for, load_models
 from support_query_router.serving.bundle import (
     BUNDLE_FILE,
@@ -27,7 +28,7 @@ from support_query_router.serving.bundle import (
     read_bundle,
     write_bundle,
 )
-from support_query_router.serving.kb_index import KbIndex, load_index
+from support_query_router.serving.kb_index import KbIndex, SavedVectors, load_index, save_vectors
 from support_query_router.serving.settings import Settings
 from support_query_router.training.registry import ResolvedModel
 
@@ -68,7 +69,8 @@ def write_kb(root: Path) -> Path:
 
 
 def kb_settings(tmp: Path, **overrides: Any) -> Settings:
-    values = {"kb_dir": write_kb(tmp), "qdrant_url": None, **overrides}
+    values = {"kb_dir": write_kb(tmp), "kb_vectors": tmp / "none.npz", "qdrant_url": None}
+    values.update(overrides)
     return Settings(_env_file=None, **values)  # type: ignore[call-arg]
 
 
@@ -105,6 +107,7 @@ def write_model_files(
         "thresholds_path": tmp / "thresholds.yaml",
         "rate_limit_per_minute": 100,
         "kb_dir": write_kb(tmp),
+        "kb_vectors": tmp / "none.npz",
         "qdrant_url": None,
     }
     return Settings(_env_file=None, **{**values, **overrides})  # type: ignore[call-arg]
@@ -449,3 +452,36 @@ def test_qdrant_url_uses_the_server_collection(
 @pytest.mark.parametrize("value", ["", "changeme"])
 def test_placeholder_qdrant_url_means_local(tmp_path: Path, value: str) -> None:
     assert kb_settings(tmp_path, qdrant_url=value).qdrant_url is None
+
+
+class Refusing(KeywordEmbedder):
+    def embed(self, texts: Sequence[str]) -> np.ndarray:
+        raise AssertionError("the KB must come from the saved vectors")
+
+
+def test_saved_vectors_are_used_instead_of_embedding(tmp_path: Path) -> None:
+    kb_dir = write_kb(tmp_path)
+    chunks = [kb_index_module.parse_chunk(p) for p in kb_index_module.chunk_paths(kb_dir)]
+    save_vectors(chunks, KeywordEmbedder(), tmp_path / "v.npz")
+    kb = load_index(kb_settings(tmp_path, kb_vectors=tmp_path / "v.npz"), Refusing())
+    assert kb is not None and kb.ready()
+
+
+def test_saved_vectors_must_match_the_kb_and_the_model(tmp_path: Path) -> None:
+    kb_dir = write_kb(tmp_path)
+    chunks = [kb_index_module.parse_chunk(p) for p in kb_index_module.chunk_paths(kb_dir)]
+    save_vectors(chunks[:1], KeywordEmbedder(), tmp_path / "v.npz")
+    with pytest.raises(ValueError, match="do not match"):
+        load_index(kb_settings(tmp_path, kb_vectors=tmp_path / "v.npz"), KeywordEmbedder())
+    save_vectors(chunks, KeywordEmbedder(), tmp_path / "v.npz")
+    other = KeywordEmbedder()
+    other.model_name = "other/model"
+    with pytest.raises(ValueError, match="KB vectors are from fake/keyword"):
+        load_index(kb_settings(tmp_path, kb_vectors=tmp_path / "v.npz"), other)
+
+
+def test_cli_writes_vectors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(kb_index_module, "FastEmbedEmbedder", lambda *a, **k: KeywordEmbedder())
+    out = tmp_path / "out" / "v.npz"
+    assert kb_index_module.main([str(write_kb(tmp_path)), str(out)]) == 0
+    assert SavedVectors(out).vectors.shape == (2, 3)

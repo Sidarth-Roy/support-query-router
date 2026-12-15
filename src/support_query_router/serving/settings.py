@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     cache_ttl_s: float = Field(default=24 * 3600, gt=0)
     metrics_enabled: bool = True  # False: /metrics is not mounted (404)
     kb_dir: Path = Path("kb")
+    kb_vectors: Path = Path("models/serving/kb_vectors.npz")  # embedded at image build
     qdrant_url: str | None = None  # unset: build the KB index in process (ADR 0023)
     qdrant_api_key: SecretStr | None = None
 
