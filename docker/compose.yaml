@@ -61,6 +61,7 @@ services:
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
     volumes:
       - ../docs/dashboards/provisioning/datasources.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
       - ../docs/dashboards/provisioning/dashboards.yml:/etc/grafana/provisioning/dashboards/provider.yml:ro
