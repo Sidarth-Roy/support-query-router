@@ -1,0 +1,6 @@
+# Retrieval routing eval (SPEC R7.4a, R7.5, T-701).
+# Run: uv run --group pipeline python -m support_query_router.evaluation.retrieval_eval
+seed: 42
+n_bootstrap: 1000
+recall_k: 5
+mrr_k: 10
