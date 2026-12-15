@@ -49,6 +49,7 @@ from support_query_router.training.tracking import data_hashes, git_sha
 LOGREG_REFERENCE = Path("reports/eval/logreg-v3.json")
 F1_GAIN, INT8_DROP = 0.03, 0.01  # SPEC 10.1
 F1_GAIN_ROW, INT8_ROW = NOT_MEASURABLE[0][0], NOT_MEASURABLE[2][0]
+TRAIN_SPLITS = ("b77_train", "oos_train", "b77_val")
 
 
 def encoder_targets(
@@ -59,7 +60,10 @@ def encoder_targets(
     if logreg is not None:
         gain = res["realworld_test"]["macro_f1"] - logreg["realworld_test"]["macro_f1"]
         note = f"encoder minus logreg (eval run {logreg['meta']['eval_run_id']})"
-        measured[F1_GAIN_ROW] = _row(F1_GAIN_ROW, gain, ">=", F1_GAIN, note)
+        row = _row(F1_GAIN_ROW, gain, ">=", F1_GAIN, note)
+        if logreg["meta"].get("data_md5") != res["meta"]["data_md5"]:
+            row |= {"met": None, "note": note + "; NOT comparable: eval data differ"}
+        measured[F1_GAIN_ROW] = row
     f1 = manifest.get("b77_val_macro_f1", {})
     if "onnx_fp32" in f1 and "onnx_int8" in f1:
         drop = f1["onnx_fp32"] - f1["onnx_int8"]
@@ -77,6 +81,21 @@ def _row(metric: str, value: float, op: str, target: float, note: str) -> dict[s
         "met": _check(value, op, target),
         "note": note,
     }
+
+
+class TrainingDataMismatch(ValueError):
+    """The Kaggle training files differ from the local DVC splits."""
+
+
+def check_training_data(manifest: dict[str, Any], data_dir: Path) -> dict[str, str]:
+    """The model must have been trained on the local b77_train, oos_train and b77_val."""
+    local = data_hashes({n: data_dir / f"{n}.parquet" for n in TRAIN_SPLITS})
+    if manifest.get("data_md5") != local:
+        raise TrainingDataMismatch(
+            f"manifest.json data_md5 {manifest.get('data_md5')} != local {local}; "
+            "re-upload the current splits to Kaggle and retrain"
+        )
+    return local
 
 
 def _model_lines(manifest: dict[str, Any], model_dir: Path, sha: str) -> list[str]:
@@ -102,9 +121,11 @@ def evaluate_encoder(
     manifest = read_manifest(model_dir)
     sha = manifest["sha256"]["model.onnx"]
     model = load_distilbert(model_dir, make_session=make_session)
+    train_md5 = check_training_data(manifest, opts.data_dir)
     stem = opts.report_name or str(manifest["version"])
     json_path, md_path = opts.out_dir / f"{stem}.json", opts.out_dir / f"{stem}.md"
-    _guard_report(json_path, sha, opts.force)
+    model_id = f"kaggle, model sha256 {sha[:12]}"  # no MLflow training run
+    _guard_report(json_path, model_id, opts.force)
     ref_path = opts.compare_to or LOGREG_REFERENCE
     logreg = json.loads(ref_path.read_text(encoding="utf-8")) if ref_path.exists() else None
     if logreg is not None:
@@ -124,13 +145,12 @@ def evaluate_encoder(
             texts = frames["realworld_dev"]["text"].tolist()
             lat = bench(model.predict, texts, opts.latency_single, opts.latency_batches)
             res["latency"] = asdict(lat) | {"batch_p50_per_query_ms": lat.batch_p50_per_query_ms}
-        res["targets"] = encoder_targets(res, logreg, manifest)
         res["meta"] = {
             "model_dir": model_dir.as_posix(),
             "model_version": model.version,
             "model_sha256": sha,
             "model_size_bytes": (model_dir / "model.onnx").stat().st_size,
-            "train_run_id": sha,  # identifies the model for --compare-to and the report guard
+            "train_run_id": model_id,
             "logreg_C": None,
             "eval_run_id": run.info.run_id,
             "git_sha": git_sha(),
@@ -139,10 +159,13 @@ def evaluate_encoder(
             "n_bootstrap": opts.n_bootstrap,
             "command": opts.command,
             "data_md5": data_hashes({n: opts.data_dir / f"{n}.parquet" for n in SPLITS}),
-            "train_data_md5": manifest.get("data_md5", {}),
+            "train_data_md5": train_md5,
+            "latency_note": "Tokenizer + int8 DistilBERT (onnxruntime)",
+            "n1_p95_ms": 80,
             "kaggle_manifest": {k: v for k, v in manifest.items() if k != "labels"},
             "model_lines": _model_lines(manifest, model_dir, sha),
         }
+        res["targets"] = encoder_targets(res, logreg, manifest)
         if logreg is not None:
             res["comparison"] = comparison(res, logreg, ref_path.stem)
         entry |= {
@@ -165,7 +188,7 @@ def evaluate_encoder(
         mlflow.set_tags(
             {"stage": "eval", "model": NAME, "model_sha256": sha, "git_sha": res["meta"]["git_sha"]}
         )
-        mlflow.set_tags(res["meta"]["data_md5"] | manifest.get("data_md5", {}))
+        mlflow.set_tags(res["meta"]["data_md5"] | {f"train.{k}": v for k, v in train_md5.items()})
         mlflow.log_params(
             {
                 "model_version": model.version,

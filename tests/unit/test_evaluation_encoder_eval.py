@@ -13,10 +13,13 @@ from support_query_router.evaluation import run_eval
 from support_query_router.evaluation.encoder_eval import (
     F1_GAIN_ROW,
     INT8_ROW,
+    TRAIN_SPLITS,
+    TrainingDataMismatch,
     evaluate_encoder,
 )
 from support_query_router.evaluation.thresholds import load_threshold_entry
 from support_query_router.models.types import OUT_OF_SCOPE
+from support_query_router.training.tracking import data_hashes
 
 
 def _rows(split: str, n: int) -> pd.DataFrame:
@@ -38,9 +41,12 @@ def setup(tmp_path: Path) -> Iterator[Path]:
     data = tmp_path / "processed"
     data.mkdir()
     sizes = {"b77_val": 5, "realworld_dev": 60, "realworld_test": 30, "oos_dev": 40}
-    for name in run_eval.SPLITS:
+    for name in (*run_eval.SPLITS, "b77_train", "oos_train"):
         _rows(name, sizes.get(name, 30)).to_parquet(data / f"{name}.parquet")
-    fake_model_dir(tmp_path / "models" / "distilbert")
+    d = fake_model_dir(tmp_path / "models" / "distilbert")
+    manifest = json.loads((d / "manifest.json").read_text(encoding="utf-8"))
+    manifest["data_md5"] = data_hashes({n: data / f"{n}.parquet" for n in TRAIN_SPLITS})
+    (d / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     yield tmp_path
     mlflow.set_tracking_uri(previous)
 
@@ -86,6 +92,22 @@ def test_encoder_eval_writes_report_and_threshold(setup: Path) -> None:
     gain = {t["metric"]: t for t in again["targets"]}[F1_GAIN_ROW]
     assert gain["value"] == pytest.approx(0.0) and gain["met"] is False
     assert again["comparison"]["name"] == "distilbert-v1"
+
+    # A reference scored on other eval data is shown but not judged.
+    other = json.loads(opts.compare_to.read_text(encoding="utf-8"))
+    other["meta"]["data_md5"]["data.realworld_test.md5"] = "different"
+    (setup / "other.json").write_text(json.dumps(other), encoding="utf-8")
+    opts = _opts(setup, report_name="distilbert-v1c")
+    opts.compare_to = setup / "other.json"
+    third = evaluate_encoder(d, opts, make_session=lambda _: session_for(d))
+    assert {t["metric"]: t for t in third["targets"]}[F1_GAIN_ROW]["met"] is None
+
+
+def test_training_data_must_match_local_splits(setup: Path) -> None:
+    d = setup / "models" / "distilbert"
+    _rows("b77_train", 31).to_parquet(setup / "processed" / "b77_train.parquet")
+    with pytest.raises(TrainingDataMismatch):
+        evaluate_encoder(d, _opts(setup), make_session=lambda _: session_for(d))
 
 
 def test_main_dispatches_a_directory_to_the_encoder(

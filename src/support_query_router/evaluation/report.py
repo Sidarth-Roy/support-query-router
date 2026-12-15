@@ -370,9 +370,10 @@ def render_report(res: dict[str, Any], stem: str) -> str:
             ),
             "",
             f"Per query in a batch of {lat['batch_size']} (p50): "
-            f"{fmt(lat['batch_p50_per_query_ms'])} ms. Embedding + logistic regression, "
-            "end to end on a CPU-only laptop; SPEC N1 (p95 <= 30 ms) is measured server-side "
-            "in CI, not here.",
+            f"{fmt(lat['batch_p50_per_query_ms'])} ms. "
+            f"{meta.get('latency_note') or 'Embedding + logistic regression'}, "
+            "end to end on a CPU-only laptop; SPEC N1 "
+            f"(p95 <= {meta.get('n1_p95_ms', 30)} ms) is measured server-side in CI, not here.",
             "",
         ]
     if res.get("comparison"):

@@ -30,6 +30,8 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 import pandas as pd
+import sklearn
+import tokenizers
 import torch
 import transformers
 from onnxruntime.quantization import QuantType, quantize_dynamic
@@ -146,7 +148,7 @@ trainer = Trainer(
 )
 trainer.train()
 fp32_f1 = trainer.evaluate()["eval_macro_f1"]
-print(f"b77_val macro F1 (best epoch, PyTorch): {fp32_f1:.4f}")
+print(f"b77_val macro F1 (best epoch, PyTorch; chosen on b77_val, so optimistic): {fp32_f1:.4f}")
 
 # Export the best checkpoint to ONNX (TorchScript exporter), then int8 dynamic quantisation.
 OUT.mkdir(parents=True, exist_ok=True)
@@ -167,6 +169,15 @@ torch.onnx.export(
 quantize_dynamic(fp32_path, OUT / "model.onnx", weight_type=QuantType.QInt8)
 tokenizer.backend_tokenizer.save(str(OUT / "tokenizer.json"))
 (OUT / "labels.json").write_text(json.dumps(LABELS) + "\n")
+
+# The served tokenizer (tokenizers library, as in models/distilbert.py) must match this one.
+served = tokenizers.Tokenizer.from_file(str(OUT / "tokenizer.json"))
+served.no_padding()
+served.enable_truncation(max_length=MAX_LENGTH)
+for text in val_df["text"].head(200):
+    hf_ids = tokenizer(text, truncation=True, max_length=MAX_LENGTH)["input_ids"]
+    if served.encode(text).ids != hf_ids:
+        raise ValueError(f"tokenizer.json does not match the HF tokenizer on {text!r}")
 
 
 def onnx_logits(path: Path, texts: list[str]) -> np.ndarray:
@@ -220,6 +231,8 @@ manifest = {
         "python": sys.version.split()[0],
         "torch": torch.__version__,
         "transformers": transformers.__version__,
+        "tokenizers": tokenizers.__version__,
+        "scikit-learn": sklearn.__version__,
         "onnxruntime": ort.__version__,
         "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none",
     },
