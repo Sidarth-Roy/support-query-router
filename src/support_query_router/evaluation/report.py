@@ -192,6 +192,19 @@ def comparison_section(cmp: dict[str, Any], tag: str) -> list[str]:
     return out
 
 
+def _logreg_lines(meta: dict[str, Any]) -> list[str]:
+    return [
+        f"- Model: `{meta['model_uri']}` = `{meta['registered_name']}` version "
+        f"{meta['registered_version']} (training run `{meta['train_run_id']}`)",
+        f"- Embeddings `{meta['embedding_model']}`, C = {meta['logreg_C']}, seed {meta['seed']}, "
+        f"{meta['n_bootstrap']} bootstrap resamples; classes: "
+        f"{', '.join(meta.get('classes', []))}",
+        "- Trained on `b77_train` + `oos_train`; C chosen on `b77_val`. Calibration and "
+        "threshold fitted on `realworld_dev` + `oos_dev` only (ADR 0012). No `*_test` row was "
+        "used for training, tuning, calibration, threshold or model selection.",
+    ]
+
+
 def render_report(res: dict[str, Any], stem: str) -> str:
     meta = res["meta"]
     run = meta["eval_run_id"]
@@ -211,20 +224,20 @@ def render_report(res: dict[str, Any], stem: str) -> str:
         "Do not edit by hand. Every number below comes from "
         f"`reports/eval/{stem}.json`, written by the same command {tag}.",
         "",
-        f"- Model: `{meta['model_uri']}` = `{meta['registered_name']}` version "
-        f"{meta['registered_version']} (training run `{meta['train_run_id']}`)",
+        *(meta.get("model_lines") or _logreg_lines(meta)),
         f"- Eval run: `{run}`; git SHA `{meta['git_sha']}`",
-        f"- Embeddings `{meta['embedding_model']}`, C = {meta['logreg_C']}, seed {meta['seed']}, "
-        f"{meta['n_bootstrap']} bootstrap resamples; classes: "
-        f"{', '.join(meta.get('classes', []))}",
-        "- Trained on `b77_train` + `oos_train`; C chosen on `b77_val`. Calibration and "
-        "threshold fitted on `realworld_dev` + `oos_dev` only (ADR 0012). No `*_test` row was "
-        "used for training, tuning, calibration, threshold or model selection.",
         "- **Same distribution:** `realworld_test` is Banking77's own test split, from the same "
         "distribution as the training data, so these scores are more optimistic than on an "
         "unseen domain (ADR 0014). `oos_test` comes from CLINC150 like `oos_train` (ADR 0015).",
-        f"- Registry alias rule (R6.2): {alias.get('action', '-')} "
-        f"(before: {alias.get('before') or 'unset'}, after: {alias.get('after') or 'unset'}).",
+        *(
+            [
+                f"- Registry alias rule (R6.2): {alias.get('action', '-')} "
+                f"(before: {alias.get('before') or 'unset'}, "
+                f"after: {alias.get('after') or 'unset'})."
+            ]
+            if alias
+            else []
+        ),
         "",
         f"## SPEC 10.1 targets {tag}",
         "",

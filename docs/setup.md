@@ -9,6 +9,17 @@ One-off steps only the repo owner can do.
 5. **Environments.** `staging` (branch `main`) and `production` (tags `support-query-router-v*`, owner approval). Release tags look like `support-query-router-v0.2.0`.
 6. **Check.** `task check-env` lists which keys are set without printing any value.
 
+## Train DistilBERT on Kaggle (P5)
+
+Free Kaggle GPU; no card. Guide: [HF fine-tuning](https://huggingface.co/docs/transformers/training).
+
+1. **Account.** Free Kaggle account. Settings > Phone verification: needed for GPUs and for internet in notebooks.
+2. **Data.** Run `task repro`, then in Kaggle: Datasets > New Dataset, upload `data/processed/b77_train.parquet`, `oos_train.parquet` and `b77_val.parquet`, and keep it **Private** (Banking77 and CLINC150 rows; never make it public). Upload no `*_dev` or `*_test` file.
+3. **Notebook.** Code > New Notebook. Add Input > your dataset. Settings: Accelerator **GPU T4 x2** or **P100**, Internet **on**.
+4. **Run.** Paste all of `notebooks/distilbert_kaggle.py` into one cell and run it. Expected runtime about 15–25 minutes (estimate: pip install, up to 8 epochs with early stopping on about 9,500 rows, export). It prints the b77_val macro F1 for fp32 and int8.
+5. **Download.** Output > `/kaggle/working/distilbert/`: `model.onnx`, `tokenizer.json`, `labels.json`, `manifest.json`. Put them in `models/distilbert/` (git-ignored).
+6. **Evaluate.** `task eval MODEL=models/distilbert` writes `reports/eval/distilbert-v1.{md,json}` and the `encoder` entry of `configs/thresholds.yaml`. It refuses files whose sha256 does not match `manifest.json`.
+
 ## Deploy to Render (P8)
 
 Free plan only: stop if Render asks for a card. Guides: [Blueprints](https://render.com/docs/blueprint-spec), [deploy hooks](https://render.com/docs/deploy-hooks).

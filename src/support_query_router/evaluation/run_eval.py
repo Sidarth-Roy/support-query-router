@@ -141,8 +141,13 @@ def score_split(
     model: LogregClassifier, embedder: Embedder, df: pd.DataFrame, name: str, cache_dir: Path
 ) -> Scored:
     vectors = cached_embed(embedder, df["text"].tolist(), name, cache_dir)
-    logits = model.logits_from_embeddings(vectors)
-    pred = [str(model.classes[i]) for i in logits.argmax(axis=1)]
+    return scored_from_logits(model.logits_from_embeddings(vectors), model.classes, df, name)
+
+
+def scored_from_logits(
+    logits: npt.NDArray[np.float64], classes: Sequence[str], df: pd.DataFrame, name: str
+) -> Scored:
+    pred = [str(classes[i]) for i in logits.argmax(axis=1)]
     truth = truth_labels(df, name)
     correct = np.array([t == p for t, p in zip(truth, pred, strict=True)], dtype=bool)
     return Scored(df, logits, pred, truth, correct)
@@ -380,7 +385,9 @@ def evaluate_scores(
 
 
 def _check(value: float, op: str, target: float) -> bool:
-    return value == value and (value >= target if op == ">=" else value <= target)
+    if value != value:  # NaN
+        return False
+    return {">=": value >= target, "<=": value <= target, "<": value < target}[op]
 
 
 def targets(res: dict[str, Any]) -> list[dict[str, Any]]:
@@ -619,7 +626,11 @@ def evaluate(
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Evaluate a registered classifier.")
-    parser.add_argument("--model", required=True, help="models:/<name>@<alias> or /<version>")
+    parser.add_argument(
+        "--model",
+        required=True,
+        help="models:/<name>@<alias> or /<version>; or a DistilBERT dir such as models/distilbert",
+    )
     parser.add_argument("--no-latency", action="store_true")
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--report-name", default=None, help="report stem, e.g. logreg-v2")
@@ -645,7 +656,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         command="python -m support_query_router.evaluation.run_eval "
         + " ".join(argv if argv is not None else sys.argv[1:]),
     )
-    evaluate(args.model, opts)
+    if args.model.startswith("models:/"):
+        evaluate(args.model, opts)
+    else:  # Kaggle output (T-501), not in the registry
+        from support_query_router.evaluation.encoder_eval import evaluate_encoder
+
+        evaluate_encoder(Path(args.model), opts)
     return 0
 
 
