@@ -154,6 +154,18 @@ print(f"b77_val macro F1 (best epoch, PyTorch; chosen on b77_val, so optimistic)
 OUT.mkdir(parents=True, exist_ok=True)
 fp32_path = WORK / "model_fp32.onnx"
 model = trainer.model.float().cpu().eval()
+# Kaggle's image can swap layers for GPU-only "hub kernels" (seen: a CUDA-only GELU), which
+# fail on CPU. DistilBERT uses exact GELU, so put the plain PyTorch one back, then refuse any
+# layer that is not plain PyTorch or transformers.
+for layer in model.distilbert.transformer.layer:
+    layer.ffn.activation = torch.nn.GELU()
+foreign = {
+    type(m).__module__
+    for m in model.modules()
+    if not type(m).__module__.startswith(("torch.", "transformers."))
+}
+if foreign:
+    raise RuntimeError(f"non-standard layers would not export on CPU: {sorted(foreign)}")
 sample = tokenizer(["how do i top up"], return_tensors="pt")
 torch.onnx.export(
     model,
@@ -197,6 +209,8 @@ val_texts = val_df["text"].tolist()
 f1_fp32 = macro_f1(y_val, onnx_logits(fp32_path, val_texts))
 f1_int8 = macro_f1(y_val, onnx_logits(OUT / "model.onnx", val_texts))
 print(f"b77_val macro F1: ONNX fp32 {f1_fp32:.4f}, ONNX int8 {f1_int8:.4f}")
+if abs(f1_fp32 - fp32_f1) > 0.01:  # the export must behave like the trained model
+    raise ValueError(f"ONNX fp32 F1 {f1_fp32:.4f} differs from PyTorch {fp32_f1:.4f}")
 
 names = ("model.onnx", "tokenizer.json", "labels.json")
 manifest = {
