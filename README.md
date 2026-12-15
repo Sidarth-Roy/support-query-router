@@ -36,9 +36,10 @@ curl http://127.0.0.1:8000/healthz    # 5. {"status":"ok"}
 
 ## Run the API
 
-1. Build the model file. `task export` copies the registered logreg (the version in `configs/thresholds.yaml`) to `models/serving/logreg.json`. Without it the API starts, but `/readyz` and `/v1/classify` return 503.
-2. Set `API_KEY` in `.env`. If it is empty or `changeme`, every `/v1/classify` call gets 401.
-3. Start it: `task up` (Docker Compose, bakes the model file into the image; `task down` stops it), or `uv run uvicorn support_query_router.serving.app:app --port 8000`.
+1. Build the model file. `task export` copies the registered logreg (the version in `configs/thresholds.yaml`) to `models/serving/logreg.json`. Without it the API starts, but `/readyz`, `/v1/classify` and `/v1/search` return 503.
+2. Set `API_KEY` in `.env`. If it is empty or `changeme`, every `/v1/*` call gets 401.
+3. The KB index. With `QDRANT_URL` set (Compose sets it), the API searches that server's `kb` collection: build it once with `task index`. Without it, the API indexes `kb/` in memory at startup (Qdrant local mode, as on Render). `/readyz` is 200 only when the model is loaded and the index has one point per chunk.
+4. Start it: `task up` (Docker Compose, bakes the model file into the image; `task down` stops it), or `uv run uvicorn support_query_router.serving.app:app --port 8000`.
 
 ```bash
 curl -X POST http://127.0.0.1:8000/v1/classify \
@@ -47,6 +48,8 @@ curl -X POST http://127.0.0.1:8000/v1/classify \
 ```
 
 The response has `topic`, `confidence`, `routed`, `threshold`, `model`, `model_version`, `request_id` and `latency_ms`. Send `X-Request-ID` to set your own request ID. The schema is at `/docs` while the API runs.
+
+`POST /v1/search` takes the same body plus `k` (1-20, default 5). It searches only the predicted topic when the query is routed, otherwise all chunks, and returns `classification`, `filter_applied` and `results` (`chunk_id`, `topic`, `title`, `score`, `text`).
 
 Settings (environment variables or `.env`):
 
@@ -59,11 +62,14 @@ Settings (environment variables or `.env`):
 | `RATE_LIMIT_PER_MINUTE` | `30` | Requests per minute per key |
 | `CACHE_SIZE` | `1000` | Cached answers (0 turns the cache off) |
 | `CACHE_TTL_S` | `86400` | Seconds a cached answer lives |
+| `KB_DIR` | `kb` | Knowledge base chunks |
+| `QDRANT_URL` | unset | Qdrant server with the `kb` collection; unset builds the index in process |
+| `QDRANT_API_KEY` | unset | Key for that server |
 | `LOG_LEVEL` | `INFO` | Log level |
 | `METRICS_ENABLED` | `true` | Serve Prometheus metrics at `/metrics` (`false` on Render) |
 | `API_PORT` | `8000` | Host port (Compose only) |
 
-The image sets `MODEL_DIR` and `THRESHOLDS_PATH` itself; leave them out of `.env` when using Docker.
+The image sets `MODEL_DIR`, `THRESHOLDS_PATH` and `KB_DIR` itself; leave them out of `.env` when using Docker.
 
 Errors use [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `application/problem+json` bodies:
 
@@ -74,7 +80,7 @@ Errors use [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `application/probl
 | 413 | Body over 16 KB |
 | 422 | Invalid body (empty `query`, over 512 characters, unknown field or model) |
 | 429 | Rate limit hit; wait `Retry-After` seconds |
-| 503 | Requested model not loaded |
+| 503 | Requested model or the KB index not loaded |
 
 ## Release model and image
 

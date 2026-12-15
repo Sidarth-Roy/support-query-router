@@ -36,6 +36,7 @@ ENV PATH="/app/.venv/bin:$PATH" \
     HF_HUB_OFFLINE=1 \
     MODEL_DIR=/app/models/serving \
     THRESHOLDS_PATH=/app/models/serving/thresholds.yaml \
+    KB_DIR=/app/kb \
     PORT=8000
 # Apply Debian security fixes: the pinned base can lag behind (Trivy gate, SPEC N-security).
 RUN apt-get update \
@@ -49,6 +50,8 @@ COPY --from=builder --chown=app:app /app/.venv /app/.venv
 COPY --from=builder /app/models/fastembed /app/models/fastembed
 # The [s] and [n] globs make the model file optional (a glob may match nothing).
 COPY configs/thresholds.yaml model[s]/serving/logreg.jso[n] /app/models/serving/
+# The KB chunks: without QDRANT_URL the API indexes them in process at startup (ADR 0023).
+COPY kb /app/kb
 USER 10001:10001
 EXPOSE 8000
 

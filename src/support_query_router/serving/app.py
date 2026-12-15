@@ -1,4 +1,4 @@
-"""FastAPI application: /healthz, /readyz, /metrics and POST /v1/classify (SPEC section 8)."""
+"""FastAPI application: /healthz, /readyz, /metrics, POST /v1/classify and /v1/search (SPEC section 8)."""
 
 from __future__ import annotations
 
@@ -16,13 +16,16 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from support_query_router import __version__
+from support_query_router.models.logreg import LogregClassifier
 from support_query_router.models.types import Label, ModelName, Prediction, is_routed
 from support_query_router.serving import telemetry
+from support_query_router.retrieval.index import search as search_index
 from support_query_router.serving.bundle import BUNDLE_FILE, ServedModel, load_logreg
+from support_query_router.serving.kb_index import KbIndex, load_index
 from support_query_router.serving.limits import RateLimiter, TTLCache
 from support_query_router.serving.settings import Settings
 
@@ -53,6 +56,24 @@ class ClassifyResponse(BaseModel):
     latency_ms: float
 
 
+class SearchRequest(ClassifyRequest):
+    k: int = Field(default=5, ge=1, le=20)
+
+
+class SearchResult(BaseModel):
+    chunk_id: str
+    topic: str
+    title: str
+    score: float
+    text: str
+
+
+class SearchResponse(BaseModel):
+    classification: ClassifyResponse | None  # None when the classifier gave no answer (R8.2)
+    filter_applied: bool
+    results: list[SearchResult]
+
+
 class Problem(BaseModel):
     """RFC 9457 error body."""
 
@@ -75,6 +96,15 @@ def load_models(settings: Settings) -> dict[str, ServedModel]:
         logger.warning("no model file in %s; /v1/classify will return 503", settings.model_dir)
         return {}
     return {"logreg": load_logreg(settings.model_dir, settings.thresholds_path)}
+
+
+def index_for(settings: Settings, models: dict[str, ServedModel]) -> KbIndex | None:
+    """The KB index, embedded with the logreg's own embedder (one model in memory, R7.3)."""
+    served = models.get("logreg")
+    if served is None or not isinstance(served.classifier, LogregClassifier):
+        logger.warning("no logreg embedder; /v1/search will return 503")
+        return None
+    return load_index(settings, served.classifier.embedder)
 
 
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
@@ -102,15 +132,18 @@ ERRORS: dict[int | str, dict[str, Any]] = {
 
 
 def create_app(
-    settings: Settings | None = None, models: dict[str, ServedModel] | None = None
+    settings: Settings | None = None,
+    models: dict[str, ServedModel] | None = None,
+    index: KbIndex | None = None,
 ) -> FastAPI:
-    """Build the application. `models` replaces loading from disk (tests)."""
+    """Build the application. `models` and `index` replace loading from disk (tests)."""
     resolved = settings or Settings()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         if models is None:
             app.state.models = load_models(resolved)
+            app.state.index = index_for(resolved, app.state.models)
         for served in app.state.models.values():
             served.classifier.predict(["warm up"])  # load the embedding model now
         yield
@@ -118,6 +151,7 @@ def create_app(
     app = FastAPI(title="support-query-router", version=__version__, lifespan=lifespan)
     app.state.settings = resolved
     app.state.models = models or {}
+    app.state.index = index
     app.state.cache = TTLCache[Prediction](resolved.cache_size, resolved.cache_ttl_s)
     app.state.limiter = RateLimiter(resolved.rate_limit_per_minute)
 
@@ -164,15 +198,15 @@ def create_app(
     def readyz(request: Request) -> dict[str, str]:
         if resolved.default_model not in request.app.state.models:
             raise HTTPException(503, f"model {resolved.default_model!r} is not loaded")
+        kb: KbIndex | None = request.app.state.index
+        if kb is None or not kb.ready():
+            raise HTTPException(503, "the KB index is not loaded")
         return {"status": "ready"}
 
-    @app.post(
-        "/v1/classify",
-        dependencies=[Depends(require_key)],
-        responses=ERRORS,
-    )
-    def classify(body: ClassifyRequest, request: Request) -> ClassifyResponse:
-        start = time.perf_counter()
+    def run_classifier(
+        body: ClassifyRequest, request: Request, start: float
+    ) -> ClassifyResponse | None:
+        """Classify with the cache (R8.4); None when the model gives no prediction."""
         name = body.model or resolved.default_model
         served: ServedModel | None = request.app.state.models.get(name)
         if served is None:
@@ -184,7 +218,7 @@ def create_app(
         if prediction is None:
             predictions = served.classifier.predict([text])
             if not predictions:
-                raise HTTPException(504, f"model {name!r} returned no prediction")
+                return None
             prediction = predictions[0]
             cache.put(key, prediction)
         routed = served.qualified and is_routed(prediction, served.threshold)
@@ -198,6 +232,42 @@ def create_app(
             model_version=prediction.model_version,
             request_id=request.state.request_id,
             latency_ms=round((time.perf_counter() - start) * 1000, 3),
+        )
+
+    @app.post(
+        "/v1/classify",
+        dependencies=[Depends(require_key)],
+        responses=ERRORS,
+    )
+    def classify(body: ClassifyRequest, request: Request) -> ClassifyResponse:
+        result = run_classifier(body, request, time.perf_counter())
+        if result is None:
+            name = body.model or resolved.default_model
+            raise HTTPException(504, f"model {name!r} returned no prediction")
+        return result
+
+    @app.post("/v1/search", dependencies=[Depends(require_key)], responses=ERRORS)
+    def search(body: SearchRequest, request: Request) -> SearchResponse:
+        start = time.perf_counter()
+        kb: KbIndex | None = request.app.state.index
+        if kb is None:
+            raise HTTPException(503, "the KB index is not loaded")
+        classification = run_classifier(body, request, start)
+        topic = classification.topic if classification and classification.routed else None
+        hits = search_index(kb.client, kb.embedder, " ".join(body.query.split()), topic, body.k)
+        return SearchResponse(
+            classification=classification,
+            filter_applied=topic is not None,
+            results=[
+                SearchResult(
+                    chunk_id=h.chunk_id,
+                    topic=h.topic,
+                    title=h.title,
+                    score=h.score,
+                    text=kb.chunks[h.chunk_id].body,
+                )
+                for h in hits
+            ],
         )
 
     telemetry.install(app, enabled=resolved.metrics_enabled)

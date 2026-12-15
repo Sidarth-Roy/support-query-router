@@ -23,5 +23,6 @@ One line of context and the choice for each decision. Numbers are kept so "ADR N
 | 0020 | The served `logreg.json` is a GitHub Release asset (`model-logreg-v3`), pinned by tag and sha256 in `docker/model.lock`; CI verifies it and bakes it into the image | Model file stays out of git; the image is reproducible and checked |
 | 0021 | Deploy by Render deploy hook with `imgURL` set to the SHA image; staging after `image.yml` on `main`, prod from a release tag with owner approval; health check `/readyz` | Same image in both, no rebuild; `/readyz` needs only the model, not Qdrant |
 | 0022 | Monitoring: `prometheus-client` for `/metrics`; drift as PSI with numpy instead of Evidently; optional local Prometheus + Grafana profile, nothing hosted | Bare minimum (rule 0): Evidently is a large library for three histograms; hosted dashboards need another account |
+| 0023 | Qdrant local mode in the deployed API: without `QDRANT_URL` it indexes the 306 `kb/` chunks baked into the image in process at startup; Docker Qdrant stays for local work. `/readyz` now also needs the index (point count = chunk count) | Qdrant Cloud requires a card (SPEC N4); the index is tiny (306 x 384-d) |
 
 New decision: add a row (next number). Keep it to one line each.

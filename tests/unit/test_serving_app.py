@@ -1,4 +1,5 @@
-"""POST /v1/classify with a tiny fitted logreg and a keyword embedder (no real model)."""
+"""POST /v1/classify and /v1/search with a tiny fitted logreg, a keyword embedder (no real
+model) and an in-process index over two KB chunks."""
 
 import json
 from collections.abc import Sequence
@@ -8,13 +9,15 @@ from typing import Any
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
+from qdrant_client import QdrantClient
 from sklearn.linear_model import LogisticRegression
 
 from support_query_router.evaluation.thresholds import write_threshold_entry
 from support_query_router.models.types import Prediction
+from support_query_router.retrieval import index as index_module
 from support_query_router.serving import bundle as bundle_module
 from support_query_router.serving import export
-from support_query_router.serving.app import create_app, load_models
+from support_query_router.serving.app import create_app, index_for, load_models
 from support_query_router.serving.bundle import (
     BUNDLE_FILE,
     BundleHashMismatch,
@@ -24,12 +27,24 @@ from support_query_router.serving.bundle import (
     read_bundle,
     write_bundle,
 )
+from support_query_router.serving.kb_index import KbIndex, load_index
 from support_query_router.serving.settings import Settings
 from support_query_router.training.registry import ResolvedModel
 
 KEY = "test-key"
 URI = "models:/support-router-logreg/7"
 WORDS = ("card", "transfer")
+KB = {
+    "CARD_ORDER/card_order-001.md": ("card_order-001", "CARD_ORDER", "Order a card"),
+    "TRANSFERS/transfers-001.md": ("transfers-001", "TRANSFERS", "Send a transfer"),
+}
+
+pytestmark = pytest.mark.filterwarnings("ignore:Payload indexes have no effect")
+
+
+@pytest.fixture(autouse=True)
+def three_dims(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(index_module, "DIM", 3)  # KeywordEmbedder vectors have 3 dimensions
 
 
 class KeywordEmbedder:
@@ -41,6 +56,26 @@ class KeywordEmbedder:
             hits = [j for j, word in enumerate(WORDS) if word in text.lower()]
             out[i, hits[0] if hits else 2] = 1.0
         return out
+
+
+def write_kb(root: Path) -> Path:
+    for rel, (chunk_id, topic, title) in KB.items():
+        path = root / "kb" / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        meta = f"id: {chunk_id}\ntopic: {topic}\ntitle: {title}\nversion: 1\n"
+        path.write_text(f"---\n{meta}---\nAbout {title.lower()}.\n", encoding="utf-8")
+    return root / "kb"
+
+
+def kb_settings(tmp: Path, **overrides: Any) -> Settings:
+    values = {"kb_dir": write_kb(tmp), "qdrant_url": None, **overrides}
+    return Settings(_env_file=None, **values)  # type: ignore[call-arg]
+
+
+def kb_index(tmp: Path) -> KbIndex:
+    index = load_index(kb_settings(tmp), KeywordEmbedder())
+    assert index is not None and index.ready()
+    return index
 
 
 def tiny_model() -> LogisticRegression:
@@ -69,6 +104,8 @@ def write_model_files(
         "model_dir": tmp,
         "thresholds_path": tmp / "thresholds.yaml",
         "rate_limit_per_minute": 100,
+        "kb_dir": write_kb(tmp),
+        "qdrant_url": None,
     }
     return Settings(_env_file=None, **{**values, **overrides})  # type: ignore[call-arg]
 
@@ -78,11 +115,18 @@ def served(tmp: Path, **kwargs: Any) -> ServedModel:
     return load_logreg(settings.model_dir, settings.thresholds_path, KeywordEmbedder())
 
 
-def client(tmp: Path, models: dict[str, ServedModel] | None = None, **overrides: Any) -> TestClient:
+def client(
+    tmp: Path,
+    models: dict[str, ServedModel] | None = None,
+    index: KbIndex | str | None = "build",
+    **overrides: Any,
+) -> TestClient:
     settings = write_model_files(tmp, **overrides)
     if models is None:
         models = {"logreg": served(tmp)}
-    return TestClient(create_app(settings, models))
+    kb = kb_index(tmp) if index == "build" else index
+    assert kb is None or isinstance(kb, KbIndex)
+    return TestClient(create_app(settings, models, kb))
 
 
 def post(c: TestClient, body: Any, key: str | None = KEY, **headers: str) -> Any:
@@ -262,6 +306,8 @@ def test_startup_loads_the_model_files(tmp_path: Path, monkeypatch: pytest.Monke
     with TestClient(create_app(settings)) as c:
         assert c.get("/readyz").status_code == 200
         assert post(c, {"query": "send a transfer"}).json()["topic"] == "TRANSFERS"
+        hits = search(c, {"query": "send a transfer"}).json()["results"]
+    assert [h["chunk_id"] for h in hits] == ["transfers-001"]
 
 
 def test_no_model_file_means_no_models(tmp_path: Path) -> None:
@@ -304,3 +350,102 @@ def test_export_writes_a_loadable_bundle(tmp_path: Path, monkeypatch: pytest.Mon
     data = read_bundle(tmp_path / BUNDLE_FILE)
     assert data["registry_uri"] == URI
     assert data["source_sha256"] == "abc"
+
+
+def search(c: TestClient, body: Any) -> Any:
+    return c.post("/v1/search", json=body, headers={"X-API-Key": KEY})
+
+
+def test_search_routed_query_uses_its_topic_only(tmp_path: Path) -> None:
+    with client(tmp_path) as c:
+        r = search(c, {"query": "I need a new card", "k": 5})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["classification"]["topic"] == "CARD_ORDER"
+    assert body["classification"]["routed"] is True
+    assert body["filter_applied"] is True
+    assert [h["chunk_id"] for h in body["results"]] == ["card_order-001"]
+    hit = body["results"][0]
+    assert (hit["topic"], hit["title"], hit["text"]) == (
+        "CARD_ORDER",
+        "Order a card",
+        "About order a card.",
+    )
+    assert r.headers["X-Request-ID"] == body["classification"]["request_id"]
+
+
+def test_search_unrouted_query_searches_everything(tmp_path: Path) -> None:
+    with client(tmp_path) as c:
+        body = search(c, {"query": "what is the weather"}).json()
+    assert body["classification"]["routed"] is False
+    assert body["filter_applied"] is False
+    assert len(body["results"]) == 2
+
+
+def test_search_k_limits_results_and_is_validated(tmp_path: Path) -> None:
+    with client(tmp_path) as c:
+        assert len(search(c, {"query": "weather", "k": 1}).json()["results"]) == 1
+        for bad in (0, 21, "x"):
+            assert search(c, {"query": "weather", "k": bad}).status_code == 422
+        assert search(c, {"query": "weather", "extra": 1}).status_code == 422
+
+
+def test_search_without_a_prediction_is_unfiltered(tmp_path: Path) -> None:
+    models = {"logreg": ServedModel(Counting(None, result=[]), "7", 0.4, True, "h")}
+    with client(tmp_path, models) as c:
+        r = search(c, {"query": "I need a new card"})
+    assert r.status_code == 200
+    assert r.json()["classification"] is None
+    assert r.json()["filter_applied"] is False
+    assert len(r.json()["results"]) == 2
+
+
+def test_search_needs_a_key(tmp_path: Path) -> None:
+    with client(tmp_path) as c:
+        assert c.post("/v1/search", json={"query": "card"}).status_code == 401
+
+
+def test_search_503_and_not_ready_without_an_index(tmp_path: Path) -> None:
+    with client(tmp_path, index=None) as c:
+        assert search(c, {"query": "card"}).status_code == 503
+        assert c.get("/readyz").status_code == 503
+    with client(tmp_path, models={}) as c:
+        assert search(c, {"query": "card"}).status_code == 503
+
+
+def test_not_ready_when_the_collection_is_gone(tmp_path: Path) -> None:
+    kb = kb_index(tmp_path)
+    kb.client.delete_collection(index_module.COLLECTION)
+    with client(tmp_path, index=kb) as c:
+        assert c.get("/readyz").status_code == 503
+
+
+def test_no_kb_files_means_no_index(tmp_path: Path) -> None:
+    settings = Settings(_env_file=None, kb_dir=tmp_path)  # type: ignore[call-arg]
+    assert load_index(settings, KeywordEmbedder()) is None
+
+
+def test_no_logreg_means_no_index(tmp_path: Path) -> None:
+    assert index_for(kb_settings(tmp_path), {}) is None
+
+
+def test_qdrant_url_uses_the_server_collection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    made: dict[str, Any] = {}
+
+    def fake_client(**kwargs: Any) -> QdrantClient:
+        made.update(kwargs)
+        return QdrantClient(location=":memory:")  # empty: nothing is built for a server
+
+    monkeypatch.setattr("support_query_router.serving.kb_index.QdrantClient", fake_client)
+    settings = kb_settings(tmp_path, qdrant_url="http://qdrant:6333", qdrant_api_key="secret")
+    kb = load_index(settings, KeywordEmbedder())
+    assert kb is not None
+    assert made == {"url": "http://qdrant:6333", "api_key": "secret"}
+    assert kb.ready() is False  # `task index` builds the server collection, the API does not
+
+
+@pytest.mark.parametrize("value", ["", "changeme"])
+def test_placeholder_qdrant_url_means_local(tmp_path: Path, value: str) -> None:
+    assert kb_settings(tmp_path, qdrant_url=value).qdrant_url is None
