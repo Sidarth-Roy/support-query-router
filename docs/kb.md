@@ -60,7 +60,8 @@ on, `kb/` and `kb/questions.jsonl` are frozen; a later change needs a new eval b
 
 `task index` (`scripts/index_kb.py`) rebuilds the Qdrant collection `kb` (SPEC R7.3): one 384-d
 cosine vector per chunk (title + body, `BAAI/bge-small-en-v1.5`, the classifier's embedding
-model), payload `{topic, chunk_id, title}` and a keyword payload index on `topic`. Point ids are
+model), payload `{topic, chunk_id, title}`, a keyword payload index on `topic`, and collection
+metadata `{model, chunks_sha256}` that the API checks before it reports ready. Point ids are
 UUIDs derived from the chunk id, so a rebuild is repeatable. It reads `QDRANT_URL` (default
 `http://localhost:6333`) and `QDRANT_API_KEY`. A remote Qdrant (such as Qdrant Cloud) must
 use an `https://` URL, so the API key is never sent in clear text. `retrieval.index.search(client, embedder, query,

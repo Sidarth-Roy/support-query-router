@@ -196,6 +196,7 @@ def create_app(
 
     @app.get("/readyz", responses={503: ERRORS[503]})
     def readyz(request: Request) -> dict[str, str]:
+        # SPEC asks for every configured model; only logreg is served, so check the default one.
         if resolved.default_model not in request.app.state.models:
             raise HTTPException(503, f"model {resolved.default_model!r} is not loaded")
         kb: KbIndex | None = request.app.state.index
@@ -252,7 +253,13 @@ def create_app(
         kb: KbIndex | None = request.app.state.index
         if kb is None:
             raise HTTPException(503, "the KB index is not loaded")
-        classification = run_classifier(body, request, start)
+        try:
+            classification = run_classifier(body, request, start)
+        except HTTPException:
+            raise
+        except Exception as exc:  # R8.2: no classification means an unfiltered search
+            logger.error("classifier failed on /v1/search: %s", type(exc).__name__)  # no query
+            classification = None
         topic = classification.topic if classification and classification.routed else None
         hits = search_index(kb.client, kb.embedder, " ".join(body.query.split()), topic, body.k)
         return SearchResponse(

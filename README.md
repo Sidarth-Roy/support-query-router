@@ -38,7 +38,7 @@ curl http://127.0.0.1:8000/healthz    # 5. {"status":"ok"}
 
 1. Build the model file. `task export` copies the registered logreg (the version in `configs/thresholds.yaml`) to `models/serving/logreg.json`. Without it the API starts, but `/readyz`, `/v1/classify` and `/v1/search` return 503.
 2. Set `API_KEY` in `.env`. If it is empty or `changeme`, every `/v1/*` call gets 401.
-3. The KB index. With `QDRANT_URL` set (Compose sets it), the API searches that server's `kb` collection: build it once with `task index`. Without it, the API loads `kb/` into an in-memory index at startup (Qdrant local mode, as on Render), using vectors the image build embeds into `kb_vectors.npz`; without that file it embeds the KB itself, which is slow. `/readyz` is 200 only when the model is loaded and the index has one point per chunk.
+3. The KB index. With `QDRANT_URL` set (Compose sets it), the API searches that server's `kb` collection: build it once with `task index`. Without it, the API loads `kb/` into an in-memory index at startup (Qdrant local mode, as on Render), using vectors the image build embeds into `kb_vectors.npz`; without that file it embeds the KB itself, which is slow. `/readyz` is 200 only when the model is loaded and the index has one point per chunk and was built from the current `kb/` text and embedding model (stored as collection metadata by `task index`; rebuild after editing `kb/`).
 4. Start it: `task up` (Docker Compose, bakes the model file into the image; `task down` stops it), or `uv run uvicorn support_query_router.serving.app:app --port 8000`.
 
 ```bash

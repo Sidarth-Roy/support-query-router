@@ -1,18 +1,17 @@
 """The knowledge-base index the API searches (SPEC section 8, R7.3).
 
-With QDRANT_URL set, the API uses that server's `kb` collection (built by `task index`).
-Without it, the API loads the chunks into qdrant-client's local mode at startup (decision 0023:
-Qdrant Cloud needs a card). Their vectors are embedded once when the image is built:
+With QDRANT_URL set, the API uses that server's `kb` collection (built by `task index`) and is
+ready only when the collection's metadata matches kb/ and the embedding model. Without it, the
+API loads the chunks into qdrant-client's local mode at startup (decision 0023: Qdrant Cloud
+needs a card). Their vectors are embedded once when the image is built, so startup does not
+have to embed the whole KB:
 
     python -m support_query_router.serving.kb_index <kb dir> <out .npz>
-
-Embedding 306 chunks at startup took minutes and over 800 MB, far past N2.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import logging
 import sys
 from collections.abc import Sequence
@@ -28,15 +27,17 @@ from support_query_router.features.embeddings import (
     FastEmbedEmbedder,
     FloatArray,
 )
-from support_query_router.retrieval.index import COLLECTION, build_index, chunk_text
+from support_query_router.retrieval.index import (
+    COLLECTION,
+    build_index,
+    chunk_text,
+    digest,
+    index_metadata,
+)
 from support_query_router.retrieval.kb import Chunk, chunk_paths, parse_chunk
 from support_query_router.serving.settings import Settings
 
 logger = logging.getLogger(__name__)
-
-
-def digest(texts: Sequence[str]) -> str:
-    return hashlib.sha256("\0".join(texts).encode("utf-8")).hexdigest()
 
 
 def save_vectors(chunks: Sequence[Chunk], embedder: Embedder, path: Path) -> None:
@@ -71,16 +72,22 @@ class KbIndex:
     client: QdrantClient
     embedder: Embedder  # embeds queries
     chunks: dict[str, Chunk]
+    metadata: dict[str, str]  # index_metadata() of kb/ and the query embedder
 
     def ready(self) -> bool:
-        """True when the collection holds one point per chunk."""
+        """True when the collection has one point per chunk and was built from this KB and model."""
         try:
-            return self.client.count(COLLECTION, exact=True).count == len(self.chunks)
+            count = self.client.count(COLLECTION, exact=True).count
+            stored = self.client.get_collection(COLLECTION).config.metadata or {}
         except Exception as exc:  # server down or collection missing; no traceback per poll
             logger.warning(
                 "Qdrant collection %r is not available: %s", COLLECTION, type(exc).__name__
             )
             return False
+        if count != len(self.chunks) or any(stored.get(k) != v for k, v in self.metadata.items()):
+            logger.warning("Qdrant collection %r is stale; run `task index`", COLLECTION)
+            return False
+        return True
 
 
 def load_index(settings: Settings, embedder: Embedder) -> KbIndex | None:
@@ -104,7 +111,8 @@ def load_index(settings: Settings, embedder: Embedder) -> KbIndex | None:
             logger.warning("no %s; embedding the KB now (slow)", settings.kb_vectors)
         client = QdrantClient(location=":memory:")
         build_index(client, chunks, source)
-    return KbIndex(client, embedder, {c.id: c for c in chunks})
+    meta = index_metadata(chunks, embedder.model_name)
+    return KbIndex(client, embedder, {c.id: c for c in chunks}, meta)
 
 
 def main(argv: Sequence[str] | None = None) -> int:

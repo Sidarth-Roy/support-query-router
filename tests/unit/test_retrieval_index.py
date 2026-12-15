@@ -66,6 +66,13 @@ def test_topic_gets_a_keyword_payload_index(monkeypatch: pytest.MonkeyPatch) -> 
     assert calls == [(COLLECTION, "topic", models.PayloadSchemaType.KEYWORD)]
 
 
+def test_collection_metadata_names_the_model_and_the_texts(client: QdrantClient) -> None:
+    meta = client.get_collection(COLLECTION).config.metadata
+    texts = [index.chunk_text(c) for c in CHUNKS]
+    assert meta == {"model": "fake", "chunks_sha256": index.digest(texts)}
+    assert meta == index.index_metadata(CHUNKS, "fake")
+
+
 def test_point_ids_are_stable_and_distinct() -> None:
     assert point_id("refunds-001") == point_id("refunds-001")
     assert point_id("refunds-001") != point_id("refunds-002")
