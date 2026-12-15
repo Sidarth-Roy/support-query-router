@@ -19,21 +19,229 @@
     "thresholds_sha256": "9f209824a6b6daa6170a827a6dd4cbc535dab25b23083726227180a40c18d110",
     "topic_accuracy": 0.7450980392156863,
     "routed_share": 0.7843137254901961,
-    "out_of_scope_share": 0.00980392156862745
+    "routed_precision": 0.8291666666666667,
+    "out_of_scope_share": 0.00980392156862745,
+    "per_topic": {
+      "ACCOUNT": {
+        "n": 64,
+        "accuracy": 0.484375
+      },
+      "CARD_ORDER": {
+        "n": 188,
+        "accuracy": 0.7978723404255319
+      },
+      "CARD_PAYMENTS": {
+        "n": 108,
+        "accuracy": 0.6481481481481481
+      },
+      "CARD_PROBLEMS": {
+        "n": 76,
+        "accuracy": 0.32894736842105265
+      },
+      "CASH_ATM": {
+        "n": 108,
+        "accuracy": 0.8703703703703703
+      },
+      "FEES_EXCHANGE": {
+        "n": 124,
+        "accuracy": 0.8467741935483871
+      },
+      "IDENTITY": {
+        "n": 76,
+        "accuracy": 0.8157894736842105
+      },
+      "REFUNDS": {
+        "n": 60,
+        "accuracy": 0.7833333333333333
+      },
+      "SECURITY": {
+        "n": 92,
+        "accuracy": 0.6956521739130435
+      },
+      "TOP_UP": {
+        "n": 156,
+        "accuracy": 0.7948717948717948
+      },
+      "TRANSFERS": {
+        "n": 172,
+        "accuracy": 0.813953488372093
+      }
+    },
+    "confusion": {
+      "ACCOUNT": {
+        "ACCOUNT": 31,
+        "TOP_UP": 8,
+        "CARD_PAYMENTS": 1,
+        "TRANSFERS": 3,
+        "CASH_ATM": 2,
+        "IDENTITY": 7,
+        "FEES_EXCHANGE": 4,
+        "CARD_ORDER": 3,
+        "SECURITY": 1,
+        "OUT_OF_SCOPE": 2,
+        "REFUNDS": 2
+      },
+      "CARD_ORDER": {
+        "CARD_ORDER": 150,
+        "CASH_ATM": 2,
+        "CARD_PROBLEMS": 21,
+        "ACCOUNT": 5,
+        "CARD_PAYMENTS": 2,
+        "TRANSFERS": 1,
+        "REFUNDS": 4,
+        "FEES_EXCHANGE": 3
+      },
+      "CARD_PAYMENTS": {
+        "CARD_PROBLEMS": 7,
+        "CARD_PAYMENTS": 70,
+        "CARD_ORDER": 2,
+        "SECURITY": 3,
+        "REFUNDS": 3,
+        "CASH_ATM": 5,
+        "TOP_UP": 7,
+        "FEES_EXCHANGE": 3,
+        "TRANSFERS": 7,
+        "IDENTITY": 1
+      },
+      "CARD_PROBLEMS": {
+        "CARD_PAYMENTS": 13,
+        "CARD_ORDER": 11,
+        "CARD_PROBLEMS": 25,
+        "TRANSFERS": 3,
+        "OUT_OF_SCOPE": 3,
+        "FEES_EXCHANGE": 3,
+        "SECURITY": 11,
+        "CASH_ATM": 4,
+        "ACCOUNT": 1,
+        "TOP_UP": 2
+      },
+      "CASH_ATM": {
+        "CASH_ATM": 94,
+        "TOP_UP": 3,
+        "OUT_OF_SCOPE": 1,
+        "ACCOUNT": 2,
+        "CARD_PROBLEMS": 4,
+        "SECURITY": 1,
+        "REFUNDS": 2,
+        "FEES_EXCHANGE": 1
+      },
+      "FEES_EXCHANGE": {
+        "FEES_EXCHANGE": 105,
+        "TRANSFERS": 7,
+        "TOP_UP": 5,
+        "OUT_OF_SCOPE": 2,
+        "IDENTITY": 1,
+        "CASH_ATM": 2,
+        "CARD_ORDER": 1,
+        "CARD_PAYMENTS": 1
+      },
+      "IDENTITY": {
+        "IDENTITY": 62,
+        "CARD_ORDER": 4,
+        "FEES_EXCHANGE": 1,
+        "TOP_UP": 6,
+        "ACCOUNT": 1,
+        "OUT_OF_SCOPE": 2
+      },
+      "REFUNDS": {
+        "REFUNDS": 47,
+        "CARD_PAYMENTS": 3,
+        "TOP_UP": 8,
+        "FEES_EXCHANGE": 1,
+        "CARD_PROBLEMS": 1
+      },
+      "SECURITY": {
+        "SECURITY": 64,
+        "CARD_ORDER": 7,
+        "CASH_ATM": 4,
+        "CARD_PROBLEMS": 4,
+        "CARD_PAYMENTS": 6,
+        "IDENTITY": 3,
+        "ACCOUNT": 1,
+        "TRANSFERS": 1,
+        "REFUNDS": 1,
+        "TOP_UP": 1
+      },
+      "TOP_UP": {
+        "TOP_UP": 124,
+        "OUT_OF_SCOPE": 2,
+        "TRANSFERS": 17,
+        "FEES_EXCHANGE": 5,
+        "IDENTITY": 1,
+        "ACCOUNT": 3,
+        "CASH_ATM": 2,
+        "CARD_PAYMENTS": 2
+      },
+      "TRANSFERS": {
+        "TRANSFERS": 140,
+        "TOP_UP": 16,
+        "FEES_EXCHANGE": 2,
+        "ACCOUNT": 1,
+        "IDENTITY": 1,
+        "CARD_PAYMENTS": 7,
+        "REFUNDS": 1,
+        "CASH_ATM": 2,
+        "SECURITY": 2
+      }
+    },
+    "top_confusions": [
+      {
+        "gold": "CARD_ORDER",
+        "predicted": "CARD_PROBLEMS",
+        "n": 21
+      },
+      {
+        "gold": "TOP_UP",
+        "predicted": "TRANSFERS",
+        "n": 17
+      },
+      {
+        "gold": "TRANSFERS",
+        "predicted": "TOP_UP",
+        "n": 16
+      },
+      {
+        "gold": "CARD_PROBLEMS",
+        "predicted": "CARD_PAYMENTS",
+        "n": 13
+      },
+      {
+        "gold": "CARD_PROBLEMS",
+        "predicted": "CARD_ORDER",
+        "n": 11
+      }
+    ],
+    "recall_by_routing": {
+      "routed_correct": {
+        "n": 796,
+        "recall_at_5_logreg_fallback": 0.8178391959798995,
+        "recall_at_5_unfiltered": 0.7876884422110553
+      },
+      "routed_wrong": {
+        "n": 164,
+        "recall_at_5_logreg_fallback": 0.0,
+        "recall_at_5_unfiltered": 0.6219512195121951
+      },
+      "not_routed": {
+        "n": 264,
+        "recall_at_5_logreg_fallback": 0.7575757575757576,
+        "recall_at_5_unfiltered": 0.7575757575757576
+      }
+    }
   },
   "strategies": {
     "unfiltered": {
       "description": "no topic filter",
       "filtered_share": 0.0,
       "recall_at_5": {
-        "estimate": 0.7565359477124183,
-        "lower": 0.7328431372549019,
-        "upper": 0.7802491830065359
+        "estimate": 0.7589869281045751,
+        "lower": 0.7279411764705882,
+        "upper": 0.7859477124183006
       },
       "mrr_at_10": {
-        "estimate": 0.5470046815022305,
-        "lower": 0.5244274561676523,
-        "upper": 0.5679909255368815
+        "estimate": 0.5477351125635439,
+        "lower": 0.5171008484412283,
+        "upper": 0.576474989301276
       },
       "recall_at_5_gain": {
         "estimate": 0.0,
@@ -45,19 +253,19 @@
       "description": "filter by the question's own topic (upper bound)",
       "filtered_share": 1.0,
       "recall_at_5": {
-        "estimate": 0.8480392156862745,
-        "lower": 0.8292279411764707,
-        "upper": 0.869281045751634
+        "estimate": 0.8488562091503268,
+        "lower": 0.8235294117647058,
+        "upper": 0.8733660130718954
       },
       "mrr_at_10": {
-        "estimate": 0.6261165577342047,
-        "lower": 0.6044233630952381,
-        "upper": 0.6469579718461457
+        "estimate": 0.6262802806307709,
+        "lower": 0.5979656538541344,
+        "upper": 0.6551210819976138
       },
       "recall_at_5_gain": {
-        "estimate": 0.0915032679738562,
-        "lower": 0.07516339869281045,
-        "upper": 0.10866013071895425
+        "estimate": 0.08986928104575163,
+        "lower": 0.0726919934640523,
+        "upper": 0.10947712418300654
       }
     },
     "logreg_fallback": {
@@ -65,18 +273,18 @@
       "filtered_share": 0.7843137254901961,
       "recall_at_5": {
         "estimate": 0.6952614379084967,
-        "lower": 0.6699346405228758,
-        "upper": 0.7222222222222222
+        "lower": 0.6642156862745098,
+        "upper": 0.7230392156862745
       },
       "mrr_at_10": {
-        "estimate": 0.5044137099284157,
-        "lower": 0.4817090887280839,
-        "upper": 0.5265477568342151
+        "estimate": 0.5037779463637306,
+        "lower": 0.47415573289500984,
+        "upper": 0.531482024522772
       },
       "recall_at_5_gain": {
-        "estimate": -0.061274509803921566,
-        "lower": -0.0784313725490196,
-        "upper": -0.04330065359477124
+        "estimate": -0.06372549019607843,
+        "lower": -0.0857843137254902,
+        "upper": -0.042483660130718956
       }
     },
     "logreg_no_fallback": {
@@ -84,32 +292,32 @@
       "filtered_share": 0.9901960784313726,
       "recall_at_5": {
         "estimate": 0.6241830065359477,
-        "lower": 0.597201797385621,
-        "upper": 0.6519607843137255
+        "lower": 0.5915032679738562,
+        "upper": 0.6560661764705882
       },
       "mrr_at_10": {
-        "estimate": 0.45300796244423697,
-        "lower": 0.42989242919389975,
-        "upper": 0.4771135410182592
+        "estimate": 0.4523206504824152,
+        "lower": 0.42324051379811184,
+        "upper": 0.48007324573347854
       },
       "recall_at_5_gain": {
-        "estimate": -0.1323529411764706,
-        "lower": -0.1560661764705882,
-        "upper": -0.10866013071895425
+        "estimate": -0.13480392156862744,
+        "lower": -0.1626021241830065,
+        "upper": -0.10620915032679738
       }
     },
     "llm_fallback": {
       "description": "llm with fallback: threshold unqualified (R6.5), never routes, so unfiltered",
       "filtered_share": 0.0,
       "recall_at_5": {
-        "estimate": 0.7565359477124183,
-        "lower": 0.7328431372549019,
-        "upper": 0.7802491830065359
+        "estimate": 0.7589869281045751,
+        "lower": 0.7279411764705882,
+        "upper": 0.7859477124183006
       },
       "mrr_at_10": {
-        "estimate": 0.5470046815022305,
-        "lower": 0.5244274561676523,
-        "upper": 0.5679909255368815
+        "estimate": 0.5477351125635439,
+        "lower": 0.5171008484412283,
+        "upper": 0.576474989301276
       },
       "recall_at_5_gain": {
         "estimate": 0.0,
@@ -125,7 +333,8 @@
   ],
   "report_name": "retrieval-v1",
   "command": "python -m support_query_router.evaluation.retrieval_eval",
-  "git_sha": "4f876b643009a33ad92acb4f0e48e82bcaef4420",
+  "git_sha": "dc9d19b2c6b76a5d6dc728e3caaec17d940e0e2f",
+  "git_dirty": false,
   "embedding_model": "BAAI/bge-small-en-v1.5",
-  "run_id": "07618907e96148089a333c51daf50d4e"
+  "run_id": "20fcc0623dcd43ca96f4bd3496021544"
 }
