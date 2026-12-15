@@ -78,7 +78,8 @@ class Budget:
 
     max_requests: int = 60
     max_tokens: int = 170_000
-    # Never use the last requests of the daily quota (gpt-oss-120b free tier: 100 a day).
+    # Never use the last requests of the daily quota (gpt-oss-120b: 100 a day, observed via
+    # Groq rate-limit headers).
     reserve_requests: int = 10
     requests: int = 0
     tokens: int = 0
