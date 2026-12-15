@@ -78,7 +78,8 @@ class Budget:
 
     max_requests: int = 60
     max_tokens: int = 170_000
-    reserve_requests: int = 50  # never use the last requests of the daily quota
+    # Never use the last requests of the daily quota (gpt-oss-120b free tier: 100 a day).
+    reserve_requests: int = 10
     requests: int = 0
     tokens: int = 0
     remaining_today: int | None = None

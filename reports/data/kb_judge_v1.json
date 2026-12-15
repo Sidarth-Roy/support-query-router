@@ -2,16 +2,222 @@
   "meta": {
     "command": "task kb-judge",
     "model": "openai/gpt-oss-120b",
-    "prompt_version": "kb_judge_v1-cb9007245df2",
+    "prompt_version": "kb_judge_v1-ca51480b9c65",
     "batch_size": 10,
-    "api": "0 requests, 0 tokens"
+    "kb_sha256": "ee5593f1de8dcd000377a57b7bcb9d52115c6636f438b83fffad90b539dd141f",
+    "api": "1 requests, 3214 tokens"
   },
   "summary": {
     "chunks": 306,
     "judged": 306,
-    "not_one_topic": 0,
-    "contradiction": 0,
-    "flagged": [],
+    "not_one_topic": 3,
+    "contradiction": 31,
+    "flagged": [
+      {
+        "chunk_id": "card_order-011",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States spare cards cost \u00a35 each, but spare cards are free to order."
+      },
+      {
+        "chunk_id": "card_order-016",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions a new shipping fee for address correction, which is not in fact sheet"
+      },
+      {
+        "chunk_id": "card_order-023",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrectly states card\u2011payment fees also apply to debit\u2011card top\u2011ups"
+      },
+      {
+        "chunk_id": "card_order-028",
+        "one_topic": false,
+        "contradiction": false,
+        "note": "mixes security/card\u2011freeze topics"
+      },
+      {
+        "chunk_id": "card_payments-011",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrectly links ATM limits and account\u2011balance cap to card payment declines."
+      },
+      {
+        "chunk_id": "card_payments-012",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Suggests ATM withdrawal limits can cause card payment failures, which is inaccurate."
+      },
+      {
+        "chunk_id": "card_payments-023",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrectly states a 0.5% exchange fee applies to card payments; that fee only applies to in\u2011app exchanges."
+      },
+      {
+        "chunk_id": "card_problems-008",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrectly states weekend markup applies to ATM withdrawals"
+      },
+      {
+        "chunk_id": "card_problems-011",
+        "one_topic": false,
+        "contradiction": false,
+        "note": "Mixes card replacement (CARD_ORDER) with CARD_PROBLEMS"
+      },
+      {
+        "chunk_id": "card_problems-016",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrect claim that weekend markup or limit breaches can block contactless"
+      },
+      {
+        "chunk_id": "card_problems-019",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Applies in\u2011app exchange fee (0.5%) to virtual card payments, which is incorrect"
+      },
+      {
+        "chunk_id": "fees_exchange-005",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrectly states weekend markup applies based on settlement date rather than payment date."
+      },
+      {
+        "chunk_id": "fees_exchange-006",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Claims markup depends on settlement day, contradicting fact that it depends on the day of payment."
+      },
+      {
+        "chunk_id": "fees_exchange-011",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions 1% weekend markup on in\u2011app currency exchanges, which does not exist."
+      },
+      {
+        "chunk_id": "fees_exchange-012",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Applies weekend markup to exchange charges, contradicting that markup is card\u2011payment only."
+      },
+      {
+        "chunk_id": "fees_exchange-013",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States a 1% weekend markup on app exchanges, which is inaccurate."
+      },
+      {
+        "chunk_id": "fees_exchange-025",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrectly states a 1% weekend markup for in\u2011app exchanges (weekend markup applies only to card payments)."
+      },
+      {
+        "chunk_id": "fees_exchange-026",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Claims a 1% weekend markup on in\u2011app exchanges, which contradicts the fact sheet."
+      },
+      {
+        "chunk_id": "fees_exchange-027",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions a 1% weekend markup for currency exchanges, which is not part of the fee structure."
+      },
+      {
+        "chunk_id": "fees_exchange-029",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States a 1% weekend markup on exchanges, which is only for card payments."
+      },
+      {
+        "chunk_id": "fees_exchange-031",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Describes a 1% weekend markup for exchanges, contradicting the fact sheet."
+      },
+      {
+        "chunk_id": "identity-007",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States unverified accounts have lower balance/top\u2011up limits not mentioned in fact sheet"
+      },
+      {
+        "chunk_id": "refunds-001",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrectly states a 1% weekend markup applies to refunds, which contradicts fact sheet."
+      },
+      {
+        "chunk_id": "refunds-002",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Claims a 1% weekend markup on refund conversions, which is not true per fact sheet."
+      },
+      {
+        "chunk_id": "security-008",
+        "one_topic": false,
+        "contradiction": false,
+        "note": "Mixes pending\u2011payment information (CARD_PAYMENTS) with security content"
+      },
+      {
+        "chunk_id": "security-014",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Claims virtual/disposable cards are automatically disabled when the account is frozen, which is not stated in the fact sheet."
+      },
+      {
+        "chunk_id": "top_up-022",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States a fee change for cash top\u2011ups over \u00a31,000/month, contradicting the flat \u00a31 fee in the fact sheet."
+      },
+      {
+        "chunk_id": "transfers-025",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Incorrectly states a weekend markup applies to incoming transfers"
+      },
+      {
+        "chunk_id": "transfers-027",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions a weekend markup on incoming transfers, which does not exist"
+      },
+      {
+        "chunk_id": "transfers-037",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "States UK transfers may take up to a day, contradicting fact sheet which says up to 2 hours."
+      },
+      {
+        "chunk_id": "transfers-038",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Mentions a possible 14\u2011day hold by the recipient bank, which is not in the fact sheet"
+      },
+      {
+        "chunk_id": "transfers-039",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Specifies a \u00a310,000 daily transfer limit for SEPA transfers, which is not defined in the fact sheet"
+      },
+      {
+        "chunk_id": "transfers-041",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "References QR\u2011code payments for UK transfers, a feature not mentioned in the fact sheet"
+      },
+      {
+        "chunk_id": "transfers-043",
+        "one_topic": true,
+        "contradiction": true,
+        "note": "Introduces a \u00a35,000 daily cap for SWIFT transfers, which is not in the fact sheet"
+      }
+    ],
     "unanswered": []
   }
 }
