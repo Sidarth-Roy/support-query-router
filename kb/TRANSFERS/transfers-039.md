@@ -2,10 +2,8 @@
 id: transfers-039
 topic: TRANSFERS
 title: Fees and limits for sending transfers
-version: 1
+version: 2
 ---
-Sending money within the UK is free, regardless of the amount. For SEPA transfers there is also no fee, but you must stay within your daily transfer limit of £10,000. If you need to move larger sums, you may have to split the payment or contact support for a temporary increase. International SWIFT transfers cost a flat £3 fee per transaction and are subject to the same daily limit.
+Sending money within the UK is free, regardless of the amount. SEPA transfers are also free. International SWIFT transfers cost a flat £3 fee per transaction. All fees are displayed in the transfer preview before you confirm the payment, so there are no surprises.
 
-Your overall account balance cannot exceed £50,000, so any transfer that would push you above that ceiling will be blocked. Auto-top-up can help keep your balance topped up, but it starts at £10 and cannot be used to exceed the maximum limit. If you attempt to send more than the daily limit, the app will show an error and suggest a later time or a split payment. All fees are displayed in the transfer preview before you confirm the payment.
-
-Keep an eye on your available limit in the Settings > Limits page to avoid surprises.
+You can send up to your available balance in a single transfer. If the amount is more than you have, the app shows an error before you confirm, and you can top up first or send a smaller amount. Your account balance can be at most £50,000, but that cap only matters for money coming in: sending money out lowers your balance, so it never runs into the cap. UK transfers usually arrive instantly, SEPA transfers in 1 working day and SWIFT transfers in 1-5 working days. A pending transfer can be cancelled until it is sent.

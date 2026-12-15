@@ -2,9 +2,10 @@
   "meta": {
     "command": "task kb-judge",
     "model": "openai/gpt-oss-120b",
-    "prompt_version": "kb_judge_v1-cb9007245df2",
+    "prompt_version": "kb_judge_v1-ca51480b9c65",
     "batch_size": 10,
-    "api": "0 requests, 0 tokens"
+    "kb_sha256": "08059f24e4091d29198df16d6f8cae92e28d5c46112ebf345a2902fe928dd77b",
+    "api": "1 requests, 1978 tokens"
   },
   "summary": {
     "chunks": 306,

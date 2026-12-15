@@ -2,6 +2,6 @@
 id: card_order-028
 topic: CARD_ORDER
 title: Troubleshooting disposable virtual card issues
-version: 1
+version: 2
 ---
-If a payment with your disposable virtual card is declined, first check that you have sufficient funds in your Northwind Bank account and that the card hasn't already been used for a previous transaction. Remember the card number changes after each successful payment, so a reused number will be rejected. If the merchant reports a "card not supported" error, verify that they accept Visa debit cards. Should the problem persist, try refreshing the card in the app to generate a new set of details. You can also freeze the card temporarily in the app and unfreeze it to reset the session. If none of these steps work, contact our 24/7 support chat for further assistance.
+A disposable virtual card is free and ready instantly in the app, and its number renews after each payment. That is the most common reason a payment fails: if a merchant saved the old number (for example, for a subscription or a second charge), that number is rejected. Use a standard virtual card or your physical card for recurring payments instead. If a payment with a fresh disposable number is declined, check that you have enough funds in your Northwind Bank account. If the merchant reports a "card not supported" error, check that they accept Visa debit cards. Should the problem persist, open the card in the app to see its current details, or create a new disposable card. If none of these steps work, contact our 24/7 support chat for further assistance.

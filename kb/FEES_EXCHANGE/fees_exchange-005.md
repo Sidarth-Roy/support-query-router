@@ -2,8 +2,8 @@
 id: fees_exchange-005
 topic: FEES_EXCHANGE
 title: Why was I charged a different exchange rate on my card payment?
-version: 1
+version: 2
 ---
-When you make a card payment in a currency other than GBP, Northwind Bank uses the interbank rate for the conversion. However, if the transaction occurs on a weekend, a 1% exchange markup is added to cover market closure. This markup is applied to the whole amount before the transaction is settled, which can make the final rate look higher than what you saw on the day of the purchase. The rate you see in the app is the rate that will be used at settlement time, not the rate at the moment you authorized the payment. If the merchant processes the payment after the weekend, the markup will be applied even though you made the purchase on a weekday. The same rule applies to any currency conversion performed by the card, whether it's a physical or virtual card.
+When you make a card payment in a currency other than GBP, Northwind Bank converts it at the interbank rate. On weekdays there is no fee. If you pay on a Saturday or Sunday, a 1% exchange markup is added. What counts is the day you pay, by UK time, not the day the payment settles: a purchase made on a Sunday carries the markup even if it settles on Tuesday, and a purchase made on a Friday doesn't, even if it settles over the weekend. The same rule applies to physical and virtual cards.
 
-If you notice a discrepancy, check the date and time of the settlement in your transaction history. The rate shown there reflects any weekend markup that was applied. The markup is only applied on weekends; weekdays have no exchange fee.
+Your final amount can still differ from what you saw at checkout. A pending payment settles within 1-7 days, and the interbank rate moves in that time. If the merchant offered to charge you in GBP and you accepted, the rate is the merchant's, not ours. To check, open the payment in your transaction history: it shows the rate used and any weekend markup.
