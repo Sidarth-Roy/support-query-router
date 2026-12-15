@@ -47,12 +47,12 @@ leaves open. 0 flags means "no contradiction found by one model", not a verified
 
 History: the first run flagged 36 of 306 chunks (`reports/data/kb_judge_v1-initial.json`,
 commit d52619d). Review then found more problems, and the rules used to fix them were written
-into the fact sheet (decision 0019). In all, 50 chunks were edited by hand (now `version: 2`). The committed
-`reports/data/kb_judge_v1.md` (0 flagged) was judged against the fact sheet before those rules
-were added; a full re-run against the current fact sheet is pending the free tier's daily
-request quota.
+into the fact sheet (decision 0019), and 50 chunks were edited by hand. A full re-run on that
+explicit fact sheet flagged 34 more (issue #47); all were fixed by hand, 7 questions reworded, and
+the committed `reports/data/kb_judge_v1.md` now shows 0 flagged. Edited chunks have `version`
+above 1.
 
-Gold questions (R7.4a deviation): 26 questions in `kb/questions.jsonl` were reworded by hand
+Gold questions (R7.4a deviation): 33 questions (26, then 7) in `kb/questions.jsonl` were reworded by hand
 where a chunk edit moved their answer, before any retrieval eval. From the first retrieval eval
 on, `kb/` and `kb/questions.jsonl` are frozen; a later change needs a new eval baseline.
 
