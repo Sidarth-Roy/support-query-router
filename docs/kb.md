@@ -52,6 +52,13 @@ explicit fact sheet flagged 34 more (issue #47). All were fixed by hand, and 12 
 reworded. Code review then found a false negative the judge missed: fees_exchange-023 tied the
 weekend markup to the settlement day. It was fixed too, and the committed
 `reports/data/kb_judge_v1.md` now shows 0 flagged. Edited chunks have `version` above 1.
+A second review made the over-limit fee wording consistent across fees_exchange-010/011/026/027
+(issue #65).
+
+Known limit: the judge only checks for contradictions, so chunks still contain small everyday
+details that are not in the fact sheet but do not contradict it (screen names, "UK and SEPA
+transfers are free"). They are accepted for a fictional bank; a fact that matters for an answer
+belongs in the fact sheet first.
 
 Gold questions (R7.4a deviation): 38 questions (26, then 12) in `kb/questions.jsonl` were reworded by hand
 where a chunk edit moved their answer, before any retrieval eval. From the first retrieval eval
