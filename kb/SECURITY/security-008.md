@@ -1,7 +1,7 @@
 ---
 id: security-008
 topic: SECURITY
-title: Understanding pending card payments and dispute windows after a security breach
-version: 1
+title: Reporting a payment you did not make and the dispute window
+version: 2
 ---
-If a fraudulent transaction appears, it will first show as *pending* in your app. Pending payments settle within 1-7 days, but merchants can hold the funds for up to 14 days. You have 120 days from the date of the transaction to open a dispute. To start a dispute, open the transaction details, tap **Report a problem**, and select **Unauthorised transaction**. The bank will investigate while the payment is still pending or even after it settles. If the merchant releases the hold early, you'll still see the amount deducted, but the dispute process will continue. Keep an eye on the pending status; once it becomes a completed payment, the dispute still proceeds, but the timeline remains the same. No extra fees are charged for filing disputes.
+If you see a card payment you didn't make, act straight away. First, freeze your card in the app so no further payments can go through. Then open the transaction details, tap **Report a problem** and select **Unauthorised transaction**. You can report a payment while it is still pending; you don't need to wait for it to settle, and you can't cancel a pending card payment yourself. You have 120 days from the date of the payment to open a dispute. The bank investigates and keeps you updated in the 24/7 support chat, and filing a dispute is free. If you think your card details were stolen, order a replacement card (GBP 5, express GBP 10) and use a free virtual card in the meantime. Northwind Bank never asks for your full PIN or passcode, so don't share them with anyone who contacts you claiming to be from the bank.

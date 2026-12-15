@@ -153,7 +153,7 @@
 {"chunk_id": "card_order-023", "topic": "CARD_ORDER", "question": "Are there any fees for using disposable virtual cards?"}
 {"chunk_id": "card_order-023", "topic": "CARD_ORDER", "question": "Do I get charged extra when I buy overseas with a disposable card?"}
 {"chunk_id": "card_order-023", "topic": "CARD_ORDER", "question": "Is there a weekend markup on disposable card purchases?"}
-{"chunk_id": "card_order-023", "topic": "CARD_ORDER", "question": "How does the free monthly exchange allowance work for disposable cards?"}
+{"chunk_id": "card_order-023", "topic": "CARD_ORDER", "question": "Does the free monthly exchange allowance apply to disposable card payments?"}
 {"chunk_id": "card_order-024", "topic": "CARD_ORDER", "question": "Why was my disposable card declined?"}
 {"chunk_id": "card_order-024", "topic": "CARD_ORDER", "question": "Can I use the same disposable card for two payments?"}
 {"chunk_id": "card_order-024", "topic": "CARD_ORDER", "question": "What do I do if I hit the disposable card limit?"}
@@ -648,7 +648,7 @@
 {"chunk_id": "fees_exchange-026", "topic": "FEES_EXCHANGE", "question": "Is the exchange instant or does it take a day?"}
 {"chunk_id": "fees_exchange-027", "topic": "FEES_EXCHANGE", "question": "Do I get charged for exchanging money?"}
 {"chunk_id": "fees_exchange-027", "topic": "FEES_EXCHANGE", "question": "What's the fee after I use my free exchange limit?"}
-{"chunk_id": "fees_exchange-027", "topic": "FEES_EXCHANGE", "question": "Why is there a weekend fee on currency exchanges?"}
+{"chunk_id": "fees_exchange-027", "topic": "FEES_EXCHANGE", "question": "Is there a weekend fee on currency exchanges?"}
 {"chunk_id": "fees_exchange-027", "topic": "FEES_EXCHANGE", "question": "How much will I pay to convert pounds to dollars?"}
 {"chunk_id": "fees_exchange-028", "topic": "FEES_EXCHANGE", "question": "Why did my currency exchange get rejected?"}
 {"chunk_id": "fees_exchange-028", "topic": "FEES_EXCHANGE", "question": "What can cause a conversion to be delayed?"}
@@ -690,9 +690,9 @@
 {"chunk_id": "identity-006", "topic": "IDENTITY", "question": "Why haven't I gotten a verification email yet?"}
 {"chunk_id": "identity-006", "topic": "IDENTITY", "question": "How long does identity verification take?"}
 {"chunk_id": "identity-006", "topic": "IDENTITY", "question": "Can I speed up the verification process?"}
-{"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Why can't I top up more than a thousand pounds?"}
+{"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Why was I asked for proof of funds after a large deposit?"}
 {"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Do I have to pay to verify my identity?"}
-{"chunk_id": "identity-007", "topic": "IDENTITY", "question": "What limits change after I'm verified?"}
+{"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Are there separate limits for unverified accounts?"}
 {"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Are there any fees for identity checks?"}
 {"chunk_id": "identity-008", "topic": "IDENTITY", "question": "Why did my identity check get rejected?"}
 {"chunk_id": "identity-008", "topic": "IDENTITY", "question": "I'm stuck on the verification screen, what do I do?"}
@@ -830,7 +830,7 @@
 {"chunk_id": "security-007", "topic": "SECURITY", "question": "How do I report a fraudulent transaction?"}
 {"chunk_id": "security-007", "topic": "SECURITY", "question": "Can I get a new card if my card was compromised?"}
 {"chunk_id": "security-007", "topic": "SECURITY", "question": "My card was used without my permission, how do I block it?"}
-{"chunk_id": "security-008", "topic": "SECURITY", "question": "I see a payment I didn't make, why is it still pending?"}
+{"chunk_id": "security-008", "topic": "SECURITY", "question": "I see a pending payment I didn't make, what should I do?"}
 {"chunk_id": "security-008", "topic": "SECURITY", "question": "How long do I have to dispute a fraudulent card charge?"}
 {"chunk_id": "security-008", "topic": "SECURITY", "question": "What's the process for reporting an unauthorised transaction?"}
 {"chunk_id": "security-008", "topic": "SECURITY", "question": "Can I cancel a pending payment that looks suspicious?"}
@@ -1204,7 +1204,7 @@
 {"chunk_id": "transfers-038", "topic": "TRANSFERS", "question": "Do weekends affect how fast money arrives?"}
 {"chunk_id": "transfers-039", "topic": "TRANSFERS", "question": "Are there any charges for sending money to another UK account?"}
 {"chunk_id": "transfers-039", "topic": "TRANSFERS", "question": "What's the fee for an overseas transfer?"}
-{"chunk_id": "transfers-039", "topic": "TRANSFERS", "question": "How much can I transfer in a day?"}
+{"chunk_id": "transfers-039", "topic": "TRANSFERS", "question": "How much can I send in one transfer?"}
 {"chunk_id": "transfers-039", "topic": "TRANSFERS", "question": "Can I exceed my £50,000 account balance by sending money out?"}
 {"chunk_id": "transfers-040", "topic": "TRANSFERS", "question": "My transfer says completed but they still don't have the money - what do I do?"}
 {"chunk_id": "transfers-040", "topic": "TRANSFERS", "question": "Could a typo in the account number stop the payment?"}
@@ -1218,7 +1218,7 @@
 {"chunk_id": "transfers-042", "topic": "TRANSFERS", "question": "How long do SEPA payments usually take?"}
 {"chunk_id": "transfers-042", "topic": "TRANSFERS", "question": "What's the delivery time for an overseas transfer?"}
 {"chunk_id": "transfers-042", "topic": "TRANSFERS", "question": "Do transfers take longer on weekends?"}
-{"chunk_id": "transfers-043", "topic": "TRANSFERS", "question": "What's the daily limit for sending money?"}
+{"chunk_id": "transfers-043", "topic": "TRANSFERS", "question": "How much money can I send at once?"}
 {"chunk_id": "transfers-043", "topic": "TRANSFERS", "question": "Do I have to pay anything for international transfers?"}
 {"chunk_id": "transfers-043", "topic": "TRANSFERS", "question": "My transfer keeps failing - what can I do?"}
 {"chunk_id": "transfers-043", "topic": "TRANSFERS", "question": "Why is my transfer still pending after a day?"}

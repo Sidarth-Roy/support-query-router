@@ -2,6 +2,6 @@
 id: card_payments-011
 topic: CARD_PAYMENTS
 title: Are there any fees or limits that cause card declines?
-version: 1
+version: 2
 ---
-Card payments are free on weekdays in any currency, but weekends carry a 1% exchange markup. If the total amount plus markup exceeds your free-exchange allowance (GBP 1,000 per month), the extra 0.5% fee applies and could push the transaction over your available balance, leading to a decline. Additionally, you have a daily ATM limit of GBP 500 and a free-withdrawal limit of GBP 200 per month; exceeding these may trigger a 2% fee that could affect card payments if the merchant attempts a cash-back transaction. Lastly, the maximum account balance is GBP 50,000 - if a top-up or transfer would push you over this limit, the card may be blocked until you reduce the balance.
+Card payments are free in any currency on weekdays. A foreign-currency card payment made on a Saturday or Sunday (UK time) carries a 1% exchange markup, so check that your balance covers the amount plus the markup; if it doesn't, the payment is declined. The markup itself never blocks a card. Other common reasons for a decline are a card frozen in the app, a PIN blocked after 3 wrong tries (unblock it at any ATM or in the app), or earlier pending payments that reduce your available balance until they settle, usually within 1-7 days (a merchant may hold funds up to 14 days). Some limits don't affect card payments at all: the £1,000 monthly allowance and 0.5% fee are for in-app exchanges only, and the daily ATM limit of GBP 500 applies to cash withdrawals only. If none of these explain the decline, contact our 24/7 support chat.
