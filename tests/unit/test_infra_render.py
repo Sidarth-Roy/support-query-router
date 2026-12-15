@@ -13,7 +13,7 @@ BLUEPRINT = yaml.safe_load((ROOT / "render.yaml").read_text(encoding="utf-8"))
 WORKFLOWS = ROOT / ".github" / "workflows"
 DEPLOY = (WORKFLOWS / "deploy.yml").read_text(encoding="utf-8")
 ROLLBACK = (WORKFLOWS / "rollback.yml").read_text(encoding="utf-8")
-SECRETS = {"API_KEY", "GROQ_API_KEY", "QDRANT_URL", "QDRANT_API_KEY"}
+SECRETS = {"API_KEY", "GROQ_API_KEY"}  # no QDRANT_*: the index is in process (decision 0023)
 IMAGE = "ghcr.io/sidarth-roy/support-query-router-api"
 
 
