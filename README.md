@@ -5,20 +5,50 @@
 
 Routes retail-bank support questions (Banking77) to one of 11 topics, or `OUT_OF_SCOPE`, before RAG retrieval. Search is filtered to the topic only when the classifier is confident; otherwise it searches everything. Three classifiers (logreg on embeddings, int8 ONNX DistilBERT, Groq LLM) sit behind one FastAPI service. Free tiers only.
 
-## Results so far
+## Results
 
-logreg v3 on Banking77 + CLINC150 out-of-scope. Source: [reports/eval/logreg-v3.md](reports/eval/logreg-v3.md), eval run `b8717f4d0117470fa72f19455a5bd0d3` (local MLflow).
-Details: [model card](docs/model-cards/logreg.md) · [learning notes](docs/learning.md). Other classifiers: [DistilBERT](docs/model-cards/distilbert.md), [LLM](docs/model-cards/llm.md).
+All numbers come from committed reports, each written by one command and logged to local MLflow.
+Test splits were never used for training, tuning, calibration or thresholds.
+Model cards: [logreg](docs/model-cards/logreg.md) · [DistilBERT](docs/model-cards/distilbert.md) · [LLM](docs/model-cards/llm.md) · [learning notes](docs/learning.md).
 
-| SPEC 10.1 target | v3 [95% CI] | |
+### Classifiers (Banking77 test + CLINC150 out-of-scope, 95% CIs)
+
+| SPEC 10.1 target | logreg v3 (served) | DistilBERT int8 | LLM (25% sample) |
+|---|---|---|---|
+| Macro F1 >= 0.80 | **0.948** [0.940, 0.956] | 0.939 [0.930, 0.947] | 0.940 [0.923, 0.954] |
+| ECE after calibration <= 0.05 | 0.008 | 0.007 | 0.032 |
+| Routed precision >= 0.97 | 0.967 (not met) | **0.975** [0.970, 0.981] | none routed |
+| Fallback rate <= 20% | 8.2% | 8.9% | 100% |
+| Out-of-scope sent to fallback >= 80% | 96.9% | 99.5% | 100% |
+| Report | [logreg-v3](reports/eval/logreg-v3.md) | [distilbert-v1](reports/eval/distilbert-v1.md) | [llm-v1](reports/eval/llm-v1.md) |
+| Eval run | `b8717f4d0117…` | `8f0aef451d31…` | `9ad9ee3787ff…` |
+
+- **logreg stays the served model.** DistilBERT does not beat it by the +0.03 macro F1 SPEC
+  asks for (it is 0.010 lower; the CIs overlap) and would not fit beside it in the free
+  server's memory ([model card](docs/model-cards/distilbert.md), decision 0024). It is the
+  safer router: it is the only model that meets the routed-precision target.
+- **The LLM always falls back.** Its self-reported confidence could not reach 0.97 routed
+  precision on dev, so its threshold is unqualified (R6.5). On the same 769 sampled rows logreg
+  scores 0.960 macro F1.
+- Train and test share a distribution, so real traffic will likely score lower.
+
+### Retrieval: does routing help search? (headline result)
+
+Recall@5 on 1,224 knowledge-base questions (306 chunks), cluster-bootstrap CIs.
+Source: [retrieval-v1](reports/eval/retrieval-v1.md), MLflow run `4d80538402f04d7b9d925fecc575b4f2`.
+
+| Search strategy | Recall@5 | Change vs no filter |
 |---|---|---|
-| Macro F1 >= 0.80 | 0.948 [0.940, 0.956] | met |
-| ECE after calibration <= 0.05 | 0.008 [0.006, 0.017] | met |
-| Routed precision >= 0.97 | 0.967 [0.960, 0.974] | **not met** |
-| Fallback rate <= 20% | 8.2% | met |
-| Out-of-scope sent to fallback >= 80% | 96.9% | met |
+| No topic filter | 0.754 [0.723, 0.782] | - |
+| Filter by the correct topic (ceiling) | 0.846 [0.818, 0.872] | +0.092 |
+| logreg routing with fallback (served) | 0.690 [0.659, 0.720] | -0.064 |
+| logreg routing, no fallback | 0.622 [0.590, 0.654] | -0.132 |
 
-Train and test share a distribution, so real traffic will likely score lower. DistilBERT meets the routed-precision target but is not served (memory); the LLM never routes (unqualified threshold). Details in their model cards.
+**Routing lowers recall here.** A correct filter would add 9 points, but logreg picks the
+knowledge base's topic for only 74.5% of these questions: they were written in the knowledge
+base's style, and many cross Banking77's topic boundaries. A wrong filter hides the right
+article completely, and fallback halves that damage. SPEC's target is defined on real customer
+questions (`realworld_test`), which needs relevance labels that are not built yet (R7.4b).
 
 ## Local quickstart
 
