@@ -61,13 +61,15 @@ Needs [uv](https://docs.astral.sh/uv/), [Task](https://taskfile.dev) and Docker.
 
 ```bash
 task install                          # 1. exact locked dependencies
-cp .env.example .env                  # 2. then fill in your own keys
-task repro && task train              # 3. data (DVC) and the logreg model (local MLflow)
-task up                               # 4. API + Qdrant in Docker, waits until healthy
-curl http://127.0.0.1:8000/healthz    # 5. {"status":"ok"}
+cp .env.example .env                  # 2. then set API_KEY (Groq/Gemini keys only for the LLM)
+task repro && task train              # 3. public datasets (no account needed) and the logreg model
+task export                           # 4. copy the trained model to models/serving/
+task up                               # 5. API + Qdrant in Docker, waits until healthy
+task index                            # 6. load kb/ into the local Qdrant (once, and after editing kb/)
+curl http://127.0.0.1:8000/readyz     # 7. {"status":"ready"}
 ```
 
-`task down` stops the stack. Without Docker: `uv run uvicorn support_query_router.serving.app:app --port 8000`. Checks: `task all` (lint, types, tests). Commit hooks: run `uv run pre-commit install` once. How this setup works: [learning notes](docs/learning.md).
+`task down` stops the stack. Without Docker: `uv run uvicorn support_query_router.serving.app:app --port 8000`. A fresh clone with no `.env` or model already answers `/healthz`; `/readyz` and `/v1/*` return 503 until steps 4 and 6. Checks: `task all` (lint, types, tests). Commit hooks: run `uv run pre-commit install` once. How this setup works: [learning notes](docs/learning.md).
 
 ## Run the API
 
