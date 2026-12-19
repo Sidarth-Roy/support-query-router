@@ -2,7 +2,7 @@
 
 One-off steps only the repo owner can do.
 
-1. **Accounts** (free, no card): Groq, Google AI Studio (Gemini), Kaggle, Render, Qdrant Cloud. See [costs](#costs) below.
+1. **Accounts** (free, no card): Groq, Google AI Studio (Gemini), Kaggle, Render. No Qdrant Cloud: it asks for a card (decision 0023). See [costs](#costs) below.
 2. **Keys.** Copy `.env.example` to `.env` (git-ignored) and fill in the values. Add the same names as GitHub secrets when a workflow needs them. Never paste a key into a chat, issue or commit.
 3. **Kaggle.** Save the API token as `%USERPROFILE%\.kaggle\access_token`.
 4. **Protect `main`.** Ruleset: require a PR, passing checks and linear history; block force pushes. Allow squash merge only.
@@ -28,7 +28,7 @@ Free plan only: stop if Render asks for a card. Guides: [Blueprints](https://ren
 2. **Pin the first image.** Put that image's full SHA tag in both `image.url` lines of `render.yaml` (one small PR). Render checks the image exists when the service is created.
 3. **Connect.** In Render, connect your GitHub account (only this repo is needed).
 4. **Blueprint.** New > Blueprint, pick this repo. Render reads `render.yaml` and creates `support-query-router-staging` and `support-query-router-prod`.
-5. **Secrets.** Render asks once for the `sync: false` values of each service: `API_KEY`, `GROQ_API_KEY`, `QDRANT_URL`, `QDRANT_API_KEY`. Use a different `API_KEY` per service. Later Blueprint syncs never change them; edit them in the service's Environment page.
+5. **Secrets.** Render asks once for the `sync: false` values of each service: `API_KEY` and `GROQ_API_KEY`. There is no `QDRANT_*` value: the API builds the KB index in process (decision 0023; Qdrant Cloud needs a card). Use a different `API_KEY` per service. Later Blueprint syncs never change them; edit them in the service's Environment page.
 6. **Deploy hooks.** For each service, copy Settings > Deploy Hook into the secret `RENDER_DEPLOY_HOOK` of the matching GitHub environment (`staging` or `production`). Store it as an environment secret only, never a repository secret, and keep the environment rules: `staging` deploys only from `main`; `production` only from `support-query-router-v*` tags, with you as required reviewer. These rules are what stop a modified workflow on another branch from reading the hook. The hook URL is a secret: regenerate it in Render if it leaks.
 7. **Staging** then deploys itself after each green `image.yml` run on `main` (workflow `deploy`).
 8. **Production.** Merging a release PR makes release-please start the `deploy` workflow for the new tag (a tag made with the default token would not trigger it). Approve the `production` environment in the run. To redeploy a release by hand: `gh workflow run deploy.yml --ref support-query-router-vX.Y.Z`.
@@ -48,7 +48,7 @@ Target: **$0 a month, no service that needs a credit card** (SPEC N4). Limits ch
 |---|---|---|
 | GitHub (public repo) | Code, Actions CI, GHCR images, CodeQL, Dependabot | Free for public repos |
 | Render free web service | API hosting (deploy phase) | 512 MB RAM, 0.1 CPU; sleeps after 15 min idle, about 1 min to wake; 750 instance-hours a month |
-| Qdrant Cloud free cluster | Vector store for the live demo (local Qdrant in Compose otherwise) | 1 GB RAM, 0.5 vCPU, 4 GB disk; suspended after 1 week of inactivity, deleted after 4 weeks. A weekly keep-alive job and a rebuild-index script are planned |
+| Qdrant (no cloud) | Vector store: local Qdrant in Compose; in process (qdrant-client local mode) on Render | Free; Qdrant Cloud is not used because it asks for a card (decision 0023) |
 | Groq free tier | LLM classifier and jury | Per-model rate limits (requests and tokens per minute and per day), shown in the Groq console |
 | Google AI Studio (Gemini API) free tier | Second jury model | Per-model rate limits (requests per minute and per day), shown in AI Studio |
 | Kaggle Notebooks | GPU fine-tuning of DistilBERT | Weekly GPU quota |
@@ -60,6 +60,5 @@ Everything else runs locally: MLflow (SQLite), DVC cache, Docker Compose (API, Q
 | Service | Fallback |
 |---|---|
 | Render | Run locally and record the demo |
-| Qdrant Cloud | Index baked into the image |
 | Groq | Gemini API |
 | Kaggle | Colab, or CPU training on a subset |

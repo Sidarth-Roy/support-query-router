@@ -1,5 +1,7 @@
-"""POST /v1/classify with a tiny fitted logreg and a keyword embedder (no real model)."""
+"""POST /v1/classify and /v1/search with a tiny fitted logreg, a keyword embedder (no real
+model) and an in-process index over two KB chunks."""
 
+import dataclasses
 import json
 from collections.abc import Sequence
 from pathlib import Path
@@ -8,13 +10,17 @@ from typing import Any
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
+from qdrant_client import QdrantClient
+from qdrant_client import models as qmodels
 from sklearn.linear_model import LogisticRegression
 
 from support_query_router.evaluation.thresholds import write_threshold_entry
 from support_query_router.models.types import Prediction
+from support_query_router.retrieval import index as index_module
 from support_query_router.serving import bundle as bundle_module
 from support_query_router.serving import export
-from support_query_router.serving.app import create_app, load_models
+from support_query_router.serving import kb_index as kb_index_module
+from support_query_router.serving.app import create_app, index_for, load_models
 from support_query_router.serving.bundle import (
     BUNDLE_FILE,
     BundleHashMismatch,
@@ -24,12 +30,24 @@ from support_query_router.serving.bundle import (
     read_bundle,
     write_bundle,
 )
+from support_query_router.serving.kb_index import KbIndex, SavedVectors, load_index, save_vectors
 from support_query_router.serving.settings import Settings
 from support_query_router.training.registry import ResolvedModel
 
 KEY = "test-key"
 URI = "models:/support-router-logreg/7"
 WORDS = ("card", "transfer")
+KB = {
+    "CARD_ORDER/card_order-001.md": ("card_order-001", "CARD_ORDER", "Order a card"),
+    "TRANSFERS/transfers-001.md": ("transfers-001", "TRANSFERS", "Send a transfer"),
+}
+
+pytestmark = pytest.mark.filterwarnings("ignore:Payload indexes have no effect")
+
+
+@pytest.fixture(autouse=True)
+def three_dims(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(index_module, "DIM", 3)  # KeywordEmbedder vectors have 3 dimensions
 
 
 class KeywordEmbedder:
@@ -41,6 +59,27 @@ class KeywordEmbedder:
             hits = [j for j, word in enumerate(WORDS) if word in text.lower()]
             out[i, hits[0] if hits else 2] = 1.0
         return out
+
+
+def write_kb(root: Path) -> Path:
+    for rel, (chunk_id, topic, title) in KB.items():
+        path = root / "kb" / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        meta = f"id: {chunk_id}\ntopic: {topic}\ntitle: {title}\nversion: 1\n"
+        path.write_text(f"---\n{meta}---\nAbout {title.lower()}.\n", encoding="utf-8")
+    return root / "kb"
+
+
+def kb_settings(tmp: Path, **overrides: Any) -> Settings:
+    values = {"kb_dir": write_kb(tmp), "kb_vectors": tmp / "none.npz", "qdrant_url": None}
+    values.update(overrides)
+    return Settings(_env_file=None, **values)  # type: ignore[call-arg]
+
+
+def kb_index(tmp: Path) -> KbIndex:
+    index = load_index(kb_settings(tmp), KeywordEmbedder())
+    assert index is not None and index.ready()
+    return index
 
 
 def tiny_model() -> LogisticRegression:
@@ -69,6 +108,9 @@ def write_model_files(
         "model_dir": tmp,
         "thresholds_path": tmp / "thresholds.yaml",
         "rate_limit_per_minute": 100,
+        "kb_dir": write_kb(tmp),
+        "kb_vectors": tmp / "none.npz",
+        "qdrant_url": None,
     }
     return Settings(_env_file=None, **{**values, **overrides})  # type: ignore[call-arg]
 
@@ -78,11 +120,18 @@ def served(tmp: Path, **kwargs: Any) -> ServedModel:
     return load_logreg(settings.model_dir, settings.thresholds_path, KeywordEmbedder())
 
 
-def client(tmp: Path, models: dict[str, ServedModel] | None = None, **overrides: Any) -> TestClient:
+def client(
+    tmp: Path,
+    models: dict[str, ServedModel] | None = None,
+    index: KbIndex | str | None = "build",
+    **overrides: Any,
+) -> TestClient:
     settings = write_model_files(tmp, **overrides)
     if models is None:
         models = {"logreg": served(tmp)}
-    return TestClient(create_app(settings, models))
+    kb = kb_index(tmp) if index == "build" else index
+    assert kb is None or isinstance(kb, KbIndex)
+    return TestClient(create_app(settings, models, kb))
 
 
 def post(c: TestClient, body: Any, key: str | None = KEY, **headers: str) -> Any:
@@ -262,6 +311,8 @@ def test_startup_loads_the_model_files(tmp_path: Path, monkeypatch: pytest.Monke
     with TestClient(create_app(settings)) as c:
         assert c.get("/readyz").status_code == 200
         assert post(c, {"query": "send a transfer"}).json()["topic"] == "TRANSFERS"
+        hits = search(c, {"query": "send a transfer"}).json()["results"]
+    assert [h["chunk_id"] for h in hits] == ["transfers-001"]
 
 
 def test_no_model_file_means_no_models(tmp_path: Path) -> None:
@@ -304,3 +355,232 @@ def test_export_writes_a_loadable_bundle(tmp_path: Path, monkeypatch: pytest.Mon
     data = read_bundle(tmp_path / BUNDLE_FILE)
     assert data["registry_uri"] == URI
     assert data["source_sha256"] == "abc"
+
+
+def search(c: TestClient, body: Any) -> Any:
+    return c.post("/v1/search", json=body, headers={"X-API-Key": KEY})
+
+
+def test_search_routed_query_uses_its_topic_only(tmp_path: Path) -> None:
+    with client(tmp_path) as c:
+        r = search(c, {"query": "I need a new card", "k": 5})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["classification"]["topic"] == "CARD_ORDER"
+    assert body["classification"]["routed"] is True
+    assert body["filter_applied"] is True
+    assert [h["chunk_id"] for h in body["results"]] == ["card_order-001"]
+    hit = body["results"][0]
+    assert (hit["topic"], hit["title"], hit["text"]) == (
+        "CARD_ORDER",
+        "Order a card",
+        "About order a card.",
+    )
+    assert r.headers["X-Request-ID"] == body["classification"]["request_id"]
+
+
+@pytest.mark.parametrize(
+    ("query", "threshold", "qualified"),
+    [
+        ("what is the weather", 0.4, True),  # predicts OUT_OF_SCOPE
+        ("I need a new card", 0.999, True),  # confidence below the threshold
+        ("I need a new card", 0.4, False),  # threshold not qualified
+    ],
+    ids=["out_of_scope", "low_confidence", "unqualified"],
+)
+def test_search_unrouted_query_searches_everything(
+    tmp_path: Path, query: str, threshold: float, qualified: bool
+) -> None:
+    model = served(tmp_path)
+    models = {"logreg": ServedModel(model.classifier, "7", threshold, qualified, "h")}
+    with client(tmp_path, models) as c:
+        body = search(c, {"query": query}).json()
+    assert body["classification"]["routed"] is False
+    assert body["filter_applied"] is False
+    assert len(body["results"]) == 2
+
+
+def test_search_429_above_the_rate_limit(tmp_path: Path) -> None:
+    with client(tmp_path, rate_limit_per_minute=2) as c:
+        codes = [search(c, {"query": "card"}).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+
+
+def test_search_classifier_error_is_unfiltered(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    class Broken:
+        def predict(self, texts: Sequence[str]) -> list[Prediction]:
+            if texts != ["warm up"]:
+                raise RuntimeError(texts[0])
+            return []
+
+    with client(tmp_path, {"logreg": ServedModel(Broken(), "7", 0.4, True, "h")}) as c:
+        r = search(c, {"query": "secret card question"})
+        logged = caplog.text
+        classify = post(c, {"query": "secret card question"})
+    assert r.status_code == 200
+    assert r.json()["classification"] is None
+    assert r.json()["filter_applied"] is False
+    assert len(r.json()["results"]) == 2
+    assert "RuntimeError" in logged
+    assert "secret" not in logged
+    assert classify.status_code == 500  # /v1/classify is unchanged
+
+
+def test_search_k_limits_results_and_is_validated(tmp_path: Path) -> None:
+    with client(tmp_path) as c:
+        assert len(search(c, {"query": "weather", "k": 1}).json()["results"]) == 1
+        for bad in (0, 21, "x"):
+            assert search(c, {"query": "weather", "k": bad}).status_code == 422
+        assert search(c, {"query": "weather", "extra": 1}).status_code == 422
+
+
+def test_search_without_a_prediction_is_unfiltered(tmp_path: Path) -> None:
+    models = {"logreg": ServedModel(Counting(None, result=[]), "7", 0.4, True, "h")}
+    with client(tmp_path, models) as c:
+        r = search(c, {"query": "I need a new card"})
+    assert r.status_code == 200
+    assert r.json()["classification"] is None
+    assert r.json()["filter_applied"] is False
+    assert len(r.json()["results"]) == 2
+
+
+def test_search_needs_a_key(tmp_path: Path) -> None:
+    with client(tmp_path) as c:
+        assert c.post("/v1/search", json={"query": "card"}).status_code == 401
+
+
+def test_search_503_and_not_ready_without_an_index(tmp_path: Path) -> None:
+    with client(tmp_path, index=None) as c:
+        assert search(c, {"query": "card"}).status_code == 503
+        assert c.get("/readyz").status_code == 503
+    with client(tmp_path, models={}) as c:
+        assert search(c, {"query": "card"}).status_code == 503
+
+
+def test_not_ready_when_the_collection_is_gone(tmp_path: Path) -> None:
+    kb = kb_index(tmp_path)
+    kb.client.delete_collection(index_module.COLLECTION)
+    with client(tmp_path, index=kb) as c:
+        assert c.get("/readyz").status_code == 503
+
+
+def test_no_kb_files_means_no_index(tmp_path: Path) -> None:
+    settings = Settings(_env_file=None, kb_dir=tmp_path)  # type: ignore[call-arg]
+    assert load_index(settings, KeywordEmbedder()) is None
+
+
+def test_no_logreg_means_no_index(tmp_path: Path) -> None:
+    assert index_for(kb_settings(tmp_path), {}) is None
+
+
+def server_index(tmp: Path, monkeypatch: pytest.MonkeyPatch, server: QdrantClient) -> KbIndex:
+    monkeypatch.setattr(kb_index_module, "QdrantClient", lambda **kwargs: server)
+    kb = load_index(kb_settings(tmp, qdrant_url="http://qdrant:6333"), KeywordEmbedder())
+    assert kb is not None
+    return kb
+
+
+def kb_chunks(kb_dir: Path) -> list[Any]:
+    return [kb_index_module.parse_chunk(p) for p in kb_index_module.chunk_paths(kb_dir)]
+
+
+def test_server_collection_is_ready_only_when_it_matches(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    server = QdrantClient(location=":memory:")
+    kb = server_index(tmp_path, monkeypatch, server)
+    chunks = kb_chunks(tmp_path / "kb")
+    index_module.build_index(server, chunks, KeywordEmbedder())  # as `task index` does
+    assert kb.ready() is True
+
+    edited = [chunks[0], dataclasses.replace(chunks[1], body="Edited.")]
+    index_module.build_index(server, edited, KeywordEmbedder())  # same count, other text
+    assert kb.ready() is False
+
+    other = KeywordEmbedder()
+    other.model_name = "other/model"
+    index_module.build_index(server, chunks, other)
+    assert kb.ready() is False
+
+    server.delete_collection(index_module.COLLECTION)  # built before metadata was stored
+    server.create_collection(
+        index_module.COLLECTION,
+        vectors_config=qmodels.VectorParams(size=3, distance=qmodels.Distance.COSINE),
+    )
+    server.upsert(
+        index_module.COLLECTION,
+        [qmodels.PointStruct(id=index_module.point_id(c.id), vector=[1, 0, 0]) for c in chunks],
+    )
+    assert kb.ready() is False
+
+
+def test_qdrant_url_uses_the_server_collection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    made: dict[str, Any] = {}
+
+    def fake_client(**kwargs: Any) -> QdrantClient:
+        made.update(kwargs)
+        return QdrantClient(location=":memory:")  # empty: nothing is built for a server
+
+    monkeypatch.setattr("support_query_router.serving.kb_index.QdrantClient", fake_client)
+    settings = kb_settings(tmp_path, qdrant_url="http://qdrant:6333", qdrant_api_key="secret")
+    kb = load_index(settings, KeywordEmbedder())
+    assert kb is not None
+    assert made == {"url": "http://qdrant:6333", "api_key": "secret"}
+    assert kb.ready() is False  # `task index` builds the server collection, the API does not
+
+
+@pytest.mark.parametrize("value", ["", "changeme"])
+def test_placeholder_qdrant_url_means_local(tmp_path: Path, value: str) -> None:
+    assert kb_settings(tmp_path, qdrant_url=value).qdrant_url is None
+
+
+class Refusing(KeywordEmbedder):
+    def embed(self, texts: Sequence[str]) -> np.ndarray:
+        raise AssertionError("the KB must come from the saved vectors")
+
+
+def test_saved_vectors_are_used_instead_of_embedding(tmp_path: Path) -> None:
+    kb_dir = write_kb(tmp_path)
+    chunks = [kb_index_module.parse_chunk(p) for p in kb_index_module.chunk_paths(kb_dir)]
+    save_vectors(chunks, KeywordEmbedder(), tmp_path / "v.npz")
+    kb = load_index(kb_settings(tmp_path, kb_vectors=tmp_path / "v.npz"), Refusing())
+    assert kb is not None and kb.ready()
+
+
+def test_saved_vectors_must_match_the_kb_and_the_model(tmp_path: Path) -> None:
+    kb_dir = write_kb(tmp_path)
+    chunks = [kb_index_module.parse_chunk(p) for p in kb_index_module.chunk_paths(kb_dir)]
+    save_vectors(chunks[:1], KeywordEmbedder(), tmp_path / "v.npz")
+    with pytest.raises(ValueError, match="do not match"):
+        load_index(kb_settings(tmp_path, kb_vectors=tmp_path / "v.npz"), KeywordEmbedder())
+    save_vectors(chunks, KeywordEmbedder(), tmp_path / "v.npz")
+    other = KeywordEmbedder()
+    other.model_name = "other/model"
+    with pytest.raises(ValueError, match="KB vectors are from fake/keyword"):
+        load_index(kb_settings(tmp_path, kb_vectors=tmp_path / "v.npz"), other)
+
+
+def test_saved_vectors_for_an_edited_chunk_fail_startup(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    vectors = tmp_path / "v.npz"
+    settings = write_model_files(tmp_path, kb_vectors=vectors)
+    save_vectors(kb_chunks(settings.kb_dir), KeywordEmbedder(), vectors)
+    path = settings.kb_dir / "TRANSFERS" / "transfers-001.md"
+    path.write_text(path.read_text(encoding="utf-8").replace("About", "Edited"), encoding="utf-8")
+    with pytest.raises(ValueError, match="do not match"):
+        load_index(settings, KeywordEmbedder())
+    monkeypatch.setattr(bundle_module, "FastEmbedEmbedder", lambda name: KeywordEmbedder())
+    with pytest.raises(ValueError, match="do not match"), TestClient(create_app(settings)):
+        pass
+
+
+def test_cli_writes_vectors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(kb_index_module, "FastEmbedEmbedder", lambda *a, **k: KeywordEmbedder())
+    out = tmp_path / "out" / "v.npz"
+    assert kb_index_module.main([str(write_kb(tmp_path)), str(out)]) == 0
+    assert SavedVectors(out).vectors.shape == (2, 3)

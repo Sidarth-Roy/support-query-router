@@ -28,6 +28,11 @@ ARG EMBEDDING_MODEL=BAAI/bge-small-en-v1.5
 RUN /app/.venv/bin/python -c "import sys; from fastembed import TextEmbedding; \
 TextEmbedding(sys.argv[1], cache_dir='/app/models/fastembed')" "$EMBEDDING_MODEL"
 
+# Embed the KB once here, so the API only loads the vectors at startup (decision 0023).
+COPY kb ./kb
+RUN /app/.venv/bin/python -m support_query_router.serving.kb_index kb /app/models/kb_vectors.npz \
+    --cache-dir /app/models/fastembed
+
 FROM ${PYTHON_IMAGE} AS runtime
 LABEL org.opencontainers.image.source=https://github.com/Sidarth-Roy/support-query-router
 ENV PATH="/app/.venv/bin:$PATH" \
@@ -36,9 +41,14 @@ ENV PATH="/app/.venv/bin:$PATH" \
     HF_HUB_OFFLINE=1 \
     MODEL_DIR=/app/models/serving \
     THRESHOLDS_PATH=/app/models/serving/thresholds.yaml \
+    KB_DIR=/app/kb \
+    KB_VECTORS=/app/models/serving/kb_vectors.npz \
     PORT=8000
 # Apply Debian security fixes: the pinned base can lag behind (Trivy gate, SPEC N-security).
-RUN apt-get update \
+# APT_DAY (the build date) makes this layer rebuild daily, so a cached layer never hides a fix.
+ARG APT_DAY=unset
+RUN echo "apt refresh: $APT_DAY" \
+    && apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 RUN groupadd --system --gid 10001 app \
@@ -49,6 +59,9 @@ COPY --from=builder --chown=app:app /app/.venv /app/.venv
 COPY --from=builder /app/models/fastembed /app/models/fastembed
 # The [s] and [n] globs make the model file optional (a glob may match nothing).
 COPY configs/thresholds.yaml model[s]/serving/logreg.jso[n] /app/models/serving/
+# The KB chunks and their vectors: without QDRANT_URL the API indexes them in process.
+COPY --from=builder /app/models/kb_vectors.npz /app/models/serving/
+COPY kb /app/kb
 USER 10001:10001
 EXPOSE 8000
 

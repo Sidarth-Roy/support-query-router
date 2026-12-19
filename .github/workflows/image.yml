@@ -62,11 +62,15 @@ jobs:
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
+      - name: Pick the apt refresh day
+        run: echo "APT_DAY=$(date -u +%F)" >> "$GITHUB_ENV"
+
       - name: Build image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: docker/api.Dockerfile
+          build-args: APT_DAY=${{ env.APT_DAY }}
           load: true
           push: false
           tags: ${{ env.IMAGE }}
@@ -97,9 +101,10 @@ jobs:
       - name: Readiness and memory check
         env:
           MODEL_PRESENT: ${{ steps.model.outputs.present }}
+          API_KEY: ci-memory-check  # throwaway, so the check can call /v1/search; not a secret
         run: |
           set -euo pipefail
-          docker run -d --name api -p 8000:8000 "$IMAGE"
+          docker run -d --name api -p 8000:8000 -e API_KEY "$IMAGE"
           trap 'docker logs api || true; docker rm -f api >/dev/null' EXIT
           for _ in $(seq 1 30); do
             if curl -fsS http://localhost:8000/healthz; then ok=1; break; fi
@@ -111,6 +116,15 @@ jobs:
           want=$([ "$MODEL_PRESENT" = "true" ] && echo 200 || echo 503)
           echo "/readyz: $code (want $want)"
           [ "$code" = "$want" ] || { echo "::error::/readyz returned $code, want $want"; exit 1; }
+          # The model and KB index load at startup; one search also runs a query through both,
+          # so the reading below includes them. Without the model there is no index either.
+          if [ "$MODEL_PRESENT" = "true" ]; then
+            curl -fsS -o /dev/null -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' \
+              -d '{"query": "my card has not arrived"}' http://localhost:8000/v1/search
+            echo "/v1/search: 200 (memory includes the model and the KB index)"
+          else
+            echo "no model: memory excludes the model and the KB index"
+          fi
           sleep 2
           usage=$(docker stats --no-stream --format '{{.MemUsage}}' api | awk -F' / ' '{print $1}')
           echo "memory usage: $usage (limit ${MAX_MEM_MB} MB)"
