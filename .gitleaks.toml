@@ -1,9 +1,12 @@
-# Default gitleaks rules, plus one exception: our image tags are 40-character git SHAs,
-# which look like keys to the generic rule.
+# Default gitleaks rules, plus two exceptions for hashes that look like keys to the generic
+# rule: image tags (40-character git SHAs) and "<file>": "<sha256>" lines in reports.
 [extend]
 useDefault = true
 
 [allowlist]
-description = "Image tags in render.yaml are git commit SHAs, not secrets"
+description = "Git SHAs in image tags and sha256 file hashes in reports, not secrets"
 regexTarget = "line"
-regexes = ['''ghcr\.io/sidarth-roy/support-query-router-api:[0-9a-f]{40}''']
+regexes = [
+  '''ghcr\.io/sidarth-roy/support-query-router-api:[0-9a-f]{40}''',
+  '''^\s*"[\w.-]+\.(onnx|json|yaml|parquet)": "[0-9a-f]{64}",?$''',
+]

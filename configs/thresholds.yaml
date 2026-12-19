@@ -47,3 +47,21 @@ llm:
   eval_run_id: 9ad9ee3787ff44c1acf0fdcb083a004d
   data_md5: {data.realworld_dev.md5: 4c9fe1cc8bf75c64df917b1edc227dd2, data.oos_dev.md5: 4fb132c36591bbb35afe5d904dc9e42a}
   sha256: 190c4c5bc013b5b0afe3919677046d9b7adc7e8522d2ac6de7e67d6467021bfd
+encoder:
+  threshold: 0.7620541325608624
+  qualified: true
+  rule: 'SPEC R6.5: smallest t with routed precision >= target for every t'' >= t routing >= min_routed
+    dev rows; else 1.0 (always fall back). Rows predicted OUT_OF_SCOPE are never routed (R4.2, R6.6).'
+  target_precision: 0.97
+  min_routed: 50
+  fitted_on: [realworld_dev, oos_dev]
+  dev_precision: 0.9702467343976778
+  dev_coverage: 0.6977215189873418
+  dev_routed: 1378
+  dev_rows: 1975
+  calibration: {method: sigmoid, slope: 1.083193125727499, intercept: -0.4392949179537491}
+  model_version: distilbert-v1-710573fe
+  model_sha256: 710573fe3c569e3728fc4433f0730133081415b49083130dc7afb40c4d7f92a5
+  eval_run_id: cb4d9041437a4bacae0c2fb902e89574
+  data_md5: {data.realworld_dev.md5: 4c9fe1cc8bf75c64df917b1edc227dd2, data.oos_dev.md5: 4fb132c36591bbb35afe5d904dc9e42a}
+  sha256: 97806b63a97be92aef492898e9684b4ef33807b0fe9a94c4d5fb3e8eaac0d2c8
