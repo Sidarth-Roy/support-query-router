@@ -38,7 +38,7 @@ The routed-precision gain comes from out-of-scope rows: it routes 5 of 998 `oos_
 
 ## Serving
 
-Not loaded by the API. The live API (logreg + KB index, after one search) uses 332 MiB (348 MB) in the CI container check (`image.yml` run `50502532235` on main), against the 450 MB budget (SPEC N2; Render free tier is 512 MB). Loading this model in the same process adds about 85-105 MB (command in PR #62), which would leave little or no headroom. It cannot replace logreg either: `/v1/search` still needs logreg's `bge-small` embeddings, so the encoder would be additive.
+Not loaded by the API. The live API (logreg + KB index, after one search) uses 332 MiB (348 MB) in the CI container check (`image.yml` run `50502532235` on main), against the 450 MB budget (SPEC N2; Render free tier is 512 MB). Loading this model in the same process adds about 85-105 MB (command in PR #76), which would leave little or no headroom. It cannot replace logreg either: `/v1/search` still needs logreg's `bge-small` embeddings, so the encoder would be additive.
 
 ## Limits
 
