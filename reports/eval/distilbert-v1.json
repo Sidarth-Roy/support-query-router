@@ -7,46 +7,112 @@
     "oos_test": 998
   },
   "calibration": {
-    "method": "sigmoid",
+    "method": "isotonic",
     "cv_folds": 5,
     "cv_ece": {
-      "none": 0.01289752244930683,
-      "temperature": 0.01342296057957477,
-      "sigmoid": 0.009858035360688504,
-      "isotonic": 0.01012962111547379
+      "none": 0.01300828553037206,
+      "temperature": 0.01265364433515114,
+      "sigmoid": 0.0114258373122079,
+      "isotonic": 0.011325871679910435
     },
     "params": {
-      "method": "sigmoid",
-      "slope": 1.083193125727499,
-      "intercept": -0.4392949179537491
+      "method": "isotonic",
+      "x": [
+        0.20320945519043732,
+        0.27073798632762597,
+        0.2980804763545567,
+        0.46445369745838644,
+        0.47255320966544556,
+        0.6427992869914624,
+        0.6493971750187296,
+        0.8112861536902402,
+        0.8162840392324442,
+        0.8448192501685347,
+        0.8459711215025935,
+        0.8662874893188117,
+        0.868095878798064,
+        0.9290531096361258,
+        0.9313535790772511,
+        0.9574023547107989,
+        0.9575191874079263,
+        0.970390226703641,
+        0.9705386294092623,
+        0.9746375629660303,
+        0.9746575042398946,
+        0.9780574155367967,
+        0.9780613791986037,
+        0.9807192067318259,
+        0.9807270739411448,
+        0.9832944899643932,
+        0.9833244935106135,
+        0.985328662134785,
+        0.9853418679368304,
+        0.9983491517243573,
+        0.9983533281098615,
+        0.9986295197112943
+      ],
+      "y": [
+        0.0,
+        0.0,
+        0.1875,
+        0.1875,
+        0.5675675675675675,
+        0.5675675675675675,
+        0.5932203389830508,
+        0.5932203389830508,
+        0.7142857142857143,
+        0.7142857142857143,
+        0.7692307692307693,
+        0.7692307692307693,
+        0.8705882352941177,
+        0.8705882352941177,
+        0.9411764705882353,
+        0.9411764705882353,
+        0.9452054794520548,
+        0.9452054794520548,
+        0.9487179487179487,
+        0.9487179487179487,
+        0.9523809523809523,
+        0.9523809523809523,
+        0.9629629629629629,
+        0.9629629629629629,
+        0.9726027397260274,
+        0.9726027397260274,
+        0.9767441860465116,
+        0.9767441860465116,
+        0.9982378854625551,
+        0.9982378854625551,
+        1.0,
+        1.0
+      ]
     },
     "fitted_on": [
       "realworld_dev",
       "oos_dev"
     ],
-    "dev_ece_after_fit": 0.011260733127122445
+    "dev_ece_after_fit": 2.2204460492503132e-17
   },
   "threshold": {
-    "value": 0.7620541325608624,
+    "value": 0.7142857142857143,
     "qualified": true,
     "reason": "R6.5 rule satisfied",
     "target_precision": 0.97,
     "min_routed": 50,
     "dev": {
       "n": 1975,
-      "routed": 1378,
-      "routed_correct": 1337,
-      "precision": 0.9702467343976778,
-      "coverage": 0.6977215189873418,
-      "fallback_rate": 0.3022784810126582
+      "routed": 1381,
+      "routed_correct": 1345,
+      "precision": 0.9739319333816076,
+      "coverage": 0.6992405063291139,
+      "fallback_rate": 0.30075949367088606
     },
     "dev_realworld": {
       "n": 1491,
-      "routed": 1377,
-      "routed_correct": 1337,
-      "precision": 0.9709513435003632,
-      "coverage": 0.9235412474849095,
-      "fallback_rate": 0.07645875251509049
+      "routed": 1380,
+      "routed_correct": 1345,
+      "precision": 0.9746376811594203,
+      "coverage": 0.9255533199195171,
+      "fallback_rate": 0.07444668008048294
     },
     "dev_oos": {
       "n": 484,
@@ -58,19 +124,19 @@
     },
     "dev_best_supported": {
       "n": 1975,
-      "routed": 191,
-      "routed_correct": 191,
-      "precision": 1.0,
-      "coverage": 0.09670886075949367,
-      "fallback_rate": 0.9032911392405063,
-      "threshold": 0.9935914745377193
+      "routed": 836,
+      "routed_correct": 835,
+      "precision": 0.9988038277511961,
+      "coverage": 0.4232911392405063,
+      "fallback_rate": 0.5767088607594937,
+      "threshold": 0.9982378854625551
     },
-    "sha256": "97806b63a97be92aef492898e9684b4ef33807b0fe9a94c4d5fb3e8eaac0d2c8"
+    "sha256": "bfcddd98a6d731045fabab7c3a6de270e5529280cc701714e10ea28a5d05ac25"
   },
   "b77_val": {
     "n": 1492,
-    "accuracy": 0.9550938337801609,
-    "macro_f1": 0.9559690531656798,
+    "accuracy": 0.9544235924932976,
+    "macro_f1": 0.9548817051281246,
     "macro_f1_labels": [
       "ACCOUNT",
       "CARD_ORDER",
@@ -89,9 +155,9 @@
       {
         "topic": "ACCOUNT",
         "support": 80,
-        "precision": 0.9864864864864865,
-        "recall": 0.9125,
-        "f1": 0.948051948051948
+        "precision": 0.9866666666666667,
+        "recall": 0.925,
+        "f1": 0.9548387096774194
       },
       {
         "topic": "CARD_ORDER",
@@ -103,16 +169,16 @@
       {
         "topic": "CARD_PAYMENTS",
         "support": 168,
-        "precision": 0.9585798816568047,
-        "recall": 0.9642857142857143,
-        "f1": 0.9614243323442137
+        "precision": 0.9588235294117647,
+        "recall": 0.9702380952380952,
+        "f1": 0.9644970414201184
       },
       {
         "topic": "CARD_PROBLEMS",
         "support": 45,
         "precision": 1.0,
-        "recall": 0.8222222222222222,
-        "f1": 0.9024390243902439
+        "recall": 0.8,
+        "f1": 0.8888888888888888
       },
       {
         "topic": "CASH_ATM",
@@ -124,9 +190,9 @@
       {
         "topic": "FEES_EXCHANGE",
         "support": 169,
-        "precision": 0.9520958083832335,
-        "recall": 0.9408284023668639,
-        "f1": 0.9464285714285714
+        "precision": 0.9518072289156626,
+        "recall": 0.9349112426035503,
+        "f1": 0.9432835820895522
       },
       {
         "topic": "IDENTITY",
@@ -152,23 +218,23 @@
       {
         "topic": "TOP_UP",
         "support": 181,
-        "precision": 0.8974358974358975,
+        "precision": 0.8883248730964467,
         "recall": 0.9668508287292817,
-        "f1": 0.9308510638297872
+        "f1": 0.9259259259259259
       },
       {
         "topic": "TRANSFERS",
         "support": 236,
-        "precision": 0.9572649572649573,
-        "recall": 0.9491525423728814,
-        "f1": 0.9531914893617022
+        "precision": 0.9612068965517241,
+        "recall": 0.9449152542372882,
+        "f1": 0.9529914529914529
       }
     ]
   },
   "realworld_dev": {
     "n": 1491,
     "accuracy": 0.9382964453386988,
-    "macro_f1": 0.9390906726166718,
+    "macro_f1": 0.9368789917251643,
     "macro_f1_labels": [
       "ACCOUNT",
       "CARD_ORDER",
@@ -182,49 +248,49 @@
       "TOP_UP",
       "TRANSFERS"
     ],
-    "predicted_out_of_scope": 0.00335345405767941,
+    "predicted_out_of_scope": 0.004694835680751174,
     "per_topic": [
       {
         "topic": "ACCOUNT",
         "support": 84,
-        "precision": 0.963855421686747,
-        "recall": 0.9523809523809523,
-        "f1": 0.9580838323353293
+        "precision": 0.9642857142857143,
+        "recall": 0.9642857142857143,
+        "f1": 0.9642857142857143
       },
       {
         "topic": "CARD_ORDER",
         "support": 223,
-        "precision": 0.958904109589041,
+        "precision": 0.963302752293578,
         "recall": 0.9417040358744395,
-        "f1": 0.9502262443438914
+        "f1": 0.9523809523809523
       },
       {
         "topic": "CARD_PAYMENTS",
         "support": 165,
-        "precision": 0.9512195121951219,
+        "precision": 0.968944099378882,
         "recall": 0.9454545454545454,
-        "f1": 0.9483282674772037
+        "f1": 0.9570552147239264
       },
       {
         "topic": "CARD_PROBLEMS",
         "support": 45,
-        "precision": 0.9069767441860465,
-        "recall": 0.8666666666666667,
-        "f1": 0.8863636363636364
+        "precision": 0.9,
+        "recall": 0.8,
+        "f1": 0.8470588235294118
       },
       {
         "topic": "CASH_ATM",
         "support": 163,
-        "precision": 0.9625,
+        "precision": 0.9506172839506173,
         "recall": 0.9447852760736196,
-        "f1": 0.9535603715170279
+        "f1": 0.9476923076923077
       },
       {
         "topic": "FEES_EXCHANGE",
         "support": 173,
-        "precision": 0.9265536723163842,
-        "recall": 0.9479768786127167,
-        "f1": 0.9371428571428572
+        "precision": 0.9217877094972067,
+        "recall": 0.953757225433526,
+        "f1": 0.9375
       },
       {
         "topic": "IDENTITY",
@@ -250,23 +316,23 @@
       {
         "topic": "TOP_UP",
         "support": 181,
-        "precision": 0.8656716417910447,
-        "recall": 0.9613259668508287,
-        "f1": 0.9109947643979057
+        "precision": 0.8606965174129353,
+        "recall": 0.9558011049723757,
+        "f1": 0.9057591623036649
       },
       {
         "topic": "TRANSFERS",
         "support": 234,
-        "precision": 0.9475982532751092,
-        "recall": 0.9273504273504274,
-        "f1": 0.937365010799136
+        "precision": 0.9563318777292577,
+        "recall": 0.9358974358974359,
+        "f1": 0.9460043196544277
       }
     ]
   },
   "realworld_test": {
     "n": 3076,
-    "accuracy": 0.9369310793237972,
-    "macro_f1": 0.9401578892586134,
+    "accuracy": 0.9366059817945384,
+    "macro_f1": 0.938708444774418,
     "macro_f1_labels": [
       "ACCOUNT",
       "CARD_ORDER",
@@ -280,28 +346,28 @@
       "TOP_UP",
       "TRANSFERS"
     ],
-    "predicted_out_of_scope": 0.003250975292587776,
+    "predicted_out_of_scope": 0.0042262678803641094,
     "per_topic": [
       {
         "topic": "ACCOUNT",
         "support": 160,
-        "precision": 0.9567901234567902,
-        "recall": 0.96875,
-        "f1": 0.9627329192546584
+        "precision": 0.9565217391304348,
+        "recall": 0.9625,
+        "f1": 0.9595015576323987
       },
       {
         "topic": "CARD_ORDER",
         "support": 480,
-        "precision": 0.9474747474747475,
-        "recall": 0.9770833333333333,
-        "f1": 0.9620512820512821
+        "precision": 0.9512195121951219,
+        "recall": 0.975,
+        "f1": 0.9629629629629629
       },
       {
         "topic": "CARD_PAYMENTS",
         "support": 280,
-        "precision": 0.8721311475409836,
-        "recall": 0.95,
-        "f1": 0.9094017094017094
+        "precision": 0.8668831168831169,
+        "recall": 0.9535714285714286,
+        "f1": 0.9081632653061225
       },
       {
         "topic": "CARD_PROBLEMS",
@@ -320,82 +386,82 @@
       {
         "topic": "FEES_EXCHANGE",
         "support": 320,
-        "precision": 0.9323076923076923,
-        "recall": 0.946875,
-        "f1": 0.9395348837209302
+        "precision": 0.926829268292683,
+        "recall": 0.95,
+        "f1": 0.9382716049382716
       },
       {
         "topic": "IDENTITY",
         "support": 200,
-        "precision": 0.97,
-        "recall": 0.97,
-        "f1": 0.97
+        "precision": 0.964824120603015,
+        "recall": 0.96,
+        "f1": 0.9624060150375939
       },
       {
         "topic": "REFUNDS",
         "support": 80,
-        "precision": 0.9871794871794872,
-        "recall": 0.9625,
-        "f1": 0.9746835443037974
+        "precision": 0.9868421052631579,
+        "recall": 0.9375,
+        "f1": 0.9615384615384616
       },
       {
         "topic": "SECURITY",
         "support": 240,
-        "precision": 0.9678899082568807,
-        "recall": 0.8791666666666667,
-        "f1": 0.9213973799126638
+        "precision": 0.9636363636363636,
+        "recall": 0.8833333333333333,
+        "f1": 0.9217391304347826
       },
       {
         "topic": "TOP_UP",
         "support": 397,
-        "precision": 0.9150485436893204,
-        "recall": 0.9496221662468514,
-        "f1": 0.9320148331273177
+        "precision": 0.9261083743842364,
+        "recall": 0.947103274559194,
+        "f1": 0.9364881693648817
       },
       {
         "topic": "TRANSFERS",
         "support": 440,
-        "precision": 0.9454976303317536,
-        "recall": 0.9068181818181819,
-        "f1": 0.925754060324826
+        "precision": 0.9481132075471698,
+        "recall": 0.9136363636363637,
+        "f1": 0.9305555555555556
       }
     ],
     "topics_measured": "11/11",
-    "ece_raw": 0.015151268804137256,
-    "ece_calibrated": 0.013562746621440164,
+    "ece_raw": 0.009327816202402297,
+    "ece_calibrated": 0.007263693196314379,
     "routing": {
       "n": 3076,
-      "routed": 2798,
-      "routed_correct": 2735,
-      "precision": 0.9774839170836311,
-      "coverage": 0.9096228868660599,
-      "fallback_rate": 0.09037711313394015
+      "routed": 2801,
+      "routed_correct": 2737,
+      "precision": 0.9771510174937522,
+      "coverage": 0.9105981794538361,
+      "fallback_rate": 0.08940182054616386
     },
     "ci95": {
       "accuracy": {
-        "estimate": 0.9369310793237972,
-        "lower": 0.9284785435630689,
-        "upper": 0.9453836150845254
+        "estimate": 0.9366059817945384,
+        "lower": 0.9278283485045513,
+        "upper": 0.9450585175552666
       },
       "macro_f1": {
-        "estimate": 0.9401578892586134,
-        "lower": 0.9320847032625618,
-        "upper": 0.9483140093295211
+        "estimate": 0.938708444774418,
+        "lower": 0.9299583053288639,
+        "upper": 0.947090676917806
       },
       "ece_raw": {
-        "estimate": 0.015151268804137256,
-        "lower": 0.011411888071691204,
-        "upper": 0.022603943573872996
+        "estimate": 0.009327816202402297,
+        "lower": 0.007813107124137792,
+        "upper": 0.01871178171532243
       },
       "ece_calibrated": {
-        "estimate": 0.013562746621440164,
-        "lower": 0.011540892289060689,
-        "upper": 0.02219389961804835
+        "estimate": 0.007263693196314379,
+        "lower": 0.005826349136414446,
+        "upper": 0.016619523308201302
       },
       "fallback_rate": {
-        "estimate": 0.09037711313394015,
-        "lower": 0.08029096228868667,
-        "upper": 0.10045513654096228
+        "estimate": 0.08940182054616386,
+        "lower": 0.07964889466840053,
+        "upper": 0.09947984395318599
       }
     }
   },
@@ -404,44 +470,44 @@
     "realworld_plus_oos": {
       "n": 4074,
       "routed": 2806,
-      "routed_correct": 2735,
-      "precision": 0.9746970776906628,
+      "routed_correct": 2737,
+      "precision": 0.9754098360655737,
       "coverage": 0.6887579774177712,
       "fallback_rate": 0.3112420225822288
     },
     "realworld_plus_oos_precision_ci95": {
-      "estimate": 0.9746970776906628,
-      "lower": 0.9690310937602035,
-      "upper": 0.9799575785023761
+      "estimate": 0.9754098360655737,
+      "lower": 0.9696626576086792,
+      "upper": 0.9807839417866386
     },
-    "realworld_fallback_rate": 0.09037711313394015,
+    "realworld_fallback_rate": 0.08940182054616386,
     "oos": {
       "n": 998,
-      "routed": 8,
+      "routed": 5,
       "routed_correct": 0,
       "precision": 0.0,
-      "coverage": 0.008016032064128256,
-      "fallback_rate": 0.9919839679358717
+      "coverage": 0.00501002004008016,
+      "fallback_rate": 0.9949899799599199
     },
-    "oos_fallback_rate": 0.9919839679358717,
+    "oos_fallback_rate": 0.9949899799599199,
     "oos_fallback_rate_ci95": {
-      "estimate": 0.9919839679358717,
-      "lower": 0.9859719438877755,
-      "upper": 0.996993987975952
+      "estimate": 0.9949899799599199,
+      "lower": 0.9899799599198397,
+      "upper": 0.998997995991984
     },
-    "oos_predicted_out_of_scope": 0.9799599198396793,
-    "ece_realworld_plus_oos_raw": 0.012220130050883234,
-    "ece_realworld_plus_oos_calibrated": 0.01004440233155187
+    "oos_predicted_out_of_scope": 0.9789579158316634,
+    "ece_realworld_plus_oos_raw": 0.009031992169522484,
+    "ece_realworld_plus_oos_calibrated": 0.006797138027412596
   },
   "latency": {
-    "single_p50_ms": 17.17309997184202,
-    "single_p95_ms": 31.004064987064314,
+    "single_p50_ms": 20.35235002404079,
+    "single_p95_ms": 37.714945012703524,
     "batch_size": 32,
-    "batch_p50_ms": 1460.1342999958433,
-    "batch_p95_ms": 2535.5051299760803,
+    "batch_p50_ms": 815.6323499861173,
+    "batch_p95_ms": 1005.8130950084886,
     "n_single": 200,
     "n_batches": 30,
-    "batch_p50_per_query_ms": 45.629196874870104
+    "batch_p50_per_query_ms": 25.488510937066167
   },
   "meta": {
     "model_dir": "models/distilbert",
@@ -450,8 +516,8 @@
     "model_size_bytes": 67394867,
     "train_run_id": "kaggle, model sha256 710573fe3c56",
     "logreg_C": null,
-    "eval_run_id": "cb4d9041437a4bacae0c2fb902e89574",
-    "git_sha": "7346bc225b096815d9c65a2f6a418fa78b16a286",
+    "eval_run_id": "8f0aef451d314b27a7a1032b2beae3b8",
+    "git_sha": "58c83dba393b1eba64978026cd39bf22bd8ea4f1",
     "classes": [
       "ACCOUNT",
       "CARD_ORDER",
@@ -547,7 +613,7 @@
   "targets": [
     {
       "metric": "Macro F1, realworld_test",
-      "value": 0.9401578892586134,
+      "value": 0.938708444774418,
       "op": ">=",
       "target": 0.8,
       "met": true,
@@ -555,7 +621,7 @@
     },
     {
       "metric": "ECE, realworld_test, after calibration",
-      "value": 0.013562746621440164,
+      "value": 0.007263693196314379,
       "op": "<=",
       "target": 0.05,
       "met": true,
@@ -563,7 +629,7 @@
     },
     {
       "metric": "Routed precision at threshold, realworld_test + oos_test",
-      "value": 0.9746970776906628,
+      "value": 0.9754098360655737,
       "op": ">=",
       "target": 0.97,
       "met": true,
@@ -571,7 +637,7 @@
     },
     {
       "metric": "Fallback rate, realworld_test",
-      "value": 0.09037711313394015,
+      "value": 0.08940182054616386,
       "op": "<=",
       "target": 0.2,
       "met": true,
@@ -579,7 +645,7 @@
     },
     {
       "metric": "oos_test routed to fallback",
-      "value": 0.9919839679358717,
+      "value": 0.9949899799599199,
       "op": ">=",
       "target": 0.8,
       "met": true,
@@ -587,11 +653,11 @@
     },
     {
       "metric": "Macro F1, realworld_test: encoder >= logreg + 0.03",
-      "value": -0.00816856164255475,
+      "value": -0.009618006126750234,
       "op": ">=",
       "target": 0.03,
       "met": false,
-      "note": "encoder minus logreg (eval run b8717f4d0117470fa72f19455a5bd0d3)"
+      "note": "encoder minus logreg (eval run b8717f4d0117470fa72f19455a5bd0d3); point estimates, the two test CIs overlap"
     },
     {
       "metric": "Recall@5 gain vs unfiltered, realworld_test",
@@ -607,7 +673,7 @@
       "op": "<",
       "target": 0.01,
       "met": true,
-      "note": "b77_val, measured on Kaggle (manifest.json)"
+      "note": "b77_val, measured on Kaggle (manifest.json, batches of 64); int8 predictions shift slightly with batch size, so this eval scores one query at a time, as serving does"
     }
   ],
   "comparison": {
@@ -632,9 +698,9 @@
           "upper": 0.9560462572385783
         },
         "current": {
-          "estimate": 0.9401578892586134,
-          "lower": 0.9320847032625618,
-          "upper": 0.9483140093295211
+          "estimate": 0.938708444774418,
+          "lower": 0.9299583053288639,
+          "upper": 0.947090676917806
         }
       },
       {
@@ -645,9 +711,9 @@
           "upper": 0.016999860500252897
         },
         "current": {
-          "estimate": 0.013562746621440164,
-          "lower": 0.011540892289060689,
-          "upper": 0.02219389961804835
+          "estimate": 0.007263693196314379,
+          "lower": 0.005826349136414446,
+          "upper": 0.016619523308201302
         }
       },
       {
@@ -658,15 +724,15 @@
           "upper": 0.9735294633527392
         },
         "current": {
-          "estimate": 0.9746970776906628,
-          "lower": 0.9690310937602035,
-          "upper": 0.9799575785023761
+          "estimate": 0.9754098360655737,
+          "lower": 0.9696626576086792,
+          "upper": 0.9807839417866386
         }
       },
       {
         "metric": "Routed precision, realworld_test only",
         "previous": 0.9776833156216791,
-        "current": 0.9774839170836311
+        "current": 0.9771510174937522
       },
       {
         "metric": "Fallback rate, realworld_test",
@@ -676,9 +742,9 @@
           "upper": 0.09135240572171655
         },
         "current": {
-          "estimate": 0.09037711313394015,
-          "lower": 0.08029096228868667,
-          "upper": 0.10045513654096228
+          "estimate": 0.08940182054616386,
+          "lower": 0.07964889466840053,
+          "upper": 0.09947984395318599
         }
       },
       {
@@ -689,20 +755,20 @@
           "upper": 0.9789579158316634
         },
         "current": {
-          "estimate": 0.9919839679358717,
-          "lower": 0.9859719438877755,
-          "upper": 0.996993987975952
+          "estimate": 0.9949899799599199,
+          "lower": 0.9899799599198397,
+          "upper": 0.998997995991984
         }
       },
       {
         "metric": "oos_test rows routed (share)",
         "previous": 0.031062124248496994,
-        "current": 0.008016032064128256
+        "current": 0.00501002004008016
       },
       {
         "metric": "Threshold t (fitted on dev)",
         "previous": 0.7547169811320755,
-        "current": 0.7620541325608624
+        "current": 0.7142857142857143
       },
       {
         "metric": "Dev rows (realworld_dev + oos_dev)",
@@ -712,7 +778,7 @@
       {
         "metric": "Routed precision on dev (fit)",
         "previous": 0.9790007241129616,
-        "current": 0.9702467343976778
+        "current": 0.9739319333816076
       },
       {
         "metric": "oos_dev rows routed (share)",
