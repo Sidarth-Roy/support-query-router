@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.6.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.5.0...support-query-router-v0.6.0) (2026-12-19)
+
+
+### Features
+
+* **eval:** retrieval routing eval with recall@5 and MRR@10 (T-701) ([#58](https://github.com/Sidarth-Roy/support-query-router/issues/58)) ([d761c2f](https://github.com/Sidarth-Roy/support-query-router/commit/d761c2f342124432c934ff7758094e420c2b81e2)), closes [#48](https://github.com/Sidarth-Roy/support-query-router/issues/48)
+* **models:** DistilBERT on Kaggle and ONNX int8 encoder classifier (T-501) ([#59](https://github.com/Sidarth-Roy/support-query-router/issues/59)) ([40e2c17](https://github.com/Sidarth-Roy/support-query-router/commit/40e2c177f810f647799d6f25f15e2be8ddccaf79))
+* **monitoring:** Prometheus metrics, PSI drift report and observability profile (T-901) ([#57](https://github.com/Sidarth-Roy/support-query-router/issues/57)) ([5ae0ac4](https://github.com/Sidarth-Roy/support-query-router/commit/5ae0ac41d16b8aa65b4ba275f4662eedf6489ba4))
+* **serving:** serve /v1/search with an in-process Qdrant index (T-803) ([#61](https://github.com/Sidarth-Roy/support-query-router/issues/61)) ([d80b82d](https://github.com/Sidarth-Roy/support-query-router/commit/d80b82de38e7dfee939b86d19bd7de116f1726e6))
+
+
+### Bug Fixes
+
+* **kb:** fix the 34 chunks flagged on the explicit fact sheet ([#60](https://github.com/Sidarth-Roy/support-query-router/issues/60)) ([9819608](https://github.com/Sidarth-Roy/support-query-router/commit/98196081d274f9d4c8ca5af78dc699dffbb566d7))
+* **kb:** review follow-ups from [#60](https://github.com/Sidarth-Roy/support-query-router/issues/60) and retrieval eval re-run (T-205d) ([#66](https://github.com/Sidarth-Roy/support-query-router/issues/66)) ([cac9e06](https://github.com/Sidarth-Roy/support-query-router/commit/cac9e063eaef81aaa1590829dc5366e9e3469c60))
+* **models:** export DistilBERT on CPU when Kaggle swaps in a GPU-only GELU ([#68](https://github.com/Sidarth-Roy/support-query-router/issues/68)) ([7346bc2](https://github.com/Sidarth-Roy/support-query-router/commit/7346bc225b096815d9c65a2f6a418fa78b16a286))
+
 ## [0.5.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.4.0...support-query-router-v0.5.0) (2026-12-14)
 
 
