@@ -36,9 +36,7 @@ Free plan only: stop if Render asks for a card. Guides: [Blueprints](https://ren
 
 ### Rollback (SPEC R11.4, N10)
 
-1. Pick the last good SHA: `gh run list -w image.yml -e push -s success --json headSha,createdAt` (each of these SHAs is an image tag).
-2. Staging: `gh workflow run rollback.yml --ref main -f environment=staging -f sha=<sha>`. Production: the same with `--ref support-query-router-vX.Y.Z -f environment=production` (the environment only allows release tags; use one made after `rollback.yml` merged), then approve it.
-3. Check `curl https://<service>.onrender.com/readyz`, and note the time from start to ready (target 5 minutes). Then fix forward on `main`.
+See [the rollback runbook](runbooks/rollback.md). It was rehearsed on staging on 2026-12-19.
 
 ## Costs
 
