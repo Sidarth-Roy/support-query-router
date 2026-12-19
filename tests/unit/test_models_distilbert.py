@@ -78,6 +78,7 @@ def test_load_and_predict(tmp_path: Path) -> None:
     d = fake_model_dir(tmp_path / "distilbert")
     session = session_for(d)
     model = load_distilbert(d, make_session=lambda _: session)
+    model.batch_size = 3  # one padded batch, to check padding and the attention mask
     texts = ["my top_up failed", "card_order please now and quickly", "weather today"]
     preds = model.predict(texts)
     assert [p.topic for p in preds] == [Label.TOP_UP, Label.CARD_ORDER, Label.OUT_OF_SCOPE]
@@ -106,6 +107,16 @@ def test_batches_truncation_and_calibration(tmp_path: Path) -> None:
     hot = DistilbertClassifier(session, tok, LABELS, "v", TemperatureCalibrator(10.0))
     a, b = model.predict(["refunds"])[0], hot.predict(["refunds"])[0]
     assert a.topic == b.topic == Label.REFUNDS and b.confidence < a.confidence
+
+
+def test_default_scores_one_query_per_run_like_serving(tmp_path: Path) -> None:
+    d = fake_model_dir(tmp_path)
+    session = session_for(d)
+    model = DistilbertClassifier(
+        session, Tokenizer.from_file(str(d / "tokenizer.json")), LABELS, "v"
+    )
+    model.logits(["refunds", "security", "identity"])
+    assert len(session.calls) == 3 and all(c["input_ids"].shape[0] == 1 for c in session.calls)
 
 
 def test_hash_mismatch_is_refused(tmp_path: Path) -> None:

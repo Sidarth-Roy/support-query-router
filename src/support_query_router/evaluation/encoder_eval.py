@@ -59,7 +59,10 @@ def encoder_targets(
     measured: dict[str, dict[str, Any]] = {}
     if logreg is not None:
         gain = res["realworld_test"]["macro_f1"] - logreg["realworld_test"]["macro_f1"]
-        note = f"encoder minus logreg (eval run {logreg['meta']['eval_run_id']})"
+        note = (
+            f"encoder minus logreg (eval run {logreg['meta']['eval_run_id']}); "
+            "point estimates, the two test CIs overlap"
+        )
         row = _row(F1_GAIN_ROW, gain, ">=", F1_GAIN, note)
         if logreg["meta"].get("data_md5") != res["meta"]["data_md5"]:
             row |= {"met": None, "note": note + "; NOT comparable: eval data differ"}
@@ -67,7 +70,10 @@ def encoder_targets(
     f1 = manifest.get("b77_val_macro_f1", {})
     if "onnx_fp32" in f1 and "onnx_int8" in f1:
         drop = f1["onnx_fp32"] - f1["onnx_int8"]
-        note = "b77_val, measured on Kaggle (manifest.json)"
+        note = (
+            "b77_val, measured on Kaggle (manifest.json, batches of 64); int8 predictions shift "
+            "slightly with batch size, so this eval scores one query at a time, as serving does"
+        )
         measured[INT8_ROW] = _row(INT8_ROW, drop, "<", INT8_DROP, note)
     return [measured.get(t["metric"], t) for t in targets(res)]
 
