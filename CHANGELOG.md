@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.7.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.6.0...support-query-router-v0.7.0) (2026-12-19)
+
+
+### Features
+
+* **models:** evaluate the Kaggle DistilBERT encoder (T-502) ([#70](https://github.com/Sidarth-Roy/support-query-router/issues/70)) ([a87ba0d](https://github.com/Sidarth-Roy/support-query-router/commit/a87ba0db34ef84d68aad6e80f5c9303975920040))
+
+
+### Documentation
+
+* add the rollback runbook and record the staging rehearsal ([#72](https://github.com/Sidarth-Roy/support-query-router/issues/72)) ([7b809af](https://github.com/Sidarth-Roy/support-query-router/commit/7b809afab0929ac3f1f7cfb67503c9f81c03369d))
+* describe the retraining loop and record that no cycle has run ([#78](https://github.com/Sidarth-Roy/support-query-router/issues/78)) ([067bbde](https://github.com/Sidarth-Roy/support-query-router/commit/067bbde19d86f659157991e43f71b8e53889a304))
+* model cards for the LLM and DistilBERT classifiers, KB checks in CI ([#76](https://github.com/Sidarth-Roy/support-query-router/issues/76)) ([ef7c8ca](https://github.com/Sidarth-Roy/support-query-router/commit/ef7c8ca299c877d82e4264e2377299cae9dee08e))
+* README results for all three classifiers and the retrieval eval (T-705) ([#75](https://github.com/Sidarth-Roy/support-query-router/issues/75)) ([2b05745](https://github.com/Sidarth-Roy/support-query-router/commit/2b057452be892afe715648142ab2e325b5a0530a))
+
 ## [0.6.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.5.0...support-query-router-v0.6.0) (2026-12-19)
 
 
