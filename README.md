@@ -50,6 +50,11 @@ base's style, and many cross Banking77's topic boundaries. A wrong filter hides 
 article completely, and fallback halves that damage. SPEC's target is defined on real customer
 questions (`realworld_test`), which needs relevance labels that are not built yet (R7.4b).
 
+### Known gaps
+
+- **Retraining loop not run.** It is designed step by step in [docs/retraining.md](docs/retraining.md),
+  but needs real traffic and query logging first (decision 0025).
+
 ## Local quickstart
 
 Needs [uv](https://docs.astral.sh/uv/), [Task](https://taskfile.dev) and Docker.

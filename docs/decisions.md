@@ -27,3 +27,4 @@ One line of context and the choice for each decision. Numbers are kept so "ADR N
 
 New decision: add a row (next number). Keep it to one line each.
 | 0024 | Serve logreg only; DistilBERT is compared offline and not served (replaces the serving part of 0009) | It misses the +0.03 macro F1 target (0.939 vs 0.948, eval run 8f0aef451d314b27a7a1032b2beae3b8) and adds about 85-105 MB to an API at 348 MB (332 MiB, image.yml run 50502532235) of the 450 MB limit (N2); search needs logreg's embedder anyway, so it would be additive (measurement command in PR #76) |
+| 0025 | The retraining loop (R12.6) is designed and documented in `docs/retraining.md` but not run; P9's "one retrain cycle" is a known gap | The demo has no real traffic to learn from, query logging with PII redaction is not built, and retraining on dev or test rows would leak them into training |
