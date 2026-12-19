@@ -137,6 +137,7 @@ def evaluate_encoder(
     if logreg is not None:
         check_comparable(logreg, ref_path.stem)
 
+    commit = git_sha()  # before this run writes its own tracked reports and plots
     frames = load_splits(opts.data_dir)
     scored = {
         n: scored_from_logits(model.logits(df["text"].tolist()), model.classes, df, n)
@@ -159,7 +160,7 @@ def evaluate_encoder(
             "train_run_id": model_id,
             "logreg_C": None,
             "eval_run_id": run.info.run_id,
-            "git_sha": git_sha(),
+            "git_sha": commit,
             "classes": [str(c) for c in model.classes],
             "seed": opts.seed,
             "n_bootstrap": opts.n_bootstrap,
