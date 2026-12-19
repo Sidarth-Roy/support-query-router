@@ -45,7 +45,10 @@ ENV PATH="/app/.venv/bin:$PATH" \
     KB_VECTORS=/app/models/serving/kb_vectors.npz \
     PORT=8000
 # Apply Debian security fixes: the pinned base can lag behind (Trivy gate, SPEC N-security).
-RUN apt-get update \
+# APT_DAY (the build date) makes this layer rebuild daily, so a cached layer never hides a fix.
+ARG APT_DAY=unset
+RUN echo "apt refresh: $APT_DAY" \
+    && apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 RUN groupadd --system --gid 10001 app \
