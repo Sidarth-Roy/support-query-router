@@ -8,7 +8,7 @@ Routes retail-bank support questions (Banking77) to one of 11 topics, or `OUT_OF
 ## Results so far
 
 logreg v3 on Banking77 + CLINC150 out-of-scope. Source: [reports/eval/logreg-v3.md](reports/eval/logreg-v3.md), eval run `b8717f4d0117470fa72f19455a5bd0d3` (local MLflow).
-Details: [model card](docs/model-cards/logreg.md) · [learning notes](docs/learning.md).
+Details: [model card](docs/model-cards/logreg.md) · [learning notes](docs/learning.md). Other classifiers: [DistilBERT](docs/model-cards/distilbert.md), [LLM](docs/model-cards/llm.md).
 
 | SPEC 10.1 target | v3 [95% CI] | |
 |---|---|---|
@@ -18,7 +18,7 @@ Details: [model card](docs/model-cards/logreg.md) · [learning notes](docs/learn
 | Fallback rate <= 20% | 8.2% | met |
 | Out-of-scope sent to fallback >= 80% | 96.9% | met |
 
-Train and test share a distribution, so real traffic will likely score lower. Encoder, LLM and retrieval results come later.
+Train and test share a distribution, so real traffic will likely score lower. DistilBERT meets the routed-precision target but is not served (memory); the LLM never routes (unqualified threshold). Details in their model cards.
 
 ## Local quickstart
 
