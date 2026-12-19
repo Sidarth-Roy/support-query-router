@@ -535,6 +535,7 @@ def evaluate(
     mlflow.set_experiment(EXPERIMENT)
     with mlflow.start_run(run_name=f"eval-{stem}") as run:
         run_id = run.info.run_id
+        commit = git_sha()  # before this run writes its own tracked reports and plots
         res, entry = evaluate_scores(scored, opts, plot_dir, stem)
         lat: LatencyResult | None = None
         if opts.latency:
@@ -548,7 +549,7 @@ def evaluate(
             "registered_version": resolved.version,
             "train_run_id": resolved.run_id,
             "eval_run_id": run_id,
-            "git_sha": git_sha(),
+            "git_sha": commit,
             "embedding_model": resolved.params["embedding.model_name"],
             "logreg_C": resolved.params.get("logreg.C"),
             "classes": list(dict.fromkeys(str(c) for c in model.classes)),

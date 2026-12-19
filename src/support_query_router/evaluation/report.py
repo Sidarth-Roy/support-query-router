@@ -340,7 +340,7 @@ def render_report(res: dict[str, Any], stem: str) -> str:
             ["set", "rows", "accuracy", "macro F1", "predicted OUT_OF_SCOPE"],
             [
                 [
-                    n,
+                    f"{n} (picked the model settings, so optimistic)" if n == "b77_val" else n,
                     res[n]["n"],
                     res[n]["accuracy"],
                     res[n]["macro_f1"],

@@ -1,0 +1,797 @@
+{
+  "splits": {
+    "b77_val": 1492,
+    "realworld_dev": 1491,
+    "realworld_test": 3076,
+    "oos_dev": 484,
+    "oos_test": 998
+  },
+  "calibration": {
+    "method": "isotonic",
+    "cv_folds": 5,
+    "cv_ece": {
+      "none": 0.01300828553037206,
+      "temperature": 0.01265364433515114,
+      "sigmoid": 0.0114258373122079,
+      "isotonic": 0.011325871679910435
+    },
+    "params": {
+      "method": "isotonic",
+      "x": [
+        0.20320945519043732,
+        0.27073798632762597,
+        0.2980804763545567,
+        0.46445369745838644,
+        0.47255320966544556,
+        0.6427992869914624,
+        0.6493971750187296,
+        0.8112861536902402,
+        0.8162840392324442,
+        0.8448192501685347,
+        0.8459711215025935,
+        0.8662874893188117,
+        0.868095878798064,
+        0.9290531096361258,
+        0.9313535790772511,
+        0.9574023547107989,
+        0.9575191874079263,
+        0.970390226703641,
+        0.9705386294092623,
+        0.9746375629660303,
+        0.9746575042398946,
+        0.9780574155367967,
+        0.9780613791986037,
+        0.9807192067318259,
+        0.9807270739411448,
+        0.9832944899643932,
+        0.9833244935106135,
+        0.985328662134785,
+        0.9853418679368304,
+        0.9983491517243573,
+        0.9983533281098615,
+        0.9986295197112943
+      ],
+      "y": [
+        0.0,
+        0.0,
+        0.1875,
+        0.1875,
+        0.5675675675675675,
+        0.5675675675675675,
+        0.5932203389830508,
+        0.5932203389830508,
+        0.7142857142857143,
+        0.7142857142857143,
+        0.7692307692307693,
+        0.7692307692307693,
+        0.8705882352941177,
+        0.8705882352941177,
+        0.9411764705882353,
+        0.9411764705882353,
+        0.9452054794520548,
+        0.9452054794520548,
+        0.9487179487179487,
+        0.9487179487179487,
+        0.9523809523809523,
+        0.9523809523809523,
+        0.9629629629629629,
+        0.9629629629629629,
+        0.9726027397260274,
+        0.9726027397260274,
+        0.9767441860465116,
+        0.9767441860465116,
+        0.9982378854625551,
+        0.9982378854625551,
+        1.0,
+        1.0
+      ]
+    },
+    "fitted_on": [
+      "realworld_dev",
+      "oos_dev"
+    ],
+    "dev_ece_after_fit": 2.2204460492503132e-17
+  },
+  "threshold": {
+    "value": 0.7142857142857143,
+    "qualified": true,
+    "reason": "R6.5 rule satisfied",
+    "target_precision": 0.97,
+    "min_routed": 50,
+    "dev": {
+      "n": 1975,
+      "routed": 1381,
+      "routed_correct": 1345,
+      "precision": 0.9739319333816076,
+      "coverage": 0.6992405063291139,
+      "fallback_rate": 0.30075949367088606
+    },
+    "dev_realworld": {
+      "n": 1491,
+      "routed": 1380,
+      "routed_correct": 1345,
+      "precision": 0.9746376811594203,
+      "coverage": 0.9255533199195171,
+      "fallback_rate": 0.07444668008048294
+    },
+    "dev_oos": {
+      "n": 484,
+      "routed": 1,
+      "routed_correct": 0,
+      "precision": 0.0,
+      "coverage": 0.002066115702479339,
+      "fallback_rate": 0.9979338842975206
+    },
+    "dev_best_supported": {
+      "n": 1975,
+      "routed": 836,
+      "routed_correct": 835,
+      "precision": 0.9988038277511961,
+      "coverage": 0.4232911392405063,
+      "fallback_rate": 0.5767088607594937,
+      "threshold": 0.9982378854625551
+    },
+    "sha256": "bfcddd98a6d731045fabab7c3a6de270e5529280cc701714e10ea28a5d05ac25"
+  },
+  "b77_val": {
+    "n": 1492,
+    "accuracy": 0.9544235924932976,
+    "macro_f1": 0.9548817051281246,
+    "macro_f1_labels": [
+      "ACCOUNT",
+      "CARD_ORDER",
+      "CARD_PAYMENTS",
+      "CARD_PROBLEMS",
+      "CASH_ATM",
+      "FEES_EXCHANGE",
+      "IDENTITY",
+      "REFUNDS",
+      "SECURITY",
+      "TOP_UP",
+      "TRANSFERS"
+    ],
+    "predicted_out_of_scope": 0.005361930294906166,
+    "per_topic": [
+      {
+        "topic": "ACCOUNT",
+        "support": 80,
+        "precision": 0.9866666666666667,
+        "recall": 0.925,
+        "f1": 0.9548387096774194
+      },
+      {
+        "topic": "CARD_ORDER",
+        "support": 225,
+        "precision": 0.9652173913043478,
+        "recall": 0.9866666666666667,
+        "f1": 0.9758241758241758
+      },
+      {
+        "topic": "CARD_PAYMENTS",
+        "support": 168,
+        "precision": 0.9588235294117647,
+        "recall": 0.9702380952380952,
+        "f1": 0.9644970414201184
+      },
+      {
+        "topic": "CARD_PROBLEMS",
+        "support": 45,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888
+      },
+      {
+        "topic": "CASH_ATM",
+        "support": 162,
+        "precision": 0.9873417721518988,
+        "recall": 0.9629629629629629,
+        "f1": 0.975
+      },
+      {
+        "topic": "FEES_EXCHANGE",
+        "support": 169,
+        "precision": 0.9518072289156626,
+        "recall": 0.9349112426035503,
+        "f1": 0.9432835820895522
+      },
+      {
+        "topic": "IDENTITY",
+        "support": 84,
+        "precision": 0.9761904761904762,
+        "recall": 0.9761904761904762,
+        "f1": 0.9761904761904762
+      },
+      {
+        "topic": "REFUNDS",
+        "support": 50,
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1": 0.9795918367346939
+      },
+      {
+        "topic": "SECURITY",
+        "support": 92,
+        "precision": 0.9886363636363636,
+        "recall": 0.9456521739130435,
+        "f1": 0.9666666666666667
+      },
+      {
+        "topic": "TOP_UP",
+        "support": 181,
+        "precision": 0.8883248730964467,
+        "recall": 0.9668508287292817,
+        "f1": 0.9259259259259259
+      },
+      {
+        "topic": "TRANSFERS",
+        "support": 236,
+        "precision": 0.9612068965517241,
+        "recall": 0.9449152542372882,
+        "f1": 0.9529914529914529
+      }
+    ]
+  },
+  "realworld_dev": {
+    "n": 1491,
+    "accuracy": 0.9382964453386988,
+    "macro_f1": 0.9368789917251643,
+    "macro_f1_labels": [
+      "ACCOUNT",
+      "CARD_ORDER",
+      "CARD_PAYMENTS",
+      "CARD_PROBLEMS",
+      "CASH_ATM",
+      "FEES_EXCHANGE",
+      "IDENTITY",
+      "REFUNDS",
+      "SECURITY",
+      "TOP_UP",
+      "TRANSFERS"
+    ],
+    "predicted_out_of_scope": 0.004694835680751174,
+    "per_topic": [
+      {
+        "topic": "ACCOUNT",
+        "support": 84,
+        "precision": 0.9642857142857143,
+        "recall": 0.9642857142857143,
+        "f1": 0.9642857142857143
+      },
+      {
+        "topic": "CARD_ORDER",
+        "support": 223,
+        "precision": 0.963302752293578,
+        "recall": 0.9417040358744395,
+        "f1": 0.9523809523809523
+      },
+      {
+        "topic": "CARD_PAYMENTS",
+        "support": 165,
+        "precision": 0.968944099378882,
+        "recall": 0.9454545454545454,
+        "f1": 0.9570552147239264
+      },
+      {
+        "topic": "CARD_PROBLEMS",
+        "support": 45,
+        "precision": 0.9,
+        "recall": 0.8,
+        "f1": 0.8470588235294118
+      },
+      {
+        "topic": "CASH_ATM",
+        "support": 163,
+        "precision": 0.9506172839506173,
+        "recall": 0.9447852760736196,
+        "f1": 0.9476923076923077
+      },
+      {
+        "topic": "FEES_EXCHANGE",
+        "support": 173,
+        "precision": 0.9217877094972067,
+        "recall": 0.953757225433526,
+        "f1": 0.9375
+      },
+      {
+        "topic": "IDENTITY",
+        "support": 81,
+        "precision": 1.0,
+        "recall": 0.9259259259259259,
+        "f1": 0.9615384615384616
+      },
+      {
+        "topic": "REFUNDS",
+        "support": 50,
+        "precision": 0.9259259259259259,
+        "recall": 1.0,
+        "f1": 0.9615384615384616
+      },
+      {
+        "topic": "SECURITY",
+        "support": 92,
+        "precision": 0.9876543209876543,
+        "recall": 0.8695652173913043,
+        "f1": 0.9248554913294798
+      },
+      {
+        "topic": "TOP_UP",
+        "support": 181,
+        "precision": 0.8606965174129353,
+        "recall": 0.9558011049723757,
+        "f1": 0.9057591623036649
+      },
+      {
+        "topic": "TRANSFERS",
+        "support": 234,
+        "precision": 0.9563318777292577,
+        "recall": 0.9358974358974359,
+        "f1": 0.9460043196544277
+      }
+    ]
+  },
+  "realworld_test": {
+    "n": 3076,
+    "accuracy": 0.9366059817945384,
+    "macro_f1": 0.938708444774418,
+    "macro_f1_labels": [
+      "ACCOUNT",
+      "CARD_ORDER",
+      "CARD_PAYMENTS",
+      "CARD_PROBLEMS",
+      "CASH_ATM",
+      "FEES_EXCHANGE",
+      "IDENTITY",
+      "REFUNDS",
+      "SECURITY",
+      "TOP_UP",
+      "TRANSFERS"
+    ],
+    "predicted_out_of_scope": 0.0042262678803641094,
+    "per_topic": [
+      {
+        "topic": "ACCOUNT",
+        "support": 160,
+        "precision": 0.9565217391304348,
+        "recall": 0.9625,
+        "f1": 0.9595015576323987
+      },
+      {
+        "topic": "CARD_ORDER",
+        "support": 480,
+        "precision": 0.9512195121951219,
+        "recall": 0.975,
+        "f1": 0.9629629629629629
+      },
+      {
+        "topic": "CARD_PAYMENTS",
+        "support": 280,
+        "precision": 0.8668831168831169,
+        "recall": 0.9535714285714286,
+        "f1": 0.9081632653061225
+      },
+      {
+        "topic": "CARD_PROBLEMS",
+        "support": 200,
+        "precision": 0.9704142011834319,
+        "recall": 0.82,
+        "f1": 0.8888888888888888
+      },
+      {
+        "topic": "CASH_ATM",
+        "support": 279,
+        "precision": 0.9535714285714286,
+        "recall": 0.956989247311828,
+        "f1": 0.9552772808586762
+      },
+      {
+        "topic": "FEES_EXCHANGE",
+        "support": 320,
+        "precision": 0.926829268292683,
+        "recall": 0.95,
+        "f1": 0.9382716049382716
+      },
+      {
+        "topic": "IDENTITY",
+        "support": 200,
+        "precision": 0.964824120603015,
+        "recall": 0.96,
+        "f1": 0.9624060150375939
+      },
+      {
+        "topic": "REFUNDS",
+        "support": 80,
+        "precision": 0.9868421052631579,
+        "recall": 0.9375,
+        "f1": 0.9615384615384616
+      },
+      {
+        "topic": "SECURITY",
+        "support": 240,
+        "precision": 0.9636363636363636,
+        "recall": 0.8833333333333333,
+        "f1": 0.9217391304347826
+      },
+      {
+        "topic": "TOP_UP",
+        "support": 397,
+        "precision": 0.9261083743842364,
+        "recall": 0.947103274559194,
+        "f1": 0.9364881693648817
+      },
+      {
+        "topic": "TRANSFERS",
+        "support": 440,
+        "precision": 0.9481132075471698,
+        "recall": 0.9136363636363637,
+        "f1": 0.9305555555555556
+      }
+    ],
+    "topics_measured": "11/11",
+    "ece_raw": 0.009327816202402297,
+    "ece_calibrated": 0.007263693196314379,
+    "routing": {
+      "n": 3076,
+      "routed": 2801,
+      "routed_correct": 2737,
+      "precision": 0.9771510174937522,
+      "coverage": 0.9105981794538361,
+      "fallback_rate": 0.08940182054616386
+    },
+    "ci95": {
+      "accuracy": {
+        "estimate": 0.9366059817945384,
+        "lower": 0.9278283485045513,
+        "upper": 0.9450585175552666
+      },
+      "macro_f1": {
+        "estimate": 0.938708444774418,
+        "lower": 0.9299583053288639,
+        "upper": 0.947090676917806
+      },
+      "ece_raw": {
+        "estimate": 0.009327816202402297,
+        "lower": 0.007813107124137792,
+        "upper": 0.01871178171532243
+      },
+      "ece_calibrated": {
+        "estimate": 0.007263693196314379,
+        "lower": 0.005826349136414446,
+        "upper": 0.016619523308201302
+      },
+      "fallback_rate": {
+        "estimate": 0.08940182054616386,
+        "lower": 0.07964889466840053,
+        "upper": 0.09947984395318599
+      }
+    }
+  },
+  "realworld_test_jury": null,
+  "routing_test": {
+    "realworld_plus_oos": {
+      "n": 4074,
+      "routed": 2806,
+      "routed_correct": 2737,
+      "precision": 0.9754098360655737,
+      "coverage": 0.6887579774177712,
+      "fallback_rate": 0.3112420225822288
+    },
+    "realworld_plus_oos_precision_ci95": {
+      "estimate": 0.9754098360655737,
+      "lower": 0.9696626576086792,
+      "upper": 0.9807839417866386
+    },
+    "realworld_fallback_rate": 0.08940182054616386,
+    "oos": {
+      "n": 998,
+      "routed": 5,
+      "routed_correct": 0,
+      "precision": 0.0,
+      "coverage": 0.00501002004008016,
+      "fallback_rate": 0.9949899799599199
+    },
+    "oos_fallback_rate": 0.9949899799599199,
+    "oos_fallback_rate_ci95": {
+      "estimate": 0.9949899799599199,
+      "lower": 0.9899799599198397,
+      "upper": 0.998997995991984
+    },
+    "oos_predicted_out_of_scope": 0.9789579158316634,
+    "ece_realworld_plus_oos_raw": 0.009031992169522484,
+    "ece_realworld_plus_oos_calibrated": 0.006797138027412596
+  },
+  "latency": {
+    "single_p50_ms": 20.35235002404079,
+    "single_p95_ms": 37.714945012703524,
+    "batch_size": 32,
+    "batch_p50_ms": 815.6323499861173,
+    "batch_p95_ms": 1005.8130950084886,
+    "n_single": 200,
+    "n_batches": 30,
+    "batch_p50_per_query_ms": 25.488510937066167
+  },
+  "meta": {
+    "model_dir": "models/distilbert",
+    "model_version": "distilbert-v1-710573fe",
+    "model_sha256": "710573fe3c569e3728fc4433f0730133081415b49083130dc7afb40c4d7f92a5",
+    "model_size_bytes": 67394867,
+    "train_run_id": "kaggle, model sha256 710573fe3c56",
+    "logreg_C": null,
+    "eval_run_id": "8f0aef451d314b27a7a1032b2beae3b8",
+    "git_sha": "58c83dba393b1eba64978026cd39bf22bd8ea4f1",
+    "classes": [
+      "ACCOUNT",
+      "CARD_ORDER",
+      "CARD_PAYMENTS",
+      "CARD_PROBLEMS",
+      "CASH_ATM",
+      "FEES_EXCHANGE",
+      "IDENTITY",
+      "REFUNDS",
+      "SECURITY",
+      "TOP_UP",
+      "TRANSFERS",
+      "OUT_OF_SCOPE"
+    ],
+    "seed": 42,
+    "n_bootstrap": 1000,
+    "command": "python -m support_query_router.evaluation.run_eval --model models/distilbert",
+    "data_md5": {
+      "data.b77_val.md5": "8d3d5f2b5f239272b7ff5d43c4069390",
+      "data.realworld_dev.md5": "4c9fe1cc8bf75c64df917b1edc227dd2",
+      "data.realworld_test.md5": "e4ff4b449ed8ed5b7030b777a37c9015",
+      "data.oos_dev.md5": "4fb132c36591bbb35afe5d904dc9e42a",
+      "data.oos_test.md5": "5422b634d4c92669dd5425dac4449db9"
+    },
+    "train_data_md5": {
+      "data.b77_train.md5": "daddbc9009270a49619925edb401fb38",
+      "data.oos_train.md5": "13b86933a2b00615d1b9164f3b1a2c3a",
+      "data.b77_val.md5": "8d3d5f2b5f239272b7ff5d43c4069390"
+    },
+    "latency_note": "Tokenizer + int8 DistilBERT (onnxruntime)",
+    "n1_p95_ms": 80,
+    "kaggle_manifest": {
+      "version": "distilbert-v1",
+      "base_model": "distilbert/distilbert-base-uncased",
+      "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "seed": 42,
+      "max_length": 128,
+      "pad_id": 0,
+      "pad_token": "[PAD]",
+      "train": {
+        "files": [
+          "b77_train",
+          "oos_train"
+        ],
+        "rows": 9291,
+        "out_of_scope_rows": 2330,
+        "epochs_run": 4.0,
+        "best_checkpoint": "/kaggle/working/tmp/checkpoint-582",
+        "args": {
+          "learning_rate": 5e-05,
+          "weight_decay": 0.01,
+          "per_device_train_batch_size": 32,
+          "num_train_epochs": 8,
+          "fp16": true
+        }
+      },
+      "data_md5": {
+        "data.b77_train.md5": "daddbc9009270a49619925edb401fb38",
+        "data.oos_train.md5": "13b86933a2b00615d1b9164f3b1a2c3a",
+        "data.b77_val.md5": "8d3d5f2b5f239272b7ff5d43c4069390"
+      },
+      "b77_val_macro_f1": {
+        "torch": 0.9571535207501836,
+        "onnx_fp32": 0.9571535207501836,
+        "onnx_int8": 0.9542914104563358
+      },
+      "versions": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.27.1",
+        "tokenizers": "0.23.3",
+        "scikit-learn": "1.6.1",
+        "onnxruntime": "1.32.0",
+        "gpu": "Tesla T4"
+      },
+      "sha256": {
+        "model.onnx": "710573fe3c569e3728fc4433f0730133081415b49083130dc7afb40c4d7f92a5",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "labels.json": "8317733be2facafa37dcf9ee0eff85f53c0fdcb1c129b2712923cdbcce40b5a0"
+      },
+      "size_bytes": {
+        "model.onnx": 67394867,
+        "tokenizer.json": 711396,
+        "labels.json": 163
+      }
+    },
+    "model_lines": [
+      "- Model: `models/distilbert/model.onnx` (distilbert-v1, int8 ONNX, sha256 `710573fe3c569e3728fc4433f0730133081415b49083130dc7afb40c4d7f92a5`), fine-tuned from `distilbert/distilbert-base-uncased` at revision `12040accade4e8a0f71eabdb258fecc2e7e948be` on Kaggle (Tesla T4).",
+      "- Trained on `b77_train` + `oos_train` (9291 rows, 2330 OUT_OF_SCOPE), seed 42, early stopping on `b77_val` macro F1 (4.0 epochs run). Calibration and threshold fitted on `realworld_dev` + `oos_dev` only (ADR 0012). No `*_test` row was used for training, tuning, calibration, threshold or model selection.",
+      "- Not in the MLflow registry (trained on Kaggle): no alias was moved."
+    ]
+  },
+  "targets": [
+    {
+      "metric": "Macro F1, realworld_test",
+      "value": 0.938708444774418,
+      "op": ">=",
+      "target": 0.8,
+      "met": true,
+      "note": "topics measured 11/11"
+    },
+    {
+      "metric": "ECE, realworld_test, after calibration",
+      "value": 0.007263693196314379,
+      "op": "<=",
+      "target": 0.05,
+      "met": true,
+      "note": ""
+    },
+    {
+      "metric": "Routed precision at threshold, realworld_test + oos_test",
+      "value": 0.9754098360655737,
+      "op": ">=",
+      "target": 0.97,
+      "met": true,
+      "note": "threshold fitted on dev (R6.5)"
+    },
+    {
+      "metric": "Fallback rate, realworld_test",
+      "value": 0.08940182054616386,
+      "op": "<=",
+      "target": 0.2,
+      "met": true,
+      "note": ""
+    },
+    {
+      "metric": "oos_test routed to fallback",
+      "value": 0.9949899799599199,
+      "op": ">=",
+      "target": 0.8,
+      "met": true,
+      "note": ""
+    },
+    {
+      "metric": "Macro F1, realworld_test: encoder >= logreg + 0.03",
+      "value": -0.009618006126750234,
+      "op": ">=",
+      "target": 0.03,
+      "met": false,
+      "note": "encoder minus logreg (eval run b8717f4d0117470fa72f19455a5bd0d3); point estimates, the two test CIs overlap"
+    },
+    {
+      "metric": "Recall@5 gain vs unfiltered, realworld_test",
+      "value": null,
+      "op": "",
+      "target": null,
+      "met": null,
+      "note": "needs the KB and retrieval eval (P4)"
+    },
+    {
+      "metric": "int8 vs fp32 encoder macro F1 drop",
+      "value": 0.0028621102938477527,
+      "op": "<",
+      "target": 0.01,
+      "met": true,
+      "note": "b77_val, measured on Kaggle (manifest.json, batches of 64); int8 predictions shift slightly with batch size, so this eval scores one query at a time, as serving does"
+    }
+  ],
+  "comparison": {
+    "name": "logreg-v3",
+    "eval_run_id": "b8717f4d0117470fa72f19455a5bd0d3",
+    "rows": [
+      {
+        "metric": "Training run",
+        "previous": "f3d7e1f186f441a98b53c6c770114edc",
+        "current": "kaggle, model sha256 710573fe3c56"
+      },
+      {
+        "metric": "C (chosen on b77_val)",
+        "previous": "100.0",
+        "current": null
+      },
+      {
+        "metric": "Macro F1, realworld_test",
+        "previous": {
+          "estimate": 0.9483264509011682,
+          "lower": 0.9404133478464491,
+          "upper": 0.9560462572385783
+        },
+        "current": {
+          "estimate": 0.938708444774418,
+          "lower": 0.9299583053288639,
+          "upper": 0.947090676917806
+        }
+      },
+      {
+        "metric": "ECE, realworld_test, after calibration",
+        "previous": {
+          "estimate": 0.00839610235235702,
+          "lower": 0.00565150840364824,
+          "upper": 0.016999860500252897
+        },
+        "current": {
+          "estimate": 0.007263693196314379,
+          "lower": 0.005826349136414446,
+          "upper": 0.016619523308201302
+        }
+      },
+      {
+        "metric": "Routed precision at threshold, realworld_test + oos_test",
+        "previous": {
+          "estimate": 0.9670637701471618,
+          "lower": 0.9599989554317548,
+          "upper": 0.9735294633527392
+        },
+        "current": {
+          "estimate": 0.9754098360655737,
+          "lower": 0.9696626576086792,
+          "upper": 0.9807839417866386
+        }
+      },
+      {
+        "metric": "Routed precision, realworld_test only",
+        "previous": 0.9776833156216791,
+        "current": 0.9771510174937522
+      },
+      {
+        "metric": "Fallback rate, realworld_test",
+        "previous": {
+          "estimate": 0.0822496749024707,
+          "lower": 0.07249674902470737,
+          "upper": 0.09135240572171655
+        },
+        "current": {
+          "estimate": 0.08940182054616386,
+          "lower": 0.07964889466840053,
+          "upper": 0.09947984395318599
+        }
+      },
+      {
+        "metric": "oos_test routed to fallback",
+        "previous": {
+          "estimate": 0.968937875751503,
+          "lower": 0.9569138276553106,
+          "upper": 0.9789579158316634
+        },
+        "current": {
+          "estimate": 0.9949899799599199,
+          "lower": 0.9899799599198397,
+          "upper": 0.998997995991984
+        }
+      },
+      {
+        "metric": "oos_test rows routed (share)",
+        "previous": 0.031062124248496994,
+        "current": 0.00501002004008016
+      },
+      {
+        "metric": "Threshold t (fitted on dev)",
+        "previous": 0.7547169811320755,
+        "current": 0.7142857142857143
+      },
+      {
+        "metric": "Dev rows (realworld_dev + oos_dev)",
+        "previous": 1975,
+        "current": 1975
+      },
+      {
+        "metric": "Routed precision on dev (fit)",
+        "previous": 0.9790007241129616,
+        "current": 0.9739319333816076
+      },
+      {
+        "metric": "oos_dev rows routed (share)",
+        "previous": 0.010330578512396695,
+        "current": 0.002066115702479339
+      }
+    ],
+    "changed_eval_data": [],
+    "changed_train_data": [],
+    "oos_dev_changed": false,
+    "routed_precision_met": {
+      "previous": false,
+      "current": true
+    }
+  }
+}

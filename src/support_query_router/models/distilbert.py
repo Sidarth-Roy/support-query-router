@@ -45,7 +45,9 @@ class DistilbertClassifier:
         classes: Sequence[str],
         version: str,
         calibrator: Calibrator | None = None,
-        batch_size: int = 32,
+        # 1, as in serving: dynamic int8 quantises activations per batch (padding included),
+        # so a few predictions change with batch size (6 of 1492 b77_val rows, PR #70).
+        batch_size: int = 1,
     ) -> None:
         self.session = session
         self.tokenizer = tokenizer
