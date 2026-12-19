@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.7.0...support-query-router-v0.7.1) (2026-12-19)
+
+
+### Documentation
+
+* complete the README quickstart (export, index, readyz) ([#80](https://github.com/Sidarth-Roy/support-query-router/issues/80)) ([bf7d579](https://github.com/Sidarth-Roy/support-query-router/commit/bf7d5794f443f94cbf540922e7b29214beba5ced))
+
 ## [0.7.0](https://github.com/Sidarth-Roy/support-query-router/compare/support-query-router-v0.6.0...support-query-router-v0.7.0) (2026-12-19)
 
 
