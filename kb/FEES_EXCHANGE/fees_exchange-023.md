@@ -1,13 +1,12 @@
 ---
 id: fees_exchange-023
 topic: FEES_EXCHANGE
-title: Understanding the timing of exchange fee application
-version: 1
+title: When the weekend markup is added to a card payment
+version: 2
 ---
-When you make a card payment, the merchant first places a pending authorisation. The transaction settles within 1-7 days, and the exact moment of settlement determines whether a weekend markup is applied. If the settlement occurs on a Saturday or Sunday, the 1 % exchange fee is added, even if the initial authorisation was on a weekday. Conversely, a payment authorised on a weekend but settled on a Monday will not incur the markup. This is why you might see a fee on some weekend-authorised payments but not on others - it depends on the settlement date, which you can view in the transaction details in the app.
+The 1% weekend markup applies to foreign-currency card payments, and what counts is the day you pay, by UK time, not the day the payment settles. A card payment made on a Saturday or Sunday carries the markup even if it settles on a weekday, and a payment made on a weekday has no fee even if it settles at the weekend. A pending payment settles within 1-7 days, and a merchant may hold funds up to 14 days, so the final amount, including any markup, may only appear a few days after you paid. This is why some foreign payments show a markup and others don't: check the day you made each one. Card payments in GBP never carry the markup, and exchanges in the app use the interbank rate every day.
 
 **What to check**:
-- Authorisation date vs. settlement date.
-- The "settled on" field in the app shows when the fee was applied.
-- Weekend markups only apply if settlement falls on a weekend day.
-- Pending payments can take up to 7 days to settle, so the fee may appear later.
+- The day you made the payment (UK time).
+- Whether the payment was in a foreign currency.
+- Whether the payment is still pending; the final amount shows once it settles.

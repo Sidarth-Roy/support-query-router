@@ -2,10 +2,10 @@
 id: transfers-002
 topic: TRANSFERS
 title: How long does it take for different types of incoming transfers to update your balance
-version: 2
+version: 3
 ---
 Northwind processes incoming transfers according to the network they travel on:
-- **UK Faster Payments**: usually instant, but can take up to 2 hours during peak periods.
+- **UK Faster Payments**: usually instant, but can take up to 2 hours.
 - **SEPA (Euro-area) transfers**: settle by the next business day.
 - **SWIFT international transfers**: 1-5 working days, depending on correspondent banks.
 - **Transfers from another Northwind account**: instantly reflected.

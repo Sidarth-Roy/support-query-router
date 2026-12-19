@@ -4,8 +4,8 @@
     "model": "openai/gpt-oss-120b",
     "prompt_version": "kb_judge_v1-ca51480b9c65",
     "batch_size": 10,
-    "kb_sha256": "08059f24e4091d29198df16d6f8cae92e28d5c46112ebf345a2902fe928dd77b",
-    "api": "1 requests, 1978 tokens"
+    "kb_sha256": "10b42b0225cfc6a69ac7895c3f17bc860498c6ba4a5e87599de584b96bdcd451",
+    "api": "1 requests, 2254 tokens"
   },
   "summary": {
     "chunks": 306,

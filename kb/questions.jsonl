@@ -593,7 +593,7 @@
 {"chunk_id": "fees_exchange-013", "topic": "FEES_EXCHANGE", "question": "How do I swap pounds for euros in the app?"}
 {"chunk_id": "fees_exchange-013", "topic": "FEES_EXCHANGE", "question": "Can I exchange money on the phone?"}
 {"chunk_id": "fees_exchange-013", "topic": "FEES_EXCHANGE", "question": "What's the quickest way to change currencies?"}
-{"chunk_id": "fees_exchange-013", "topic": "FEES_EXCHANGE", "question": "Is there a button to reverse a recent exchange?"}
+{"chunk_id": "fees_exchange-013", "topic": "FEES_EXCHANGE", "question": "Does the exchange rate change at the weekend?"}
 {"chunk_id": "fees_exchange-014", "topic": "FEES_EXCHANGE", "question": "When does the rate lock in after I hit confirm?"}
 {"chunk_id": "fees_exchange-014", "topic": "FEES_EXCHANGE", "question": "How fast is the currency conversion?"}
 {"chunk_id": "fees_exchange-014", "topic": "FEES_EXCHANGE", "question": "Do I get the rate I see right away?"}
@@ -692,7 +692,7 @@
 {"chunk_id": "identity-006", "topic": "IDENTITY", "question": "Can I speed up the verification process?"}
 {"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Why was I asked for proof of funds after a large deposit?"}
 {"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Do I have to pay to verify my identity?"}
-{"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Are there separate limits for unverified accounts?"}
+{"chunk_id": "identity-007", "topic": "IDENTITY", "question": "How long does identity verification take?"}
 {"chunk_id": "identity-007", "topic": "IDENTITY", "question": "Are there any fees for identity checks?"}
 {"chunk_id": "identity-008", "topic": "IDENTITY", "question": "Why did my identity check get rejected?"}
 {"chunk_id": "identity-008", "topic": "IDENTITY", "question": "I'm stuck on the verification screen, what do I do?"}
@@ -833,7 +833,7 @@
 {"chunk_id": "security-008", "topic": "SECURITY", "question": "I see a pending payment I didn't make, what should I do?"}
 {"chunk_id": "security-008", "topic": "SECURITY", "question": "How long do I have to dispute a fraudulent card charge?"}
 {"chunk_id": "security-008", "topic": "SECURITY", "question": "What's the process for reporting an unauthorised transaction?"}
-{"chunk_id": "security-008", "topic": "SECURITY", "question": "Can I cancel a pending payment that looks suspicious?"}
+{"chunk_id": "security-008", "topic": "SECURITY", "question": "Can I report a suspicious payment while it is still pending?"}
 {"chunk_id": "security-009", "topic": "SECURITY", "question": "My card is missing, how do I lock it?"}
 {"chunk_id": "security-009", "topic": "SECURITY", "question": "Can I freeze my card in the app?"}
 {"chunk_id": "security-009", "topic": "SECURITY", "question": "What's the process for getting a new card after it's lost?"}
@@ -981,7 +981,7 @@
 {"chunk_id": "top_up-022", "topic": "TOP_UP", "question": "Why hasn't my top up shown up yet?"}
 {"chunk_id": "top_up-022", "topic": "TOP_UP", "question": "How long does a bank transfer top up take?"}
 {"chunk_id": "top_up-022", "topic": "TOP_UP", "question": "Do card top ups happen instantly?"}
-{"chunk_id": "top_up-022", "topic": "TOP_UP", "question": "Can I cancel a pending top up?"}
+{"chunk_id": "top_up-022", "topic": "TOP_UP", "question": "How long does a cash top up take?"}
 {"chunk_id": "top_up-023", "topic": "TOP_UP", "question": "Do I get charged for topping up with my debit card?"}
 {"chunk_id": "top_up-023", "topic": "TOP_UP", "question": "Why was I charged £1 for a cash top up?"}
 {"chunk_id": "top_up-023", "topic": "TOP_UP", "question": "Is there a fee for topping up from abroad?"}
@@ -1211,7 +1211,7 @@
 {"chunk_id": "transfers-040", "topic": "TRANSFERS", "question": "Why is my transfer stuck on pending and I can't cancel it?"}
 {"chunk_id": "transfers-040", "topic": "TRANSFERS", "question": "How can I get help tracing a missing transfer?"}
 {"chunk_id": "transfers-041", "topic": "TRANSFERS", "question": "How do I send money to someone in the UK?"}
-{"chunk_id": "transfers-041", "topic": "TRANSFERS", "question": "Can I set up a recurring transfer in the app?"}
+{"chunk_id": "transfers-041", "topic": "TRANSFERS", "question": "Is there a fee for sending money abroad?"}
 {"chunk_id": "transfers-041", "topic": "TRANSFERS", "question": "What do I need to enter for an international transfer?"}
 {"chunk_id": "transfers-041", "topic": "TRANSFERS", "question": "Is there a way to cancel a transfer before it goes out?"}
 {"chunk_id": "transfers-042", "topic": "TRANSFERS", "question": "Why hasn't my UK transfer arrived yet?"}

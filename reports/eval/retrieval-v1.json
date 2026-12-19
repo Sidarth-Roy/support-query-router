@@ -1,9 +1,9 @@
 {
   "kb": {
     "chunks": 306,
-    "kb_sha256": "ee5593f1de8dcd000377a57b7bcb9d52115c6636f438b83fffad90b539dd141f",
+    "kb_sha256": "10b42b0225cfc6a69ac7895c3f17bc860498c6ba4a5e87599de584b96bdcd451",
     "questions": 1224,
-    "questions_sha256": "f01949bf5c2d3de8e602c431197cc1d8146896e79f6615fb8bee5cc7d9a58304"
+    "questions_sha256": "b5b19d6468f4c574ea0018dea0c7365188d34203bcc9ae132ccf06dc6b7fd720"
   },
   "config": {
     "seed": 42,
@@ -18,8 +18,8 @@
     "qualified": true,
     "thresholds_sha256": "9f209824a6b6daa6170a827a6dd4cbc535dab25b23083726227180a40c18d110",
     "topic_accuracy": 0.7450980392156863,
-    "routed_share": 0.7843137254901961,
-    "routed_precision": 0.8291666666666667,
+    "routed_share": 0.7851307189542484,
+    "routed_precision": 0.8293444328824141,
     "out_of_scope_share": 0.00980392156862745,
     "per_topic": {
       "ACCOUNT": {
@@ -48,7 +48,7 @@
       },
       "IDENTITY": {
         "n": 76,
-        "accuracy": 0.8157894736842105
+        "accuracy": 0.8289473684210527
       },
       "REFUNDS": {
         "n": 60,
@@ -64,7 +64,7 @@
       },
       "TRANSFERS": {
         "n": 172,
-        "accuracy": 0.813953488372093
+        "accuracy": 0.8081395348837209
       }
     },
     "confusion": {
@@ -136,10 +136,11 @@
         "CARD_PAYMENTS": 1
       },
       "IDENTITY": {
-        "IDENTITY": 62,
+        "IDENTITY": 63,
         "CARD_ORDER": 4,
         "FEES_EXCHANGE": 1,
-        "TOP_UP": 6,
+        "TOP_UP": 4,
+        "CASH_ATM": 1,
         "ACCOUNT": 1,
         "OUT_OF_SCOPE": 2
       },
@@ -173,8 +174,8 @@
         "CARD_PAYMENTS": 2
       },
       "TRANSFERS": {
-        "TRANSFERS": 140,
-        "TOP_UP": 16,
+        "TRANSFERS": 139,
+        "TOP_UP": 17,
         "FEES_EXCHANGE": 2,
         "ACCOUNT": 1,
         "IDENTITY": 1,
@@ -198,7 +199,7 @@
       {
         "gold": "TRANSFERS",
         "predicted": "TOP_UP",
-        "n": 16
+        "n": 17
       },
       {
         "gold": "CARD_PROBLEMS",
@@ -213,19 +214,19 @@
     ],
     "recall_by_routing": {
       "routed_correct": {
-        "n": 796,
-        "recall_at_5_logreg_fallback": 0.8178391959798995,
-        "recall_at_5_unfiltered": 0.7876884422110553
+        "n": 797,
+        "recall_at_5_logreg_fallback": 0.8168130489335006,
+        "recall_at_5_unfiltered": 0.7879548306148055
       },
       "routed_wrong": {
         "n": 164,
         "recall_at_5_logreg_fallback": 0.0,
-        "recall_at_5_unfiltered": 0.6219512195121951
+        "recall_at_5_unfiltered": 0.6158536585365854
       },
       "not_routed": {
-        "n": 264,
-        "recall_at_5_logreg_fallback": 0.7575757575757576,
-        "recall_at_5_unfiltered": 0.7575757575757576
+        "n": 263,
+        "recall_at_5_logreg_fallback": 0.7376425855513308,
+        "recall_at_5_unfiltered": 0.7376425855513308
       }
     }
   },
@@ -234,14 +235,14 @@
       "description": "no topic filter",
       "filtered_share": 0.0,
       "recall_at_5": {
-        "estimate": 0.7589869281045751,
-        "lower": 0.7279411764705882,
-        "upper": 0.7859477124183006
+        "estimate": 0.7540849673202614,
+        "lower": 0.7230392156862745,
+        "upper": 0.7818627450980392
       },
       "mrr_at_10": {
-        "estimate": 0.5477351125635439,
-        "lower": 0.5171008484412283,
-        "upper": 0.576474989301276
+        "estimate": 0.543684186637618,
+        "lower": 0.5141873670764602,
+        "upper": 0.5734022104212055
       },
       "recall_at_5_gain": {
         "estimate": 0.0,
@@ -253,71 +254,71 @@
       "description": "filter by the question's own topic (upper bound)",
       "filtered_share": 1.0,
       "recall_at_5": {
-        "estimate": 0.8488562091503268,
-        "lower": 0.8235294117647058,
-        "upper": 0.8733660130718954
+        "estimate": 0.8455882352941176,
+        "lower": 0.8178104575163399,
+        "upper": 0.8717320261437909
       },
       "mrr_at_10": {
-        "estimate": 0.6262802806307709,
-        "lower": 0.5979656538541344,
-        "upper": 0.6551210819976138
+        "estimate": 0.6225159508247744,
+        "lower": 0.5934529888344227,
+        "upper": 0.6520886745902065
       },
       "recall_at_5_gain": {
-        "estimate": 0.08986928104575163,
-        "lower": 0.0726919934640523,
-        "upper": 0.10947712418300654
+        "estimate": 0.0915032679738562,
+        "lower": 0.07434640522875817,
+        "upper": 0.1119485294117647
       }
     },
     "logreg_fallback": {
       "description": "logreg, filter only when routed (t = 0.7547), else unfiltered",
-      "filtered_share": 0.7843137254901961,
+      "filtered_share": 0.7851307189542484,
       "recall_at_5": {
-        "estimate": 0.6952614379084967,
-        "lower": 0.6642156862745098,
-        "upper": 0.7230392156862745
+        "estimate": 0.690359477124183,
+        "lower": 0.6593137254901961,
+        "upper": 0.7197712418300654
       },
       "mrr_at_10": {
-        "estimate": 0.5037779463637306,
-        "lower": 0.47415573289500984,
-        "upper": 0.531482024522772
+        "estimate": 0.50059069924266,
+        "lower": 0.4710121884401909,
+        "upper": 0.5278977899029982
       },
       "recall_at_5_gain": {
         "estimate": -0.06372549019607843,
-        "lower": -0.0857843137254902,
-        "upper": -0.042483660130718956
+        "lower": -0.0849877450980392,
+        "upper": -0.04330065359477124
       }
     },
     "logreg_no_fallback": {
       "description": "logreg, always filter by the predicted topic; OUT_OF_SCOPE searches unfiltered",
       "filtered_share": 0.9901960784313726,
       "recall_at_5": {
-        "estimate": 0.6241830065359477,
-        "lower": 0.5915032679738562,
-        "upper": 0.6560661764705882
+        "estimate": 0.6217320261437909,
+        "lower": 0.5898692810457516,
+        "upper": 0.6536151960784313
       },
       "mrr_at_10": {
-        "estimate": 0.4523206504824152,
-        "lower": 0.42324051379811184,
-        "upper": 0.48007324573347854
+        "estimate": 0.4490273887332711,
+        "lower": 0.42040412808641975,
+        "upper": 0.4777495720510427
       },
       "recall_at_5_gain": {
-        "estimate": -0.13480392156862744,
-        "lower": -0.1626021241830065,
-        "upper": -0.10620915032679738
+        "estimate": -0.1323529411764706,
+        "lower": -0.16013071895424835,
+        "upper": -0.10457516339869281
       }
     },
     "llm_fallback": {
       "description": "llm with fallback: threshold unqualified (R6.5), never routes, so unfiltered",
       "filtered_share": 0.0,
       "recall_at_5": {
-        "estimate": 0.7589869281045751,
-        "lower": 0.7279411764705882,
-        "upper": 0.7859477124183006
+        "estimate": 0.7540849673202614,
+        "lower": 0.7230392156862745,
+        "upper": 0.7818627450980392
       },
       "mrr_at_10": {
-        "estimate": 0.5477351125635439,
-        "lower": 0.5171008484412283,
-        "upper": 0.576474989301276
+        "estimate": 0.543684186637618,
+        "lower": 0.5141873670764602,
+        "upper": 0.5734022104212055
       },
       "recall_at_5_gain": {
         "estimate": 0.0,
@@ -333,8 +334,8 @@
   ],
   "report_name": "retrieval-v1",
   "command": "python -m support_query_router.evaluation.retrieval_eval",
-  "git_sha": "dc9d19b2c6b76a5d6dc728e3caaec17d940e0e2f",
+  "git_sha": "f741e72a02beae5435f8844e3ca4396fd59048b5",
   "git_dirty": false,
   "embedding_model": "BAAI/bge-small-en-v1.5",
-  "run_id": "20fcc0623dcd43ca96f4bd3496021544"
+  "run_id": "4d80538402f04d7b9d925fecc575b4f2"
 }

@@ -118,6 +118,7 @@ def test_collect_stops_at_budget_and_resumes(data: Path, fake_groq: FakeGroq) ->
 def test_budget_keeps_a_daily_reserve() -> None:
     with pytest.raises(llm_eval.BudgetExhausted, match="left today"):
         llm_eval.Budget(remaining_today=10).check()
+    llm_eval.Budget(remaining_today=11).check()  # one above the reserve still runs
     with pytest.raises(llm_eval.BudgetExhausted, match="tokens"):
         llm_eval.Budget(max_tokens=5, tokens=5).check()
 
