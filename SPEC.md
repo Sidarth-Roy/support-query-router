@@ -207,7 +207,7 @@ All metrics on `realworld_test` are reported with 95% bootstrap confidence inter
 ## 11. Deployment and operations
 
 - **R11.1** Images: built once per merge, pushed to GHCR, tagged with the git SHA, and promoted unchanged from staging to prod.
-- **R11.2** Hosting: Render free web services `support-query-router-staging` and `support-query-router-prod`, defined in one `render.yaml` Blueprint. The live demo uses a Qdrant Cloud free cluster, kept awake by a weekly job and rebuilt by a script if it is deleted.
+- **R11.2** Hosting: Render free web services `support-query-router-staging` and `support-query-router-prod`, defined in one `render.yaml` Blueprint. The deployed API runs Qdrant in local (in-process) mode on vectors built into the image, so no Qdrant account is needed (decision 0023; Qdrant Cloud asks for a card).
 - **R11.3** Secrets live only in GitHub secrets, Render env vars and the local `.env`. `.env.example` lists every variable with a placeholder.
 - **R11.4** Rollback is a `workflow_dispatch` workflow that redeploys a given previous SHA.
 - **R11.5** Runbooks in `docs/runbooks/` for every alert and for rollback.
@@ -242,7 +242,7 @@ Phases (each GitHub Issue lists its own "done when" checks):
 | P5 | DistilBERT on Kaggle, ONNX int8 | All three models compared on all test sets |
 | P6 | Serving API and image | N1–N3 met; OpenAPI snapshot test |
 | P7 | RAG routing eval (headline result) | README results table cites run IDs |
-| P8 | Render deploy (`render.yaml`), Qdrant Cloud, rollback | Staging and prod live; rollback rehearsed |
+| P8 | Render deploy (`render.yaml`), Qdrant local mode, rollback | Staging and prod live; rollback rehearsed |
 | P9 | Monitoring, drift, retraining loop | Drift report and one retrain cycle committed |
 | P10 | README, demo, polish | Fresh-clone check passes |
 
