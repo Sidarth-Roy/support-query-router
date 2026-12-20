@@ -10,7 +10,7 @@ license = "MIT"
 readme = "README.md"
 dependencies = [
     "fastapi==0.168.0",
-    "fastembed==0.9.1",
+    "fastembed==0.10.0",
     "httpx==0.29.0",
     "numpy==2.5.5",
     "prometheus-client==0.23.1",
